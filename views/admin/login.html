@@ -4,67 +4,226 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Login | Himalaya Management</title>
+  <title>Admin Login | Himalaya Wellness Hub</title>
   <link rel="icon" href="/assets/img/himalaya-logo.webp" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    :root {
+      --primary: #005F5A;
+      --primary-dark: #012E2B;
+      --accent: #F58220;
+      --accent-dark: #D96B0F;
+      --bg: #F4F7F6;
+      --border: #DFE9E7;
+      --ink: #0F2928;
+      --muted: #52706D;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #003C39 0%, #006B66 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(155deg, #012E2B 0%, #004B47 52%, #005F5A 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
+      color: var(--ink);
     }
-    .card {
-      width: 100%; max-width: 400px; background: #fff; border-radius: 18px;
-      padding: 32px 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    .login-shell {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(1, 30, 28, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-    .brand img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
-    .brand h1 { font-size: 20px; font-weight: 700; color: #1e1b4b; }
-    .brand p { font-size: 12px; color: #64748b; }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+    .hero-top {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #012E2B;
+      overflow: hidden;
+    }
+    .hero-top img.hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-top::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(1, 46, 43, 0.12) 0%, rgba(1, 46, 43, 0.72) 100%);
+    }
+    .hero-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .hero-badge img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      background: #005F5A;
+    }
+    .hero-badge-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+    }
+    .hero-badge-text p {
+      font-size: 11px;
+      font-weight: 600;
+      color: #FCD9B6;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .form-body {
+      padding: 24px 24px 26px;
+    }
+    .welcome-row {
+      margin-bottom: 18px;
+    }
+    .welcome-row h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .welcome-row p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .field { margin-bottom: 15px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #294845;
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap i {
+      position: absolute;
+      left: 13px;
+      color: #6B8986;
+      font-size: 13.5px;
+      pointer-events: none;
+    }
     .field input {
-      width: 100%; height: 44px; border: 1.5px solid #e2e8f0; border-radius: 10px;
-      padding: 0 12px; font-size: 14px; outline: none; font-family: inherit;
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px 0 38px;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      font-family: inherit;
+      background: #F8FBFA;
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
-    .field input:focus { border-color: #006B66; box-shadow: 0 0 0 3px rgba(0, 107, 102,0.1); }
+    .field input:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 95, 90, 0.12);
+    }
     .btn {
-      width: 100%; height: 46px; border: 0; border-radius: 10px;
-      background: #006B66; color: #fff; font-size: 14.5px; font-weight: 600;
-      cursor: pointer; margin-top: 4px;
+      width: 100%;
+      height: 48px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(245, 130, 32, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .err { color: #dc2626; font-size: 13px; margin-bottom: 12px; display: none; }
-    .hint { margin-top: 16px; font-size: 12px; color: #64748b; text-align: center; }
+    .btn:hover { opacity: 0.96; }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .err {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .foot-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="brand">
-      <img src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
-      <div>
-        <h1>Himalaya Admin</h1>
-        <p>Separate Management Portal</p>
+  <div class="login-shell">
+    <div class="hero-top">
+      <img class="hero-bg" src="/assets/banners/login-hero-clean.jpg" alt="Himalaya Wellness Hub" />
+      <div class="hero-badge">
+        <img src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
+        <div class="hero-badge-text">
+          <h1>Himalaya Admin</h1>
+          <p>Wellness Hub Management</p>
+        </div>
       </div>
     </div>
 
-    <div class="err" id="errBox"></div>
+    <div class="form-body">
+      <div class="welcome-row">
+        <h2>Management Sign In</h2>
+        <p>Authorized access for platform operations &amp; reports</p>
+      </div>
 
-    <form id="adminLoginForm">
-      <div class="field">
-        <label for="username">Admin Username</label>
-        <input type="text" id="username" placeholder="Enter admin username" required />
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter admin password" required />
-      </div>
-      <button type="submit" class="btn" id="loginBtn">Sign In to Admin Panel</button>
-    </form>
+      <div class="err" id="errBox"></div>
+
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="username">Admin Username</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-user-shield"></i>
+            <input type="text" id="username" placeholder="Enter admin username" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Enter admin password" required />
+          </div>
+        </div>
+        <button type="submit" class="btn" id="loginBtn">Sign In to Admin Panel</button>
+      </form>
+
+      <div class="foot-note">Himalaya Wellness Hub &bull; Protected Console</div>
+    </div>
   </div>
 
   <script>

@@ -4,58 +4,62 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Panel | Himalaya</title>
+  <title>Admin Panel | Himalaya Wellness Hub</title>
   <link rel="icon" href="/assets/img/himalaya-logo.webp" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    :root { --primary: #006B66; --primary-light: #F58220; --bg: #F4F8F7; --ink: #0F2928; }
+    :root { --primary: #005F5A; --primary-dark: #012E2B; --primary-light: #F58220; --bg: #F4F7F6; --border: #DFE9E7; --ink: #0F2928; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); display: flex; min-height: 100vh; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); display: flex; min-height: 100vh; }
 
     .sidebar {
-      width: 240px; background: #003C39; color: #fff; display: flex; flex-direction: column;
-      flex-shrink: 0; position: sticky; top: 0; height: 100vh;
+      width: 248px; background: linear-gradient(180deg, #012E2B 0%, #004B47 58%, #005F5A 100%); color: #fff; display: flex; flex-direction: column;
+      flex-shrink: 0; position: sticky; top: 0; height: 100vh; box-shadow: 4px 0 20px rgba(1, 46, 43, 0.14);
     }
     .sb-brand {
-      padding: 20px 18px; display: flex; align-items: center; gap: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 18px 16px; display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
     }
-    .sb-brand img { width: 34px; height: 34px; border-radius: 8px; }
-    .sb-brand span { font-size: 16px; font-weight: 700; }
+    .sb-brand img { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.3); object-fit: cover; }
+    .sb-brand span { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; display: block; line-height: 1.15; }
+    .sb-sub { font-size: 10.5px; font-weight: 600; color: #FCD9B6; text-transform: uppercase; letter-spacing: 0.4px; }
     .sb-nav { padding: 12px 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
     .sb-item {
-      display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px;
-      color: #cbd5e1; font-size: 13.5px; font-weight: 500; cursor: pointer; border: 0; background: none; text-align: left;
+      display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 11px;
+      color: #D2E5E2; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 0; background: none; text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .sb-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .sb-item.active { background: var(--primary-light); color: #fff; font-weight: 600; }
-    .sb-foot { padding: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .sb-item:hover { background: rgba(255,255,255,0.10); color: #fff; }
+    .sb-item.active { background: linear-gradient(135deg, #F58220 0%, #D96B0F 100%); color: #fff; font-weight: 700; box-shadow: 0 6px 14px rgba(245, 130, 32, 0.28); }
+    .sb-foot { padding: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
     .logout-btn {
-      width: 100%; padding: 10px; border-radius: 8px; border: 0; background: rgba(239,68,68,0.2);
-      color: #fca5a5; font-weight: 600; cursor: pointer;
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(248,113,113,0.3); background: rgba(239,68,68,0.18);
+      color: #fecaca; font-weight: 700; cursor: pointer; font-family: inherit;
     }
 
     .main { flex: 1; padding: 24px; overflow-x: auto; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
-    .topbar h2 { font-size: 22px; font-weight: 700; }
+    .topbar h2 { font-size: 21px; font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
     .btn {
-      border: 0; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600;
+      border: 0; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600;
       cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+      transition: opacity 0.14s ease, transform 0.12s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: #16a34a; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--ink); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .kpi-card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-    .kpi-lbl { font-size: 12.5px; color: #64748b; font-weight: 500; }
-    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 6px; color: var(--ink); }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(1, 46, 43, 0.04); }
+    .kpi-lbl { font-size: 12.5px; color: #52706D; font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 6px; color: var(--ink); }
     .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 4px; }
 
-    .panel { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); margin-bottom: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(1, 46, 43, 0.04); margin-bottom: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
     .search-box {
       height: 38px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 12px; font-size: 13px; min-width: 240px; max-width: 100%;
@@ -145,7 +149,7 @@
     }
     .rep-kpi-card.green { border-top-color: #16a34a; }
     .rep-kpi-card.red { border-top-color: #dc2626; }
-    .rep-kpi-card.indigo { border-top-color: #4f46e5; }
+    .rep-kpi-card.indigo { border-top-color: #F58220; }
     .rep-kpi-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: #64748b; }
     .rep-kpi-val { font-size: 23px; font-weight: 800; color: #0f172a; margin: 6px 0 4px; letter-spacing: -0.3px; }
     .rep-kpi-meta { font-size: 12px; color: #475569; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -162,7 +166,7 @@
     .rep-card-title i { color: #006B66; }
     .rep-vip-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .rep-vip-chip {
-      background: #EBF6F5; border: 1px solid #C4DFDC; color: #881337; padding: 6px 11px; border-radius: 9px;
+      background: #EBF6F5; border: 1px solid #C4DFDC; color: #005F5A; padding: 6px 11px; border-radius: 9px;
       font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
     .rep-vip-chip:hover { background: #FCD9B6; }
@@ -259,7 +263,10 @@
     <div class="sb-brand" style="justify-content:space-between;">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
-        <span>Himalaya Admin</span>
+        <div>
+          <span>Himalaya</span>
+          <span class="sb-sub">Admin Console</span>
+        </div>
       </div>
       <button onclick="adminLogout()" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:0;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;">Logout</button>
     </div>
@@ -585,7 +592,7 @@
         <div class="set-card">
           <div class="set-card-head">
             <div class="set-card-title">
-              <span class="set-card-ico" style="background:#EEF2FF;color:#4F46E5;"><i class="fa-solid fa-sitemap"></i></span>
+              <span class="set-card-ico" style="background:#FFF3E8;color:#D96B0F;"><i class="fa-solid fa-sitemap"></i></span>
               <span>Referral Commission &amp; Auto-Transfer</span>
             </div>
             <span class="set-card-sub">Commission rates, 5-in-1 transfer &amp; bonus cap</span>
@@ -1528,7 +1535,7 @@
           <div class="rep-kpi-meta"><span>Deposits − Withdrawals</span></div>
         </div>
         <div class="rep-kpi-card indigo">
-          <div class="rep-kpi-head"><span>Users &amp; Plan Sales</span><i class="fa-solid fa-users" style="color:#4f46e5;"></i></div>
+          <div class="rep-kpi-head"><span>Users &amp; Plan Sales</span><i class="fa-solid fa-users" style="color:#F58220;"></i></div>
           <div class="rep-kpi-val">${s.new_users} <small style="font-size:13px;font-weight:600;color:#64748b;">new users</small></div>
           <div class="rep-kpi-meta"><span>Plans: <strong>${inr(s.plan_sales.total)}</strong> (${s.plan_sales.cnt})</span><span>·</span><span>L1 Comm: ${inr(s.commissions_paid.total)}</span></div>
         </div>
@@ -1585,7 +1592,7 @@
         </div>
         <div class="rep-highlight-box">
           <div>
-            <small style="display:block;font-size:11px;color:#881337;font-weight:700;text-transform:uppercase;">Repeat Recharge Revenue (2+ Times)</small>
+            <small style="display:block;font-size:11px;color:#005F5A;font-weight:700;text-transform:uppercase;">Repeat Recharge Revenue (2+ Times)</small>
             <strong style="font-size:16px;color:#004B47;">${rs.repeat_2_plus_count || 0} repeat user(s)</strong>
           </div>
           <strong style="font-size:19px;color:#16a34a;">${inr(rs.repeat_2_plus_amount || 0)}</strong>
