@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Products | Himalaya</title>
-  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link rel="icon" href="/assets/img/himalaya-invest-logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
@@ -176,8 +176,8 @@
     /* Segmented Tabs */
     .pill-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       margin: 0 12px 14px;
       background: var(--primary-soft);
       padding: 4px;
@@ -190,10 +190,12 @@
       border-radius: 10px;
       background: transparent;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.2px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
+      padding: 0 6px;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
     .pill-tab.active {
@@ -550,7 +552,7 @@
     <!-- Top Header with Notification Bell -->
     <div class="home-top-bar">
       <a href="/app/home" class="brand-chip">
-        <img src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
+        <img src="/assets/img/himalaya-invest-logo.png" alt="Himalaya" />
         <div class="brand-text-wrap">
           <span class="brand-name">Himalaya</span>
           <span class="brand-sub">Wellness Hub</span>
@@ -627,8 +629,9 @@
     <!-- Segmented Pill Tabs -->
     <div class="home-section-label">Wellness Plans</div>
     <div class="pill-tabs" style="margin:0 14px 14px;">
-      <button type="button" class="pill-tab active" id="tab1" onclick="switchTab(1)">Daily Plans</button>
-      <button type="button" class="pill-tab" id="tab2" onclick="switchTab(2)">VIP Plans</button>
+      <button type="button" class="pill-tab active" id="tab1" onclick="switchTab(1)">Daily Income</button>
+      <button type="button" class="pill-tab" id="tab2" onclick="switchTab(2)">Hourly Income</button>
+      <button type="button" class="pill-tab" id="tab3" onclick="switchTab(3)">Welfare Income</button>
     </div>
 
     <!-- Plans List -->
@@ -642,7 +645,7 @@
     <div class="popupBox">
       <div class="notice-head">
         <div class="notice-brand">
-          <img src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
+          <img src="/assets/img/himalaya-invest-logo.png" alt="Himalaya" />
           <div>
             <div class="notice-title">Announcement</div>
             <div class="notice-sub">Important Member Highlights</div>
@@ -686,7 +689,7 @@
     <div class="popupBox">
       <div class="notice-head">
         <div class="notice-brand">
-          <img src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
+          <img src="/assets/img/himalaya-invest-logo.png" alt="Himalaya" />
           <div>
             <div class="notice-title">Confirm Investment</div>
             <div class="notice-sub">Review plan details before proceeding</div>
@@ -779,7 +782,8 @@
     };
 
     let allPlans = [];
-    let activeTab = new URLSearchParams(window.location.search).get('tab') === 'vip' ? 2 : 1;
+    const initTabParam = (new URLSearchParams(window.location.search).get('tab') || '').toLowerCase();
+    let activeTab = initTabParam === 'vip' || initTabParam === 'welfare' ? 3 : initTabParam === 'hourly' ? 2 : 1;
     let hasRecommended = false;
 
     function getMidnightCountdown() {
@@ -807,6 +811,7 @@
       activeTab = num;
       document.getElementById('tab1').classList.toggle('active', num === 1);
       document.getElementById('tab2').classList.toggle('active', num === 2);
+      document.getElementById('tab3').classList.toggle('active', num === 3);
       renderPlans();
     }
 
@@ -814,12 +819,22 @@
       return Number(n) === 1 ? '1 day' : `${n} days`;
     }
 
+    function hourLabel(n) {
+      return Number(n) === 1 ? '1 hour' : `${n} hours`;
+    }
+
     function renderPlans() {
-      const isVip = activeTab === 2 ? 'yes' : 'no';
-      const filtered = allPlans.filter((p) => p.is_vip === isVip);
+      const targetCat = activeTab === 3 ? 'yes' : activeTab === 2 ? 'hourly' : 'no';
+      const filtered = allPlans.filter((p) => p.is_vip === targetCat);
       const container = document.getElementById('plansContainer');
       if (filtered.length === 0) {
-        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-leaf"></i>No plans available right now.</div>';
+        const emptyMsg =
+          activeTab === 2
+            ? 'No Hourly Income plans available right now.'
+            : activeTab === 3
+            ? 'No Welfare Income plans available right now.'
+            : 'No Daily Income plans available right now.';
+        container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-leaf"></i>${emptyMsg}</div>`;
         return;
       }
       const timerStr = getMidnightCountdown();
@@ -827,24 +842,31 @@
         .map((p) => {
           const isRec = p.badge === 'Recommended' || /recommended/i.test(p.title);
           const isVipCard = p.is_vip === 'yes';
+          const isHourly = p.is_vip === 'hourly';
           const cleanTitle = String(p.title || '')
             .replace(/\(\s*Recommended\s*\)/i, '')
             .replace('Daily Income Daily Withdrawal', 'Daily Income & Withdrawal')
             .trim();
           const prodName = HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness';
-          const metaSub = isRec || isVipCard ? prodName : 'Daily credit & withdrawal';
+          const metaSub = isRec || isVipCard ? prodName : isHourly ? 'Hourly credit & withdrawal' : 'Daily credit & withdrawal';
           const cardCls = isVipCard ? 'is-vip' : isRec ? 'is-rec' : '';
           const ribbonRight = isRec
             ? `<span class="pc-timer-pill"><i class="fa-regular fa-clock"></i> <span class="close-timer">${timerStr}</span></span>`
             : isVipCard
             ? `<span class="pc-vip-chip"><i class="fa-solid fa-crown"></i> ${p.badge || 'VIP'}</span>`
+            : isHourly
+            ? `<span class="pc-limit-pill"><i class="fa-regular fa-clock"></i> Hourly</span>`
             : `<span class="pc-limit-pill">${p.badge ? p.badge : 'Limit 0/1'}</span>`;
           const ribbonLabel = isRec
             ? `<i class="fa-solid fa-star"></i> Recommended`
             : isVipCard
-            ? `<i class="fa-solid fa-gem"></i> Prestige Tier`
+            ? `<i class="fa-solid fa-gem"></i> Welfare Prestige`
+            : isHourly
+            ? `<i class="fa-solid fa-bolt"></i> ${prodName}`
             : `<i class="fa-solid fa-leaf"></i> ${prodName}`;
           const ctaLabel = isVipCard ? 'Activate VIP Plan' : isRec ? 'Get Special Plan' : 'Invest Now';
+          const incomeLbl = isHourly ? 'Hourly' : 'Daily';
+          const cycleText = isHourly ? hourLabel(p.cycle_days) : dayLabel(p.cycle_days);
           return `
         <div class="pc-card ${cardCls}">
           <div class="pc-ribbon">
@@ -867,19 +889,19 @@
             </div>
             <div class="pc-stats">
               <div class="pc-stat-col">
-                <div class="pc-stat-lbl">Daily</div>
+                <div class="pc-stat-lbl">${incomeLbl}</div>
                 <div class="pc-stat-val accent">${Gritzo.formatINR(p.daily_income)}</div>
               </div>
               <div class="pc-stat-col">
                 <div class="pc-stat-lbl">Cycle</div>
-                <div class="pc-stat-val">${dayLabel(p.cycle_days)}</div>
+                <div class="pc-stat-val">${cycleText}</div>
               </div>
               <div class="pc-stat-col">
                 <div class="pc-stat-lbl">Total</div>
                 <div class="pc-stat-val teal">${Gritzo.formatINR(p.total_income)}</div>
               </div>
             </div>
-            <button type="button" class="pc-cta ${isRec ? 'accent' : ''}" onclick="openBuyModal(${p.id})">
+            <button type="button" class="pc-cta" onclick="openBuyModal(${p.id})">
               <i class="fa-solid ${isVipCard ? 'fa-crown' : 'fa-cart-shopping'}"></i> ${ctaLabel}
             </button>
           </div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin Panel | Himalaya Wellness Hub</title>
-  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link rel="icon" href="/assets/img/himalaya-invest-logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
@@ -262,7 +262,7 @@
   <aside class="sidebar">
     <div class="sb-brand" style="justify-content:space-between;">
       <div style="display:flex;align-items:center;gap:10px;">
-        <img src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
+        <img src="/assets/img/himalaya-invest-logo.png" alt="Himalaya" />
         <div>
           <span>Himalaya</span>
           <span class="sb-sub">Admin Console</span>
@@ -686,11 +686,15 @@
         <input type="hidden" id="pmId" />
         <div class="fg" style="grid-column:1/-1;"><label>Title</label><input type="text" id="pmTitle" required /></div>
         <div class="fg"><label>Price (₹)</label><input type="number" id="pmPrice" required /></div>
-        <div class="fg"><label>Daily Income (₹)</label><input type="number" id="pmDaily" required /></div>
-        <div class="fg"><label>Cycle (Days)</label><input type="number" id="pmCycle" required /></div>
+        <div class="fg"><label>Income (Daily / Hourly ₹)</label><input type="number" id="pmDaily" required /></div>
+        <div class="fg"><label>Cycle (Days / Hours)</label><input type="number" id="pmCycle" required /></div>
         <div class="fg"><label>Total Income (₹)</label><input type="number" id="pmTotal" required /></div>
         <div class="fg"><label>Category</label>
-          <select id="pmVip"><option value="no">Daily-income</option><option value="yes">Vip-income</option></select>
+          <select id="pmVip">
+            <option value="no">Daily Income</option>
+            <option value="hourly">Hourly Income</option>
+            <option value="yes">Welfare / VIP Income</option>
+          </select>
         </div>
         <div class="fg"><label>Status</label>
           <select id="pmStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select>
@@ -698,7 +702,7 @@
         <div class="fg" style="grid-column:1/-1;">
           <label>Plan Image</label>
           <div style="display:flex;align-items:center;gap:12px;margin-top:4px;flex-wrap:wrap;">
-            <img id="pmPreview" src="/assets/img/himalaya-logo.webp" alt="Preview" style="width:72px;height:72px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1;" />
+            <img id="pmPreview" src="/assets/img/himalaya-invest-logo.png" alt="Preview" style="width:72px;height:72px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1;" />
             <div style="flex:1;min-width:180px;">
               <input type="file" id="pmImageFile" accept="image/*" style="margin-bottom:6px;" onchange="previewPlanImage(this)" />
               <div>
@@ -1280,10 +1284,10 @@
           <td>#${p.id}</td>
           <td><img src="${p.image_url}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;" /></td>
           <td><strong>${p.title}</strong></td>
-          <td>${p.is_vip === 'yes' ? 'VIP' : 'Daily'}</td>
+          <td>${p.is_vip === 'yes' ? 'Welfare / VIP' : p.is_vip === 'hourly' ? 'Hourly' : 'Daily'}</td>
           <td>${inr(p.price)}</td>
           <td>${inr(p.daily_income)}</td>
-          <td>${p.cycle_days}d</td>
+          <td>${p.cycle_days}${p.is_vip === 'hourly' ? 'h' : 'd'}</td>
           <td>${inr(p.total_income)}</td>
           <td><span class="badge badge-${p.status}">${p.status}</span></td>
           <td>
@@ -1309,7 +1313,7 @@
     function removePlanImage() {
       removeImageFlag = true;
       document.getElementById('pmImageFile').value = '';
-      document.getElementById('pmPreview').src = '/assets/img/himalaya-logo.webp';
+      document.getElementById('pmPreview').src = '/assets/img/himalaya-invest-logo.png';
       toast('Image marked for removal. Click Save Plan to apply.');
     }
 
@@ -1326,7 +1330,7 @@
       document.getElementById('pmVip').value = p ? p.is_vip : 'no';
       document.getElementById('pmStatus').value = p ? p.status : 'active';
       document.getElementById('pmImageFile').value = '';
-      document.getElementById('pmPreview').src = p ? p.image_url : '/assets/img/himalaya-logo.webp';
+      document.getElementById('pmPreview').src = p ? p.image_url : '/assets/img/himalaya-invest-logo.png';
       document.getElementById('planModal').classList.add('open');
     }
     function closePlanModal() { document.getElementById('planModal').classList.remove('open'); }

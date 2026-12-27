@@ -386,7 +386,7 @@ router.post('/plans', requireAdminApi, upload.single('image'), async (req, res) 
       d,
       c,
       t,
-      is_vip === 'yes' ? 'yes' : 'no',
+      ['yes', 'hourly', 'no'].includes(is_vip) ? is_vip : 'no',
       img,
       String(badge || '').trim(),
       parseInt(sort_order || '10', 10),
@@ -407,7 +407,7 @@ router.put('/plans/:id', requireAdminApi, upload.single('image'), async (req, re
   const daily_income = b.daily_income !== undefined ? parseFloat(b.daily_income) : existing.daily_income;
   const cycle_days = b.cycle_days !== undefined ? parseInt(b.cycle_days, 10) : existing.cycle_days;
   const total_income = b.total_income !== undefined ? parseFloat(b.total_income) : existing.total_income;
-  const is_vip = b.is_vip !== undefined ? (b.is_vip === 'yes' ? 'yes' : 'no') : existing.is_vip;
+  const is_vip = b.is_vip !== undefined ? (['yes', 'hourly', 'no'].includes(b.is_vip) ? b.is_vip : 'no') : existing.is_vip;
   const status = b.status !== undefined && ['active', 'inactive'].includes(b.status) ? b.status : existing.status;
   const badge = b.badge !== undefined ? String(b.badge).trim() : existing.badge;
   const sort_order = b.sort_order !== undefined ? parseInt(b.sort_order, 10) : existing.sort_order;

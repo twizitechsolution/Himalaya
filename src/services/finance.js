@@ -74,11 +74,21 @@ async function creditDueDailyIncome(userId = null, options = {}) {
   const targetUserId = typeof userId === 'object' ? null : userId;
 
   const activePlans = targetUserId
-    ? await db.all("SELECT * FROM user_plans WHERE status = 'active' AND user_id = ?", [targetUserId])
-    : await db.all("SELECT * FROM user_plans WHERE status = 'active'");
+    ? await db.all(
+        `SELECT up.*, p.is_vip FROM user_plans up
+         LEFT JOIN plans p ON p.id = up.plan_id
+         WHERE up.status = 'active' AND up.user_id = ?`,
+        [targetUserId]
+      )
+    : await db.all(
+        `SELECT up.*, p.is_vip FROM user_plans up
+         LEFT JOIN plans p ON p.id = up.plan_id
+         WHERE up.status = 'active'`
+      );
 
-  const todayIST = getISTDateStr(new Date());
-  const nowSql = new Date().toISOString().slice(0, 19).replace('T', ' ');
+  const nowDate = new Date();
+  const todayIST = getISTDateStr(nowDate);
+  const nowSql = nowDate.toISOString().slice(0, 19).replace('T', ' ');
   let totalCreditedCount = 0;
 
   for (const up of activePlans) {
@@ -87,21 +97,33 @@ async function creditDueDailyIncome(userId = null, options = {}) {
       continue;
     }
 
-    const lastCreditedIST = up.last_credited_at ? getISTDateStr(up.last_credited_at) : null;
-    if (lastCreditedIST === todayIST) {
-      continue;
-    }
-
-    if (mode === 'auto') {
-      const createdIST = getISTDateStr(up.created_at);
-      if (createdIST === todayIST) {
+    const isHourly = up.is_vip === 'hourly';
+    if (isHourly) {
+      const refStr = up.last_credited_at || up.created_at;
+      const refDate = new Date(String(refStr).includes('T') ? refStr : String(refStr).replace(' ', 'T') + 'Z');
+      if (mode === 'auto' && !Number.isNaN(refDate.getTime()) && nowDate.getTime() - refDate.getTime() < 3600000) {
         continue;
+      }
+    } else {
+      const lastCreditedIST = up.last_credited_at ? getISTDateStr(up.last_credited_at) : null;
+      if (lastCreditedIST === todayIST) {
+        continue;
+      }
+
+      if (mode === 'auto') {
+        const createdIST = getISTDateStr(up.created_at);
+        if (createdIST === todayIST) {
+          continue;
+        }
       }
     }
 
     const creditAmount = Math.round(up.daily_income * 100) / 100;
     const newDaysCredited = up.days_credited + 1;
     const newStatus = newDaysCredited >= up.cycle_days ? 'completed' : 'active';
+    const descLabel = isHourly
+      ? `Hourly Income (Hour ${newDaysCredited}/${up.cycle_days}) - ${up.plan_title}`
+      : `Daily Income (Day ${newDaysCredited}/${up.cycle_days}) - ${up.plan_title}`;
 
     try {
       await db.transaction(async (tx) => {
@@ -118,7 +140,7 @@ async function creditDueDailyIncome(userId = null, options = {}) {
           'all',
           creditAmount,
           'credit',
-          `Daily Income (Day ${newDaysCredited}/${up.cycle_days}) - ${up.plan_title}`,
+          descLabel,
           tx
         );
       });

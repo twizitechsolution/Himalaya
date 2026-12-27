@@ -4,90 +4,144 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Account Record | Himalaya</title>
-  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link rel="icon" href="/assets/img/himalaya-invest-logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
   <style>
     .wrap { padding: 14px; }
 
-    /* Statement Header Strip */
-    .ledger-hero {
-      background: var(--grad-primary); color: #fff; border-radius: 18px;
-      padding: 14px 16px; margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 3px solid var(--accent); box-shadow: var(--shadow-sm);
+    /* Executive Financial Statement Banner */
+    .stmt-banner {
+      background: var(--grad-primary);
+      border-radius: 20px;
+      padding: 16px;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
     }
-    .lh-title { font-size: 15px; font-weight: 800; }
-    .lh-sub { font-size: 11.5px; color: rgba(255,255,255,0.8); margin-top: 2px; }
-    .lh-pill {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
-      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    .stmt-banner::after {
+      content: ''; position: absolute; width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(245, 130, 32, 0.16); top: -45px; right: -35px; pointer-events: none;
+    }
+    .stmt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 2; }
+    .stmt-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .stmt-sub { font-size: 11.5px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+    .stmt-count {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
-    /* Underline / Pill Tab Switcher */
-    .seg-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: var(--surface); padding: 6px; border-radius: 14px;
-      border: 1px solid var(--border); box-shadow: var(--shadow-xs); margin-bottom: 14px;
-    }
-    .seg-tab {
-      height: 38px; border: 0; border-radius: 10px; background: transparent;
-      font-family: inherit; font-size: 12.8px; font-weight: 700; color: var(--muted); cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .seg-tab.active {
-      background: var(--grad-primary); color: #fff; box-shadow: var(--shadow-primary);
-    }
-
-    /* Ledger Cards with Left Accent Bar */
-    .rec-card {
-      background: var(--surface); border-radius: 15px; padding: 13px 14px;
-      margin-bottom: 11px; border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
+    /* Unique Himalaya Transaction Ledger Cards */
+    .ledger-list { display: flex; flex-direction: column; gap: 11px; }
+    .hl-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
       box-shadow: var(--shadow-xs);
     }
-    .rec-card.is-credit { border-left-color: var(--success); }
-    .rec-card.is-debit { border-left-color: var(--accent); }
-    .rec-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .rec-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
-    .rec-icon {
-      width: 38px; height: 38px; border-radius: 11px;
-      display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+    .hl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--primary-soft-2);
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .ri-credit { background: var(--success-soft); color: var(--success); border: 1px solid #BBF7D0; }
-    .ri-debit { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
-    .ri-wd { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border); }
-
-    .rec-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .rec-title { font-size: 13.5px; font-weight: 800; color: var(--ink); }
-    .rec-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
-    .rec-date { font-size: 11px; color: var(--muted-light); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
-    .rec-right { text-align: right; flex-shrink: 0; }
-    .rec-amt { font-size: 15px; font-weight: 800; }
-    .rec-amt.credit { color: var(--success); }
-    .rec-amt.debit { color: var(--danger); }
-
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800;
-      padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px;
+    .hl-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
-    .st-pending { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border); }
-    .st-approved { background: var(--success-soft); color: var(--success); border: 1px solid #BBF7D0; }
-    .st-rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid #FECACA; }
-
-    .rec-details {
-      margin-top: 10px; padding: 9px 11px; background: var(--primary-soft-2);
-      border: 1px solid var(--border-subtle); border-radius: 11px; font-size: 12px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    .hl-cat-dot {
+      width: 22px; height: 22px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px;
     }
-    .rd-item span { display: block; font-size: 10.5px; color: var(--muted); }
-    .rd-item strong { font-size: 12.5px; color: var(--ink); font-weight: 800; }
-    .rd-item strong.green { color: var(--success); }
-    .rd-item strong.red { color: var(--danger); }
-    .rec-meta-line {
-      grid-column: 1 / -1; border-top: 1px dashed var(--border); padding-top: 6px; margin-top: 2px;
-      font-size: 11px; color: var(--muted);
+    .hl-cat-dot.credit { background: var(--success-soft); color: var(--success); }
+    .hl-cat-dot.debit { background: var(--accent-soft); color: var(--accent-dark); }
+    .hl-cat-dot.neutral { background: var(--primary-soft); color: var(--primary); }
+
+    .hl-status {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 800; padding: 3px 9px;
+      border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .hl-status.approved { background: var(--success-soft); color: var(--success); border: 1px solid #BBF7D0; }
+    .hl-status.pending { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border); }
+    .hl-status.rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid #FECACA; }
+
+    .hl-body {
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hl-info { min-width: 0; flex: 1; }
+    .hl-desc { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.38; }
+    .hl-time {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hl-amt-box { text-align: right; flex-shrink: 0; }
+    .hl-amt {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.2px;
+    }
+    .hl-amt.credit { color: var(--success); }
+    .hl-amt.debit { color: var(--danger); }
+    .hl-dir-tag {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .hl-meta-tray {
+      margin: 0 14px 13px;
+      padding: 9px 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .hl-meta-tray.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .hl-m-item span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .hl-m-item strong { display: block; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .hl-m-item strong.green { color: var(--success); }
+    .hl-m-item strong.red { color: var(--danger); }
+    .hl-note {
+      grid-column: 1 / -1;
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -95,25 +149,21 @@
   <div class="app-shell">
     <div class="top-header">
       <a class="back-btn" href="/app/mine"><i class="fa-solid fa-chevron-left"></i></a>
-      <span id="headerTitle">Account Record</span>
+      <span>Account Record</span>
     </div>
 
     <div class="wrap">
-      <div class="ledger-hero">
-        <div>
-          <div class="lh-title">Financial Statement</div>
-          <div class="lh-sub">Deposits, credits, commissions &amp; payouts</div>
+      <div class="stmt-banner">
+        <div class="stmt-top">
+          <div>
+            <div class="stmt-title">Complete Financial Ledger</div>
+            <div class="stmt-sub">All deposits, withdrawals, earnings &amp; adjustments</div>
+          </div>
+          <span class="stmt-count" id="recordCountPill">0 Entries</span>
         </div>
-        <span class="lh-pill" id="recordCountPill">0 Entries</span>
       </div>
 
-      <div class="seg-tabs">
-        <button type="button" class="seg-tab active" data-tab="all" onclick="switchTab('all')">All</button>
-        <button type="button" class="seg-tab" data-tab="recharge" onclick="switchTab('recharge')">Recharge</button>
-        <button type="button" class="seg-tab" data-tab="withdraw" onclick="switchTab('withdraw')">Withdraw</button>
-      </div>
-
-      <div id="recordsList"></div>
+      <div class="ledger-list" id="recordsList"></div>
     </div>
 
     <div class="bottom-nav" id="bottomNav"></div>
@@ -123,7 +173,6 @@
   <script src="/js/app.js"></script>
   <script>
     Gritzo.renderBottomNav('mine');
-    const urlTab = new URLSearchParams(window.location.search).get('tab') || 'all';
 
     function formatDateIST(sqlStr) {
       if (!sqlStr) return '';
@@ -142,111 +191,85 @@
 
     function statusBadgeHtml(status) {
       const s = String(status || 'approved').toLowerCase();
-      if (s === 'pending') return `<span class="status-badge st-pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
-      if (s === 'failed') return `<span class="status-badge st-rejected"><i class="fa-solid fa-circle-xmark"></i> Failed</span>`;
-      if (s === 'rejected' || s === 'cancelled') return `<span class="status-badge st-rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`;
-      return `<span class="status-badge st-approved"><i class="fa-solid fa-circle-check"></i> Success</span>`;
+      if (s === 'pending') return `<span class="hl-status pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
+      if (s === 'failed') return `<span class="hl-status rejected"><i class="fa-solid fa-circle-xmark"></i> Failed</span>`;
+      if (s === 'rejected' || s === 'cancelled') return `<span class="hl-status rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`;
+      return `<span class="hl-status approved"><i class="fa-solid fa-circle-check"></i> Success</span>`;
     }
 
     function getTypeMeta(r) {
       const t = r.type;
-      if (t === 'withdraw') return { title: 'Bank Withdrawal', icon: 'fa-solid fa-arrow-up-right-from-square', cls: 'ri-wd' };
-      if (t === 'recharge') return { title: 'Wallet Recharge', icon: 'fa-solid fa-wallet', cls: 'ri-credit' };
-      if (t === 'daily_income') return { title: 'Daily Plan Income', icon: 'fa-solid fa-chart-line', cls: 'ri-credit' };
-      if (t === 'plan_buy') return { title: 'Plan Investment', icon: 'fa-solid fa-bag-shopping', cls: 'ri-debit' };
-      if (t === 'commission') return { title: 'Referral Commission', icon: 'fa-solid fa-users', cls: 'ri-credit' };
-      if (t === 'checkin') return { title: 'Daily Check-In Bonus', icon: 'fa-solid fa-gift', cls: 'ri-credit' };
-      if (t === 'mission') return { title: 'Team Mission Reward', icon: 'fa-solid fa-trophy', cls: 'ri-credit' };
-      return { title: 'Account Adjustment', icon: 'fa-solid fa-sliders', cls: r.direction === 'credit' ? 'ri-credit' : 'ri-debit' };
+      if (t === 'withdraw') return { title: 'Bank Withdrawal', icon: 'fa-solid fa-arrow-up-right-from-square', dot: 'debit' };
+      if (t === 'recharge') return { title: 'Wallet Deposit', icon: 'fa-solid fa-wallet', dot: 'credit' };
+      if (t === 'daily_income') return { title: 'Plan Income', icon: 'fa-solid fa-chart-line', dot: 'credit' };
+      if (t === 'plan_buy') return { title: 'Plan Investment', icon: 'fa-solid fa-bag-shopping', dot: 'neutral' };
+      if (t === 'commission') return { title: 'Referral Commission', icon: 'fa-solid fa-users', dot: 'credit' };
+      if (t === 'checkin') return { title: 'Daily Check-In', icon: 'fa-solid fa-gift', dot: 'credit' };
+      if (t === 'mission') return { title: 'Team Mission', icon: 'fa-solid fa-trophy', dot: 'credit' };
+      return { title: 'Account Adjustment', icon: 'fa-solid fa-sliders', dot: r.direction === 'credit' ? 'credit' : 'debit' };
     }
 
-    function renderRecords(tab, records) {
+    function renderRecords(records) {
       const c = document.getElementById('recordsList');
       const count = (records || []).length;
       document.getElementById('recordCountPill').textContent = `${count} ${count === 1 ? 'Entry' : 'Entries'}`;
       if (count === 0) {
-        const msg = tab === 'recharge' ? 'No recharge records found' : tab === 'withdraw' ? 'No withdrawal records found' : 'No account records found yet';
-        c.innerHTML = `<div class="empty-state"><i class="fa-solid fa-receipt"></i><div style="font-weight:700;color:var(--ink);">${msg}</div></div>`;
+        c.innerHTML = `<div class="empty-state"><i class="fa-solid fa-receipt"></i><div style="font-weight:700;color:var(--ink);">No account records found yet</div></div>`;
         return;
       }
 
       c.innerHTML = records
         .map((r) => {
           const meta = getTypeMeta(r);
-          let detailsHtml = '';
+          let trayHtml = '';
           if (r.type === 'withdraw' && r.net_amount !== undefined) {
             const feeVal = Number(r.fee || 0);
             const feePct = r.amount > 0 ? Math.round((feeVal / r.amount) * 100) : 0;
-            detailsHtml = `
-              <div class="rec-details">
-                <div class="rd-item"><span>Requested</span><strong>${Gritzo.formatINR(r.amount)}</strong></div>
-                <div class="rd-item"><span>Fee (${feePct}%)</span><strong class="red">-${Gritzo.formatINR(feeVal)}</strong></div>
-                <div class="rd-item"><span>Credited</span><strong class="green">${Gritzo.formatINR(r.net_amount)}</strong></div>
+            trayHtml = `
+              <div class="hl-meta-tray">
+                <div class="hl-m-item"><span>Requested</span><strong>${Gritzo.formatINR(r.amount)}</strong></div>
+                <div class="hl-m-item"><span>Fee (${feePct}%)</span><strong class="red">-${Gritzo.formatINR(feeVal)}</strong></div>
+                <div class="hl-m-item"><span>Credited</span><strong class="green">${Gritzo.formatINR(r.net_amount)}</strong></div>
               </div>`;
           } else if (r.type === 'recharge' && r.gateway) {
-            detailsHtml = `
-              <div class="rec-details" style="grid-template-columns:1fr 1fr;">
-                <div class="rd-item"><span>Gateway</span><strong>${r.gateway.toUpperCase()}</strong></div>
-                <div class="rd-item"><span>UTR / Ref</span><strong>${r.utr_ref || 'Not submitted'}</strong></div>
-                ${r.admin_note ? `<div class="rec-meta-line"><span>Note: ${r.admin_note}</span></div>` : ''}
+            trayHtml = `
+              <div class="hl-meta-tray cols-2">
+                <div class="hl-m-item"><span>Channel</span><strong>${String(r.gateway).toUpperCase()}</strong></div>
+                <div class="hl-m-item"><span>UTR / Ref</span><strong>${r.utr_ref || 'Not submitted'}</strong></div>
+                ${r.admin_note ? `<div class="hl-note">Note: ${r.admin_note}</div>` : ''}
               </div>`;
           }
-          const dirCls = r.direction === 'credit' ? 'is-credit' : 'is-debit';
           return `
-            <div class="rec-card ${dirCls}">
-              <div class="rec-top">
-                <div class="rec-left">
-                  <div class="rec-icon ${meta.cls}"><i class="${meta.icon}"></i></div>
-                  <div>
-                    <div class="rec-title-row">
-                      <span class="rec-title">${meta.title}</span>
-                      ${statusBadgeHtml(r.status)}
-                    </div>
-                    <div class="rec-desc">${r.description}</div>
-                    <div class="rec-date"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
-                  </div>
+            <div class="hl-card">
+              <div class="hl-head">
+                <div class="hl-cat">
+                  <span class="hl-cat-dot ${meta.dot}"><i class="${meta.icon}"></i></span>
+                  <span>${meta.title}</span>
                 </div>
-                <div class="rec-right">
-                  <div class="rec-amt ${r.direction}">${r.direction === 'credit' ? '+' : '-'}${Gritzo.formatINR(r.amount)}</div>
+                ${statusBadgeHtml(r.status)}
+              </div>
+              <div class="hl-body">
+                <div class="hl-info">
+                  <div class="hl-desc">${r.description || meta.title}</div>
+                  <div class="hl-time"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
+                </div>
+                <div class="hl-amt-box">
+                  <div class="hl-amt ${r.direction}">${r.direction === 'credit' ? '+' : '-'}${Gritzo.formatINR(r.amount)}</div>
+                  <span class="hl-dir-tag">${r.direction === 'credit' ? 'Credit' : 'Debit'}</span>
                 </div>
               </div>
-              ${detailsHtml}
+              ${trayHtml}
             </div>`;
         })
         .join('');
     }
 
-    async function switchTab(tab) {
-      document.querySelectorAll('.seg-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'recharge') document.title = 'Recharge Records | Himalaya';
-      else if (tab === 'withdraw') document.title = 'Withdrawal Records | Himalaya';
-      else document.title = 'Account Record | Himalaya';
-
-      if (window.__PAGE_DATA__ && window.__PAGE_DATA__.tab === tab) {
-        const pd = window.__PAGE_DATA__;
-        window.__PAGE_DATA__ = null;
-        renderRecords(tab, pd.records);
-        if (tab === 'recharge' && (pd.records || []).some((r) => r.status === 'pending')) {
-          clearTimeout(window._rechPollTimer);
-          window._rechPollTimer = setTimeout(() => {
-            if (document.querySelector('.seg-tab.active')?.dataset.tab === 'recharge') switchTab('recharge');
-          }, 3000);
-        }
-        return;
-      }
-
-      const res = await Gritzo.api('/api/profit?tab=' + encodeURIComponent(tab));
-      const recs = res.ok ? res.records : [];
-      renderRecords(tab, recs);
-      if (tab === 'recharge' && recs.some((r) => r.status === 'pending')) {
-        clearTimeout(window._rechPollTimer);
-        window._rechPollTimer = setTimeout(() => {
-          if (document.querySelector('.seg-tab.active')?.dataset.tab === 'recharge') switchTab('recharge');
-        }, 3000);
-      }
+    if (window.__PAGE_DATA__ && Array.isArray(window.__PAGE_DATA__.records)) {
+      renderRecords(window.__PAGE_DATA__.records);
+      window.__PAGE_DATA__ = null;
+    } else {
+      Gritzo.api('/api/profit?tab=all').then((res) => renderRecords(res.ok ? res.records : []));
     }
-
-    switchTab(['all', 'recharge', 'withdraw'].includes(urlTab) ? urlTab : 'all');
   </script>
 </body>
 </html>

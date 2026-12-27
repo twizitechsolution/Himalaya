@@ -292,38 +292,72 @@ router.get('/app/purchase', requireUserPage, async (req, res) => {
     plans: rows,
   });
 });
+router.get('/app/deposit-history', requireUserPage, async (req, res) => {
+  const records = await getUserMergedRechargeRecords(req.user.id);
+  await sendView(res, 'deposit_history.html', req, { records });
+});
+
+router.get('/app/withdrawal-history', requireUserPage, async (req, res) => {
+  const rows = (
+    await db.all(
+      'SELECT id, amount, fee, net_amount, realname, bank_account, ifsc, status, admin_note, created_at FROM withdrawals WHERE user_id = ? ORDER BY id DESC',
+      [req.user.id]
+    )
+  ).map((w) => ({
+    id: w.id,
+    type: 'withdraw',
+    direction: 'debit',
+    amount: w.amount,
+    fee: w.fee,
+    net_amount: w.net_amount,
+    realname: w.realname,
+    bank_account: w.bank_account,
+    ifsc: w.ifsc,
+    status: w.status,
+    admin_note: w.admin_note || '',
+    description: 'Bank Withdrawal via IMPS/NEFT',
+    created_at: w.created_at,
+  }));
+  await sendView(res, 'withdrawal_history.html', req, { records: rows });
+});
+
 router.get('/app/profit', requireUserPage, async (req, res) => {
-  const tab = String(req.query.tab || 'all').toLowerCase();
-  let rows;
-  if (tab === 'recharge') {
-    rows = await getUserMergedRechargeRecords(req.user.id);
-  } else if (tab === 'withdraw') {
-    rows = (
-      await db.all(
-        'SELECT id, amount, fee, net_amount, realname, bank_account, ifsc, status, admin_note, created_at FROM withdrawals WHERE user_id = ? ORDER BY id DESC',
-        [req.user.id]
-      )
-    ).map((w) => ({
-      id: w.id,
-      type: 'withdraw',
-      direction: 'debit',
-      amount: w.amount,
-      fee: w.fee,
-      net_amount: w.net_amount,
-      realname: w.realname,
-      bank_account: w.bank_account,
-      ifsc: w.ifsc,
-      status: w.status,
-      admin_note: w.admin_note || '',
-      description: 'Bank Withdrawal via IMPS/NEFT',
-      created_at: w.created_at,
-    }));
-  } else {
-    rows = (
-      await db.all('SELECT * FROM transactions WHERE user_id = ? ORDER BY id DESC LIMIT 100', [req.user.id])
-    ).map((t) => ({ ...t, status: 'approved' }));
-  }
-  await sendView(res, 'profit.html', req, { tab, records: rows });
+  const txRows = (
+    await db.all('SELECT * FROM transactions WHERE user_id = ? ORDER BY id DESC LIMIT 120', [req.user.id])
+  ).map((t) => ({ ...t, status: 'approved' }));
+
+  const extraDeposits = (await getUserMergedRechargeRecords(req.user.id)).filter(
+    (d) => String(d.status || '').toLowerCase() !== 'approved'
+  );
+
+  const extraWithdraws = (
+    await db.all(
+      "SELECT id, amount, fee, net_amount, realname, bank_account, ifsc, status, admin_note, created_at FROM withdrawals WHERE user_id = ? AND status != 'approved' ORDER BY id DESC",
+      [req.user.id]
+    )
+  ).map((w) => ({
+    id: `wd-${w.id}`,
+    type: 'withdraw',
+    direction: 'debit',
+    amount: w.amount,
+    fee: w.fee,
+    net_amount: w.net_amount,
+    realname: w.realname,
+    bank_account: w.bank_account,
+    ifsc: w.ifsc,
+    status: w.status,
+    admin_note: w.admin_note || '',
+    description: 'Bank Withdrawal via IMPS/NEFT',
+    created_at: w.created_at,
+  }));
+
+  const rows = [...txRows, ...extraDeposits, ...extraWithdraws].sort((a, b) => {
+    const ta = new Date(String(a.created_at || '').includes('T') ? a.created_at : String(a.created_at || '').replace(' ', 'T') + 'Z').getTime() || 0;
+    const tb = new Date(String(b.created_at || '').includes('T') ? b.created_at : String(b.created_at || '').replace(' ', 'T') + 'Z').getTime() || 0;
+    return tb - ta;
+  });
+
+  await sendView(res, 'profit.html', req, { tab: 'all', records: rows });
 });
 router.get('/app/about', requireUserPage, (req, res) => sendView(res, 'about.html', req));
 

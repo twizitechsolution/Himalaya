@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Withdrawal History | Himalaya</title>
+  <link rel="icon" href="/assets/img/himalaya-invest-logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap { padding: 14px; }
+    .hist-hero {
+      background: var(--grad-primary);
+      border-radius: 20px;
+      padding: 16px;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .hist-hero::after {
+      content: ''; position: absolute; width: 130px; height: 130px; border-radius: 50%;
+      background: rgba(245, 130, 32, 0.16); top: -40px; right: -30px; pointer-events: none;
+    }
+    .hh-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+    .hh-title { font-size: 16px; font-weight: 800; }
+    .hh-sub { font-size: 11.5px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+    .hh-pill {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    }
+    .hh-stats {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.16);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 2;
+    }
+    .hh-s-lbl { font-size: 10.5px; color: rgba(255,255,255,0.78); font-weight: 600; text-transform: uppercase; }
+    .hh-s-val { font-size: 16px; font-weight: 800; color: #fff; margin-top: 2px; }
+
+    .ledger-list { display: flex; flex-direction: column; gap: 11px; }
+    .hl-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow-xs);
+    }
+    .hl-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 14px; background: var(--primary-soft-2); border-bottom: 1px solid var(--border-subtle);
+    }
+    .hl-cat {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11.5px; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .hl-cat-dot {
+      width: 22px; height: 22px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-dark);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
+    }
+    .hl-status {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .hl-status.approved { background: var(--success-soft); color: var(--success); border: 1px solid #BBF7D0; }
+    .hl-status.pending { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border); }
+    .hl-status.rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid #FECACA; }
+    .hl-body {
+      padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .hl-desc { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .hl-time { margin-top: 5px; font-size: 11px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+    .hl-amt { font-size: 16.5px; font-weight: 800; color: var(--danger); font-variant-numeric: tabular-nums; }
+    .hl-meta-tray {
+      margin: 0 14px 13px; padding: 9px 11px; background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle); border-radius: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .hl-m-item span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .hl-m-item strong { display: block; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .hl-m-item strong.green { color: var(--success); }
+    .hl-m-item strong.red { color: var(--danger); }
+    .hl-note { grid-column: 1 / -1; border-top: 1px dashed var(--border); padding-top: 6px; font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/withdrawal"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Withdrawal History</span>
+    </div>
+
+    <div class="wrap">
+      <div class="hist-hero">
+        <div class="hh-top">
+          <div>
+            <div class="hh-title">Withdrawal Records</div>
+            <div class="hh-sub">IMPS / NEFT bank payout status</div>
+          </div>
+          <span class="hh-pill" id="wdCountPill">0 Requests</span>
+        </div>
+        <div class="hh-stats">
+          <div>
+            <div class="hh-s-lbl">Paid Out Total</div>
+            <div class="hh-s-val" id="wdApprovedAmt">₹0.00</div>
+          </div>
+          <div style="border-left:1px solid rgba(255,255,255,0.18);padding-left:12px;">
+            <div class="hh-s-lbl">Pending Requests</div>
+            <div class="hh-s-val" id="wdPendingCnt">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger-list" id="wdList"></div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('mine');
+
+    function formatDateIST(sqlStr) {
+      if (!sqlStr) return '';
+      const d = new Date(sqlStr.includes('T') ? sqlStr : sqlStr.replace(' ', 'T') + 'Z');
+      if (Number.isNaN(d.getTime())) return sqlStr;
+      return d.toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+    }
+
+    function statusBadgeHtml(status) {
+      const s = String(status || 'approved').toLowerCase();
+      if (s === 'pending') return `<span class="hl-status pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
+      if (s === 'failed') return `<span class="hl-status rejected"><i class="fa-solid fa-circle-xmark"></i> Failed</span>`;
+      if (s === 'rejected' || s === 'cancelled') return `<span class="hl-status rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`;
+      return `<span class="hl-status approved"><i class="fa-solid fa-circle-check"></i> Success</span>`;
+    }
+
+    function renderWithdrawals(records) {
+      const list = records || [];
+      document.getElementById('wdCountPill').textContent = `${list.length} ${list.length === 1 ? 'Request' : 'Requests'}`;
+      const paidSum = list.filter((r) => String(r.status).toLowerCase() === 'approved').reduce((a, b) => a + Number(b.net_amount || b.amount || 0), 0);
+      const pendingCnt = list.filter((r) => String(r.status).toLowerCase() === 'pending').length;
+      document.getElementById('wdApprovedAmt').textContent = Gritzo.formatINR(paidSum);
+      document.getElementById('wdPendingCnt').textContent = pendingCnt;
+
+      const c = document.getElementById('wdList');
+      if (list.length === 0) {
+        c.innerHTML = `<div class="empty-state"><i class="fa-solid fa-money-bill-transfer"></i><div style="font-weight:700;color:var(--ink);">No withdrawal records found</div></div>`;
+        return;
+      }
+
+      c.innerHTML = list
+        .map((r) => {
+          const feeVal = Number(r.fee || 0);
+          const feePct = r.amount > 0 ? Math.round((feeVal / r.amount) * 100) : 0;
+          return `
+          <div class="hl-card">
+            <div class="hl-head">
+              <div class="hl-cat">
+                <span class="hl-cat-dot"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                <span>Bank Withdrawal</span>
+              </div>
+              ${statusBadgeHtml(r.status)}
+            </div>
+            <div class="hl-body">
+              <div>
+                <div class="hl-desc">${r.description || 'Bank Withdrawal via IMPS/NEFT'}</div>
+                <div class="hl-time"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
+              </div>
+              <div class="hl-amt">-${Gritzo.formatINR(r.amount)}</div>
+            </div>
+            <div class="hl-meta-tray">
+              <div class="hl-m-item"><span>Requested</span><strong>${Gritzo.formatINR(r.amount)}</strong></div>
+              <div class="hl-m-item"><span>Fee (${feePct}%)</span><strong class="red">-${Gritzo.formatINR(feeVal)}</strong></div>
+              <div class="hl-m-item"><span>Credited</span><strong class="green">${Gritzo.formatINR(r.net_amount)}</strong></div>
+              ${r.admin_note ? `<div class="hl-note">Note: ${r.admin_note}</div>` : ''}
+            </div>
+          </div>`;
+        })
+        .join('');
+    }
+
+    if (window.__PAGE_DATA__ && Array.isArray(window.__PAGE_DATA__.records)) {
+      renderWithdrawals(window.__PAGE_DATA__.records);
+      window.__PAGE_DATA__ = null;
+    } else {
+      Gritzo.api('/api/profit?tab=withdraw').then((res) => renderWithdrawals(res.ok ? res.records : []));
+    }
+  </script>
+</body>
+</html>
