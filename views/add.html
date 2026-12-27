@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bank Account | Himalaya</title>
+  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap { padding: 14px; }
+
+    /* Live Virtual Bank Card Preview */
+    .v-card {
+      background: linear-gradient(135deg, #003C39 0%, #006B66 60%, #008A83 100%);
+      color: #fff; border-radius: 20px; padding: 18px 18px 16px;
+      margin-bottom: 14px; position: relative; overflow: hidden;
+      border-bottom: 3px solid var(--accent); box-shadow: var(--shadow-md);
+    }
+    .v-card::after {
+      content: ''; position: absolute; right: -30px; bottom: -30px;
+      width: 120px; height: 120px; border-radius: 50%; background: rgba(245,130,32,0.18);
+    }
+    .vc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .vc-brand { font-size: 13px; font-weight: 800; letter-spacing: 0.6px; display: flex; align-items: center; gap: 7px; }
+    .vc-chip {
+      width: 34px; height: 24px; border-radius: 6px;
+      background: linear-gradient(135deg, #F89B3C, #D96B0F);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .vc-num { font-size: 18px; font-weight: 800; letter-spacing: 2px; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+    .vc-foot { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 2; }
+    .vc-lbl { font-size: 9.5px; color: rgba(255,255,255,0.72); text-transform: uppercase; letter-spacing: 0.6px; }
+    .vc-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+
+    .warn-badge {
+      background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border);
+      border-radius: 12px; padding: 10px 13px; font-size: 12.5px; font-weight: 700;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .warn-badge.ok { background: var(--success-soft); color: var(--success); border-color: #BBF7D0; }
+
+    .form-card {
+      background: var(--surface); border-radius: 18px; padding: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-xs);
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 6px; }
+    .field input {
+      width: 100%; height: 46px; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 0 13px; font-size: 14px; font-family: inherit; outline: none; color: var(--ink);
+      background: var(--surface-subtle);
+    }
+    .field input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(0,107,102,0.1); }
+    .terms-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin: 10px 0 16px; }
+    .terms-row input { width: 17px; height: 17px; accent-color: var(--primary); }
+    .terms-row a { color: var(--primary); font-weight: 700; text-decoration: underline; cursor: pointer; }
+    .submit-btn {
+      width: 100%; height: 48px; border: 0; border-radius: 13px;
+      background: var(--grad-accent); color: #fff; font-size: 14.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer; box-shadow: var(--shadow-accent);
+    }
+
+    .modal-ov {
+      position: fixed; inset: 0; background: rgba(0,36,34,0.6); z-index: 1000;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-ov.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 420px; max-height: 82vh; background: #fff;
+      border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      background: var(--grad-primary); color: #fff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+      border-bottom: 2px solid var(--accent);
+    }
+    .modal-body { padding: 16px; overflow-y: auto; font-size: 12.5px; line-height: 1.65; color: var(--ink-secondary); }
+    .modal-body h4 { color: var(--primary); margin: 10px 0 3px; font-size: 13px; }
+    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/mine"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Bank Account</span>
+    </div>
+
+    <div class="wrap">
+      <!-- Live Virtual Card Preview -->
+      <div class="v-card">
+        <div class="vc-top">
+          <span class="vc-brand"><i class="fa-solid fa-building-columns"></i> PAYOUT BANK</span>
+          <span class="vc-chip"></span>
+        </div>
+        <div class="vc-num" id="vcNum">•••• •••• •••• ••••</div>
+        <div class="vc-foot">
+          <div>
+            <div class="vc-lbl">Account Holder</div>
+            <div class="vc-val" id="vcName">NOT SET</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="vc-lbl">IFSC Code</div>
+            <div class="vc-val" id="vcIfsc">--------</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-badge" id="bankStatusBadge">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="bankStatusText">No bank details found</span>
+      </div>
+
+      <div class="form-card">
+        <form id="bankForm">
+          <div class="field">
+            <label for="realname">Account Holder Real Name</label>
+            <input type="text" id="realname" name="realname" placeholder="Enter recipient full name" required />
+          </div>
+          <div class="field">
+            <label for="bank_account">Bank Account Number</label>
+            <input type="text" id="bank_account" name="bank_account" placeholder="Enter bank account number" required />
+          </div>
+          <div class="field">
+            <label for="ifsc">Bank IFSC Code</label>
+            <input type="text" id="ifsc" name="ifsc" placeholder="e.g. SBIN0001234" required style="text-transform:uppercase;" />
+          </div>
+
+          <label class="terms-row">
+            <input type="checkbox" id="termsCheckbox" name="terms" />
+            <span>I agree to the <a onclick="openTerms(event)">Terms &amp; Conditions</a></span>
+          </label>
+
+          <button type="submit" class="submit-btn" id="submitBtn">Save Bank Account</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div class="modal-ov" id="termsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Bank Terms &amp; Conditions</span>
+        <button type="button" onclick="closeTerms()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>1. Bank Details Collection</h4>
+        <p>Your bank account details are collected strictly for processing IMPS/NEFT withdrawals.</p>
+        <h4>2. Accuracy Liability</h4>
+        <p>Users are solely responsible for ensuring the accuracy of account number and IFSC code.</p>
+        <h4>3. Name Matching</h4>
+        <p>Account holder real name must match your verified banking records.</p>
+        <h4>4. Indian Banking &amp; AML Guidelines</h4>
+        <p>All payouts comply with applicable Indian banking and anti-money laundering regulations.</p>
+        <h4>5. Processing Window</h4>
+        <p>Withdrawals are processed during operational hours (07:00 - 18:00).</p>
+        <h4>6. Single Binding</h4>
+        <p>Each user account may bind one active bank account at a time.</p>
+        <h4>7. Verification</h4>
+        <p>Platform administrators may verify bank details before approving large payouts.</p>
+        <h4>8. Security</h4>
+        <p>Never share your login password or OTP with anyone claiming to be support.</p>
+        <h4>9. Failed Transfers</h4>
+        <p>Failed transfers due to wrong IFSC/account will be refunded to your wallet balance.</p>
+        <h4>10. Modification</h4>
+        <p>You may update your bound bank account anytime from Bank Settings.</p>
+        <h4>11. Compliance</h4>
+        <p>Suspicious transactions may be held for compliance review.</p>
+        <h4>12. Contact &amp; Support</h4>
+        <p>Reach out to Telegram Support for banking inquiries.</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="submit-btn" onclick="acceptTerms()">I Understand &amp; Agree</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('mine');
+
+    function syncCardPreview() {
+      const name = document.getElementById('realname').value.trim();
+      const acc = document.getElementById('bank_account').value.trim();
+      const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
+      document.getElementById('vcName').textContent = name || 'NOT SET';
+      document.getElementById('vcIfsc').textContent = ifsc || '--------';
+      if (acc.length > 4) {
+        document.getElementById('vcNum').textContent = acc.replace(/(.{4})/g, '$1 ').trim();
+      } else {
+        document.getElementById('vcNum').textContent = acc || '•••• •••• •••• ••••';
+      }
+    }
+    ['realname', 'bank_account', 'ifsc'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', syncCardPreview);
+    });
+
+    function openTerms(e) { if (e) e.preventDefault(); document.getElementById('termsModal').classList.add('open'); }
+    function closeTerms() { document.getElementById('termsModal').classList.remove('open'); }
+    function acceptTerms() { document.getElementById('termsCheckbox').checked = true; closeTerms(); }
+
+    function applyBankData(bank) {
+      if (bank) {
+        document.getElementById('realname').value = bank.realname;
+        document.getElementById('bank_account').value = bank.bank_account;
+        document.getElementById('ifsc').value = bank.ifsc;
+        document.getElementById('termsCheckbox').checked = true;
+        const badge = document.getElementById('bankStatusBadge');
+        badge.classList.add('ok');
+        badge.querySelector('i').className = 'fa-solid fa-circle-check';
+        document.getElementById('bankStatusText').textContent = 'Bank account bound and verified';
+        syncCardPreview();
+      } else {
+        Gritzo.toast('Please add your bank details for withdrawals');
+      }
+    }
+
+    if (window.__USER_ME__) {
+      applyBankData(window.__USER_ME__.bank);
+      window.__USER_ME__ = null;
+    } else {
+      Gritzo.api('/api/bank').then((res) => { if (res.ok) applyBankData(res.bank); });
+    }
+
+    document.getElementById('bankForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      try {
+        const res = await Gritzo.api('/api/bank', {
+          method: 'POST',
+          body: JSON.stringify({
+            realname: document.getElementById('realname').value.trim(),
+            bank_account: document.getElementById('bank_account').value.trim(),
+            ifsc: document.getElementById('ifsc').value.trim(),
+            terms: document.getElementById('termsCheckbox').checked,
+          }),
+        });
+        Gritzo.toast(res.message || res.error);
+        if (res.ok) setTimeout(() => location.reload(), 1000);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

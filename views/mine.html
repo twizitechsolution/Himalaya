@@ -1,0 +1,405 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Profile | Himalaya</title>
+  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    /* Polished Mobile-App Profile Hero */
+    .prof-hero {
+      background: var(--grad-primary);
+      padding: 18px 16px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .prof-hero::after {
+      content: '';
+      position: absolute;
+      width: 170px; height: 170px; border-radius: 50%;
+      background: rgba(245, 130, 32, 0.16);
+      top: -55px; right: -45px;
+      pointer-events: none;
+    }
+    .prof-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .prof-identity { display: flex; align-items: center; gap: 12px; }
+    .prof-avatar {
+      width: 56px; height: 56px; border-radius: 17px;
+      background: var(--primary-dark) url('/assets/img/himalaya-logo.webp') center/cover no-repeat;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+    .prof-phone { font-size: 17px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .prof-id-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .id-chip {
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 10.5px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .vip-badge {
+      background: var(--grad-accent);
+      color: #fff;
+      font-size: 11px; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Floating White Wallet Sheet */
+    .wallet-sheet {
+      margin: -40px 14px 16px;
+      position: relative;
+      z-index: 5;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .ws-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ws-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .ws-bal { font-size: 27px; font-weight: 800; color: var(--ink); letter-spacing: -0.4px; margin-top: 2px; }
+    .ws-btns { display: flex; gap: 8px; }
+    .ws-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ws-btn.dep { background: var(--grad-primary); color: #fff; box-shadow: var(--shadow-primary); }
+    .ws-btn.wd { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border); }
+
+    .ws-divider {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      gap: 12px;
+    }
+    .ws-stat { display: flex; flex-direction: column; gap: 2px; }
+    .ws-stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .ws-stat-val { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
+
+    /* Grouped Mobile-App Settings Sections */
+    .settings-wrap { padding: 0 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .group-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 0 4px 6px;
+    }
+    .group-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.14s ease;
+    }
+    .set-row:last-child { border-bottom: 0; }
+    .set-row:active { background: var(--primary-soft-2); }
+    .set-left { display: flex; align-items: center; gap: 12px; }
+    .set-left img { width: 40px; height: 40px; display: block; flex-shrink: 0; }
+    .set-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .set-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .set-arrow { color: var(--muted-light); font-size: 12.5px; }
+    /* Modals for Support & Language */
+    .prof-modal-ov {
+      position: fixed; inset: 0; background: rgba(0,36,34,0.58);
+      backdrop-filter: blur(3px); z-index: 1000;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .prof-modal-ov.open { display: flex; }
+    .prof-modal-box {
+      width: 100%; max-width: 360px; background: #FFFFFF;
+      border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .pm-head {
+      background: var(--grad-primary); color: #fff; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 15px; font-weight: 700;
+    }
+    .pm-close {
+      background: rgba(255,255,255,0.16); border: 0; color: #fff;
+      width: 28px; height: 28px; border-radius: 50%; font-size: 18px; cursor: pointer;
+    }
+    .pm-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .pm-btn {
+      width: 100%; height: 44px; border-radius: 12px; border: 0;
+      font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+    }
+    .pm-btn.tg { background: var(--grad-primary); color: #fff; }
+    .pm-btn.sup { background: var(--grad-accent); color: #fff; }
+    .pm-btn.lang {
+      background: var(--surface-subtle); color: var(--ink);
+      border: 1.5px solid var(--border); justify-content: space-between; padding: 0 14px;
+    }
+    .pm-btn.lang i { opacity: 0; transition: opacity 0.15s ease; }
+    .pm-btn.lang.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .pm-btn.lang.active i { opacity: 1; color: var(--primary); }
+    .set-icon-box {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .set-icon-box.teal { background: var(--primary-soft); color: var(--primary); }
+    .set-icon-box.orange { background: var(--accent-soft); color: var(--accent-dark); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/home"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Profile</span>
+    </div>
+
+    <div class="prof-hero">
+      <div class="prof-row">
+        <div class="prof-identity">
+          <div class="prof-avatar"></div>
+          <div>
+            <div class="prof-phone" id="userPhoneText">---</div>
+            <div class="prof-id-row">
+              <span class="id-chip" id="userIdText">ID: ---</span>
+            </div>
+          </div>
+        </div>
+        <span class="vip-badge" id="vipPill"><i class="fa-solid fa-crown"></i> VIP0</span>
+      </div>
+    </div>
+
+    <div class="wallet-sheet">
+      <div class="ws-head">
+        <div>
+          <div class="ws-lbl">Available Balance</div>
+          <div class="ws-bal" id="balVal">₹0.00</div>
+        </div>
+        <div class="ws-btns">
+          <a href="/app/recharge" class="ws-btn dep">Deposit</a>
+          <a href="/app/withdrawal" class="ws-btn wd">Withdraw</a>
+        </div>
+      </div>
+      <div class="ws-divider">
+        <div class="ws-stat">
+          <span class="ws-stat-lbl">Total Withdraw</span>
+          <span class="ws-stat-val" id="withdrawVal">₹0.00</span>
+        </div>
+        <div class="ws-stat">
+          <span class="ws-stat-lbl">Recharge Wallet</span>
+          <span class="ws-stat-val" id="rechargeVal">₹0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-wrap">
+      <div>
+        <div class="group-label">Financial</div>
+        <div class="group-card">
+          <a href="/app/add" class="set-row">
+            <div class="set-left">
+              <img src="/assets/icons/v3/prof-bank.svg" alt="Bank Account" />
+              <div>
+                <div class="set-title">Bank Account</div>
+                <div class="set-sub">Bind or update payout bank details</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right set-arrow"></i>
+          </a>
+          <a href="/app/purchase" class="set-row">
+            <div class="set-left">
+              <img src="/assets/icons/v3/prof-invest.svg" alt="My Investment" />
+              <div>
+                <div class="set-title">My Investment</div>
+                <div class="set-sub">Track active plans &amp; earnings progress</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right set-arrow"></i>
+          </a>
+          <a href="/app/profit" class="set-row">
+            <div class="set-left">
+              <img src="/assets/icons/v3/prof-records.svg" alt="Account Record" />
+              <div>
+                <div class="set-title">Account Record</div>
+                <div class="set-sub">Deposits, credits &amp; withdrawal history</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right set-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-label">Information</div>
+        <div class="group-card">
+          <a href="/app/about" class="set-row">
+            <div class="set-left">
+              <img src="/assets/icons/v3/prof-company.svg" alt="Company Profile" />
+              <div>
+                <div class="set-title">Company Profile</div>
+                <div class="set-sub">Overview &amp; platform guidelines</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right set-arrow"></i>
+          </a>
+          <a href="javascript:void(0)" class="set-row" onclick="openSupportModal()">
+            <div class="set-left">
+              <img src="/assets/icons/v3/prof-support.svg" alt="Customer Support" />
+              <div>
+                <div class="set-title">Customer Support</div>
+                <div class="set-sub">Reach us on Telegram for quick help</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right set-arrow"></i>
+          </a>
+          <a href="javascript:void(0)" class="set-row" onclick="openLangModal()">
+            <div class="set-left">
+              <img src="/assets/icons/v3/prof-language.svg" alt="Language" />
+              <div>
+                <div class="set-title">Language</div>
+                <div class="set-sub" id="currentLangSub">English</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right set-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-card">
+          <a href="/app/logout" class="set-row" style="color:var(--danger);">
+            <div class="set-left">
+              <img src="/assets/icons/v3/prof-logout.svg" alt="Log Out" />
+              <div>
+                <div class="set-title" style="color:var(--danger);">Log Out</div>
+                <div class="set-sub">Sign out of your account</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right set-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <!-- Customer Support Modal -->
+  <div class="prof-modal-ov" id="supportModal">
+    <div class="prof-modal-box">
+      <div class="pm-head">
+        <span>Customer Support</span>
+        <button type="button" class="pm-close" onclick="closeSupportModal()">&times;</button>
+      </div>
+      <div class="pm-body">
+        <p style="font-size:13px;color:var(--muted);text-align:center;line-height:1.5;">
+          Need help with your account or payments? Connect with us on Telegram.
+        </p>
+        <a id="profTgChannel" href="https://t.me/+PFpsBOui5eg2ZTQ0" target="_blank" class="pm-btn tg">
+          <i class="fa-brands fa-telegram"></i> Telegram Channel
+        </a>
+        <a id="profTgSupport" href="https://t.me/gritzo000_milk" target="_blank" class="pm-btn sup">
+          <i class="fa-solid fa-headset"></i> Telegram Support
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Language Switcher Modal -->
+  <div class="prof-modal-ov" id="langModal">
+    <div class="prof-modal-box">
+      <div class="pm-head">
+        <span>Select Language</span>
+        <button type="button" class="pm-close" onclick="closeLangModal()">&times;</button>
+      </div>
+      <div class="pm-body">
+        <button type="button" class="pm-btn lang" id="langEnBtn" onclick="setLang('en')">
+          <span>English</span>
+          <i class="fa-solid fa-circle-check"></i>
+        </button>
+        <button type="button" class="pm-btn lang" id="langHiBtn" onclick="setLang('hi')">
+          <span>हिंदी (Hindi)</span>
+          <i class="fa-solid fa-circle-check"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('mine');
+
+    function openSupportModal() { document.getElementById('supportModal').classList.add('open'); }
+    function closeSupportModal() { document.getElementById('supportModal').classList.remove('open'); }
+    function openLangModal() { document.getElementById('langModal').classList.add('open'); }
+    function closeLangModal() { document.getElementById('langModal').classList.remove('open'); }
+
+    function applyLangUI(lang) {
+      const isHi = lang === 'hi';
+      document.getElementById('currentLangSub').textContent = isHi ? 'हिंदी (Hindi)' : 'English';
+      document.getElementById('langEnBtn').classList.toggle('active', !isHi);
+      document.getElementById('langHiBtn').classList.toggle('active', isHi);
+    }
+    function setLang(lang) {
+      try { localStorage.setItem('himalaya_lang', lang); } catch (_e) {}
+      applyLangUI(lang);
+      closeLangModal();
+      Gritzo.toast(lang === 'hi' ? 'भाषा: हिंदी सेट की गई' : 'Language set to English');
+    }
+    applyLangUI((() => { try { return localStorage.getItem('himalaya_lang') || 'en'; } catch (_e) { return 'en'; } })());
+
+    function applyMineMe(res) {
+      if (!res || !res.user) return;
+      const u = res.user;
+      document.getElementById('userIdText').textContent = `ID: #${u.id}`;
+      document.getElementById('userPhoneText').textContent = u.masked_phone || u.phone;
+      document.getElementById('vipPill').innerHTML = `<i class="fa-solid fa-crown"></i> ${u.vip_level}`;
+      document.getElementById('balVal').textContent = Gritzo.formatINR(u.balance);
+      document.getElementById('withdrawVal').textContent = Gritzo.formatINR(u.total_withdraw);
+      document.getElementById('rechargeVal').textContent = Gritzo.formatINR(u.total_recharge);
+      if (res.settings) {
+        if (res.settings.telegram_channel) document.getElementById('profTgChannel').href = res.settings.telegram_channel;
+        if (res.settings.telegram_support) document.getElementById('profTgSupport').href = res.settings.telegram_support;
+      }
+    }
+
+    if (window.__USER_ME__) {
+      applyMineMe(window.__USER_ME__);
+      window.__USER_ME__ = null;
+    } else {
+      Gritzo.api('/api/me').then((res) => { if (res.ok) applyMineMe(res); });
+    }
+  </script>
+</body>
+</html>

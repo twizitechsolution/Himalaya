@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Withdraw | Himalaya</title>
+  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .hdr-history-btn {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff; text-decoration: none; font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px;
+    }
+
+    /* Profile-matched Deep-Teal Hero Band */
+    .page-hero {
+      background: var(--grad-primary); padding: 16px 16px 56px;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; width: 170px; height: 170px; border-radius: 50%;
+      background: rgba(245, 130, 32, 0.16); top: -55px; right: -45px; pointer-events: none;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
+    .hero-lbl { font-size: 11.5px; color: rgba(255,255,255,0.8); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+    .hero-bal { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.5px; margin-top: 2px; }
+    .hero-fee-pill {
+      background: var(--grad-accent); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .hero-meta-row {
+      display: flex; align-items: center; gap: 14px; margin-top: 10px; position: relative; z-index: 2;
+      font-size: 11.5px; color: rgba(255,255,255,0.88); font-weight: 500;
+    }
+    .hero-meta-row i { color: var(--accent-light); margin-right: 4px; }
+
+    /* Overlapping White Payout Sheet */
+    .payout-sheet {
+      margin: -40px 14px 16px; position: relative; z-index: 5;
+      background: #FFFFFF; border-radius: 20px; padding: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-md);
+    }
+    .bank-select-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--primary-soft-2); border: 1.5px dashed var(--primary-border);
+      border-radius: 14px; padding: 12px 13px; cursor: pointer; margin-bottom: 14px;
+    }
+    .bs-left { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; color: var(--ink-secondary); font-weight: 600; }
+    .bs-ico {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--primary-soft);
+      color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bs-action { color: var(--accent-dark); font-size: 12.5px; font-weight: 800; flex-shrink: 0; }
+
+    .amt-input-wrap {
+      display: flex; align-items: center; background: var(--surface-subtle);
+      border: 1.8px solid var(--border); border-radius: 14px; padding: 0 14px; height: 54px; margin-bottom: 12px;
+    }
+    .amt-input-wrap:focus-within { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(0,107,102,0.1); }
+    .amt-input-wrap span { font-size: 22px; font-weight: 800; color: var(--primary); margin-right: 10px; }
+    .amt-input {
+      flex: 1; border: 0; outline: none; background: transparent;
+      font-size: 20px; font-weight: 800; font-family: inherit; color: var(--ink);
+    }
+
+    .calc-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: var(--primary-soft-2); border: 1px solid var(--border-subtle);
+      border-radius: 13px; padding: 10px 12px; margin-bottom: 14px;
+    }
+    .cs-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .cs-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .cs-val.fee { color: var(--danger); }
+    .cs-val.net { color: var(--success); }
+
+    .submit-btn {
+      width: 100%; height: 48px; border: 0; border-radius: 13px;
+      background: var(--grad-accent); color: #fff; font-size: 14.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer; box-shadow: var(--shadow-accent);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:disabled { opacity: 0.7; }
+
+    /* Line-by-Line Structured Withdrawal Guidelines */
+    .content-wrap { padding: 0 14px 20px; }
+    .group-label {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.7px; padding: 0 4px 6px;
+    }
+    .guide-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow-xs);
+    }
+    .guide-row {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .guide-row:last-child { border-bottom: 0; }
+    .g-num {
+      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .g-num.orange { background: var(--accent-soft); color: var(--accent-dark); }
+    .g-txt { font-size: 12.8px; color: var(--ink-secondary); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/home"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Withdraw</span>
+      <a class="hdr-history-btn" href="/app/profit?tab=withdraw">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>History</span>
+      </a>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-lbl">Withdrawable Balance</div>
+          <div class="hero-bal" id="balVal">₹0.00</div>
+        </div>
+        <span class="hero-fee-pill" id="feeBadge">Fee: --</span>
+      </div>
+      <div id="commBalLine" style="display:none;font-size:12px;color:#FCD9B6;margin-top:4px;font-weight:600;position:relative;z-index:2;"></div>
+      <div class="hero-meta-row">
+        <span><i class="fa-regular fa-clock"></i> <span id="hoursText">07:00 AM - 06:00 PM</span></span>
+      </div>
+    </div>
+
+    <div class="payout-sheet">
+      <div class="bank-select-row" onclick="location.href='/app/add'" id="bankBox">
+        <div class="bs-left">
+          <span class="bs-ico"><i class="fa-solid fa-building-columns"></i></span>
+          <span id="bankSummary">No bank account bound</span>
+        </div>
+        <span class="bs-action" id="bankAction">Add &rsaquo;</span>
+      </div>
+
+      <form id="withdrawForm">
+        <div class="amt-input-wrap">
+          <span>₹</span>
+          <input type="number" class="amt-input" id="withdrawAmt" name="amount" placeholder="Enter amount" min="1" required />
+        </div>
+        <div class="calc-strip">
+          <div>
+            <div class="cs-lbl" id="feeLabel">Service Fee</div>
+            <div class="cs-val fee" id="feeVal">₹0.00</div>
+          </div>
+          <div style="border-left:1px solid var(--border);padding-left:12px;">
+            <div class="cs-lbl">You Receive</div>
+            <div class="cs-val net" id="netVal">₹0.00</div>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="withdrawBtn">
+          <i class="fa-solid fa-paper-plane"></i> Submit Withdrawal
+        </button>
+      </form>
+    </div>
+
+    <div class="content-wrap">
+      <div class="group-label">Withdrawal Guidelines</div>
+      <div class="guide-card">
+        <div class="guide-row">
+          <span class="g-num">1</span>
+          <span class="g-txt" id="guideMinMax">Loading withdrawal limits...</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-num orange">2</span>
+          <span class="g-txt" id="guideHours">Loading withdrawal hours...</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-num">3</span>
+          <span class="g-txt" id="guideFee">Loading fee details...</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-num orange">4</span>
+          <span class="g-txt">Amounts are credited directly to your bound bank account via IMPS/NEFT.</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-num">5</span>
+          <span class="g-txt">Only 1 withdrawal request is allowed per user per day.</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-num orange">6</span>
+          <span class="g-txt">Level Income can be withdrawn directly without any plan purchase; plan earnings require VIP progression.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="vipModal" style="position:fixed;inset:0;background:rgba(0,36,34,0.62);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;">
+    <div style="width:100%;max-width:360px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,0.28);">
+      <div style="background:linear-gradient(135deg,#006B66,#004B47);color:#fff;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
+        <span><i class="fa-solid fa-crown"></i> VIP Plan Required</span>
+        <button type="button" onclick="document.getElementById('vipModal').style.display='none'" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button>
+      </div>
+      <div style="padding:20px 16px;text-align:center;">
+        <div style="font-size:38px;color:#006B66;margin-bottom:8px;"><i class="fa-solid fa-lock"></i></div>
+        <h3 id="vipModalTitle" style="font-size:17px;font-weight:700;color:#0F2928;margin-bottom:6px;">You must to buy VIP plan</h3>
+        <p id="vipModalDesc" style="font-size:13px;color:#52706D;">Please purchase a VIP plan first to unlock withdrawals.</p>
+      </div>
+      <div style="display:flex;gap:10px;padding:0 16px 16px;">
+        <button type="button" onclick="document.getElementById('vipModal').style.display='none'" style="flex:1;height:42px;border-radius:10px;border:0;background:#EBF6F5;color:#006B66;font-weight:700;cursor:pointer;">Close</button>
+        <button id="vipModalActionBtn" type="button" onclick="location.href='/app/home?tab=vip'" style="flex:1;height:42px;border-radius:10px;border:0;background:#F58220;color:#fff;font-weight:700;cursor:pointer;">Buy VIP Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('mine');
+    let feePct = 0;
+
+    const amtInput = document.getElementById('withdrawAmt');
+    amtInput.addEventListener('input', () => {
+      const val = parseFloat(amtInput.value) || 0;
+      const fee = Math.round(val * (feePct / 100) * 100) / 100;
+      const net = Math.max(0, val - fee);
+      document.getElementById('feeVal').textContent = Gritzo.formatINR(fee);
+      document.getElementById('netVal').textContent = Gritzo.formatINR(net);
+    });
+
+    function applyMeData(res) {
+      if (!res || !res.user) return;
+      document.getElementById('balVal').textContent = Gritzo.formatINR(res.user.balance);
+      const commBal = Number(res.user.commission_balance || 0);
+      const commLine = document.getElementById('commBalLine');
+      if (commBal > 0) {
+        commLine.textContent = `Direct Withdrawable (No VIP needed): ${Gritzo.formatINR(commBal)}`;
+        commLine.style.display = 'block';
+      } else {
+        commLine.style.display = 'none';
+      }
+      if (res.bank) {
+        const acct = res.bank.bank_account;
+        const masked = acct.length > 4 ? '****' + acct.slice(-4) : acct;
+        document.getElementById('bankSummary').textContent = `${res.bank.realname} (${masked} • ${res.bank.ifsc})`;
+        document.getElementById('bankAction').textContent = 'Edit ›';
+      }
+      if (res.settings) {
+        feePct = res.settings.withdrawal_fee_pct || 0;
+        const sTime = String(res.settings.withdrawal_start_hour || '07:00 AM');
+        const eTime = String(res.settings.withdrawal_end_hour || '06:00 PM');
+        document.getElementById('hoursText').textContent = `${sTime} - ${eTime}`;
+        document.getElementById('feeBadge').textContent = `Fee: ${feePct}%`;
+        document.getElementById('feeLabel').textContent = `Service Fee (${feePct}%)`;
+        document.getElementById('guideMinMax').textContent = `Minimum withdrawal is ₹${res.settings.min_withdrawal}, maximum is ₹${res.settings.max_withdrawal} per request.`;
+        document.getElementById('guideHours').textContent = `Withdrawal hours: Daily from ${sTime} to ${eTime}.`;
+        document.getElementById('guideFee').textContent = `Tax and banking processing charge is ${feePct}%.`;
+      }
+    }
+
+    if (window.__USER_ME__) {
+      applyMeData(window.__USER_ME__);
+      window.__USER_ME__ = null;
+    } else {
+      Gritzo.api('/api/me').then((res) => { if (res.ok) applyMeData(res); });
+    }
+
+    document.getElementById('withdrawForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('withdrawBtn');
+      btn.disabled = true;
+      try {
+        const res = await Gritzo.api('/api/withdraw', {
+          method: 'POST',
+          body: JSON.stringify({ amount: amtInput.value }),
+        });
+        if (!res.ok && res.code === 'VIP_REQUIRED') {
+          const planTitle = res.required_plan_title ? `${res.required_plan_title}${res.required_plan_price ? ' (₹' + res.required_plan_price + ')' : ''}` : '';
+          document.getElementById('vipModalTitle').textContent = planTitle ? `Buy ${planTitle}` : 'You must to buy VIP plan';
+          document.getElementById('vipModalDesc').textContent = res.error || 'Please purchase a VIP plan first to unlock withdrawals.';
+          const actionBtn = document.getElementById('vipModalActionBtn');
+          actionBtn.textContent = res.required_plan_title ? `Buy ${res.required_plan_title}` : 'Buy VIP Plan';
+          actionBtn.onclick = () => { location.href = res.required_plan_is_vip === false ? '/app/home' : '/app/home?tab=vip'; };
+          document.getElementById('vipModal').style.display = 'flex';
+          return;
+        }
+        Gritzo.toast(res.message || res.error, 2600);
+        if (res.ok) setTimeout(() => location.reload(), 1200);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Login | Himalaya</title>
+  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .auth-shell {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-page);
+      box-shadow: 0 0 36px rgba(0, 56, 53, 0.08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 24px;
+    }
+
+    /* Crystal-clear Full-Width 16:9 Studio Product Hero (shows full Himalaya logo + all 6 products unclipped) */
+    .auth-hero {
+      width: 100%;
+      height: 270px;
+      position: relative;
+      overflow: hidden;
+      background: #012E2B;
+    }
+    .auth-hero img.hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .hero-top {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+    }
+    .lang-wrap { position: relative; }
+    .lang-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 75, 71, 0.14);
+      color: var(--primary-dark); border-radius: 999px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700;
+      font-family: inherit; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+    .lang-menu {
+      position: absolute; top: calc(100% + 6px); right: 0;
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 12px; box-shadow: var(--shadow-md);
+      overflow: hidden; min-width: 118px; display: none; z-index: 20;
+    }
+    .lang-menu.open { display: block; }
+    .lang-menu button {
+      width: 100%; border: 0; background: #fff; padding: 10px 14px;
+      text-align: left; font-size: 13px; font-weight: 600; color: var(--ink);
+      cursor: pointer; font-family: inherit;
+    }
+    .lang-menu button:hover { background: var(--primary-soft); color: var(--primary); }
+
+    .hero-brand {
+      display: flex; align-items: center; gap: 13px;
+      position: relative; z-index: 2;
+    }
+    .hero-logo {
+      width: 58px; height: 58px; border-radius: 17px;
+      overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      background: var(--primary-dark); flex-shrink: 0;
+    }
+    .hero-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-title { font-size: 22px; font-weight: 800; color: #FFFFFF; line-height: 1.15; letter-spacing: 0.2px; }
+    .hero-sub { font-size: 12px; color: rgba(255, 255, 255, 0.82); margin-top: 3px; font-weight: 500; }
+
+    /* Clean Overlapping Floating White Auth Sheet (sits cleanly below product pedestal) */
+    .auth-sheet {
+      margin: -18px 14px 14px;
+      position: relative;
+      z-index: 5;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--primary-soft); padding: 4px;
+      border-radius: 13px; border: 1px solid var(--primary-border);
+      margin-bottom: 18px;
+    }
+    .mode-tab {
+      height: 38px; border-radius: 9px; text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--muted);
+    }
+    .mode-tab.active {
+      background: var(--grad-primary); color: #FFFFFF;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .sheet-title { font-size: 19px; font-weight: 800; color: var(--ink); }
+    .sheet-sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 18px; }
+
+    .f-group { margin-bottom: 14px; }
+    .f-label {
+      display: block; font-size: 10.5px; font-weight: 800;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px;
+      margin-bottom: 6px; padding-left: 2px;
+    }
+    .f-box {
+      display: flex; align-items: center;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 0 13px; height: 50px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .f-box:focus-within {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 107, 102, 0.10);
+    }
+    .f-ico { color: var(--primary); font-size: 15px; width: 20px; text-align: center; margin-right: 9px; flex-shrink: 0; }
+    .f-prefix {
+      font-size: 13.5px; font-weight: 700; color: var(--primary-dark);
+      padding-right: 9px; margin-right: 9px; border-right: 1px solid var(--border);
+    }
+    .f-box input {
+      flex: 1; border: 0; outline: none; background: transparent;
+      font-size: 14px; font-weight: 500; color: var(--ink); font-family: inherit; min-width: 0;
+    }
+    .f-action {
+      border: 0; background: transparent; color: var(--muted);
+      cursor: pointer; padding: 4px; font-size: 14px;
+    }
+
+    .btn-submit {
+      width: 100%; height: 48px; border: 0; border-radius: 13px;
+      background: var(--grad-primary); color: #FFFFFF;
+      font-family: inherit; font-size: 14.5px; font-weight: 800;
+      cursor: pointer; margin-top: 6px;
+      box-shadow: var(--shadow-primary);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:disabled { opacity: 0.7; cursor: wait; }
+
+    /* Grouped Footer Card (Matches Profile Settings style) */
+    .info-section { padding: 0 14px; display: flex; flex-direction: column; gap: 10px; }
+    .terms-card {
+      width: 100%; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow-xs); cursor: pointer; font-family: inherit; text-align: left;
+    }
+    .tc-left { display: flex; align-items: center; gap: 11px; }
+    .tc-ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+    .tc-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .tc-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .tc-arrow { color: var(--muted-light); font-size: 12px; }
+
+    .trust-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .trust-note i { color: var(--primary); font-size: 11px; }
+
+    /* Redesigned Terms & Conditions Modal (Numbered Clause Cards) */
+    .tc-ov {
+      position: fixed; inset: 0; background: rgba(0, 36, 34, 0.58);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      z-index: 1000; display: none; align-items: flex-end; justify-content: center;
+    }
+    .tc-ov.open { display: flex; }
+    .tc-sheet {
+      width: 100%; max-width: 480px; max-height: 86vh;
+      background: var(--bg-page); border-radius: 24px 24px 0 0;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .tc-head {
+      background: var(--grad-primary); color: #FFFFFF;
+      padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .tc-head-left { display: flex; align-items: center; gap: 11px; }
+    .tc-head-logo {
+      width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+    .tc-head-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .tc-ver {
+      font-size: 10px; font-weight: 800; background: var(--grad-accent);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .tc-head-sub { font-size: 11px; color: rgba(255, 255, 255, 0.8); margin-top: 2px; }
+    .tc-close {
+      width: 32px; height: 32px; border-radius: 50%; border: 0;
+      background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 19px; cursor: pointer;
+    }
+    .tc-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .tc-group {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-xs);
+    }
+    .clause-row {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .clause-row:last-child { border-bottom: 0; }
+    .cl-num {
+      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .clause-row:nth-child(even) .cl-num { background: var(--accent-soft); color: var(--accent-dark); }
+    .cl-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .cl-text { font-size: 12.2px; color: var(--muted); line-height: 1.5; }
+    .tc-foot {
+      padding: 12px 14px 16px; background: #FFFFFF; border-top: 1px solid var(--border);
+    }
+    .tc-ok-btn {
+      width: 100%; height: 44px; border: 0; border-radius: 12px;
+      background: var(--grad-accent); color: #FFFFFF;
+      font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: var(--shadow-accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-hero">
+      <img class="hero-photo" src="/assets/banners/login-hero-clean.jpg" alt="Himalaya Wellness" />
+      <div class="hero-top">
+        <div class="lang-wrap">
+          <button type="button" class="lang-pill" id="langBtn">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">ENG</span>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="hi">हिंदी</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-sheet">
+      <div class="mode-tabs">
+        <a href="/h5/pages/reset/login" class="mode-tab active">Login</a>
+        <a href="/h5/pages/reset/register" class="mode-tab">Register</a>
+      </div>
+
+      <h1 class="sheet-title" id="tTitle">Welcome Back</h1>
+      <p class="sheet-sub" id="tSub">Securely sign in to continue with Himalaya</p>
+
+      <form id="loginForm">
+        <div class="f-group">
+          <label class="f-label" for="phoneInput" id="tPhoneLbl">Phone Number</label>
+          <div class="f-box">
+            <i class="fa-solid fa-phone f-ico"></i>
+            <span class="f-prefix">+91</span>
+            <input id="phoneInput" name="phone" type="tel" placeholder="Enter Phone Number" autocomplete="tel" required />
+            <button type="button" class="f-action" id="clearPhoneBtn" title="Clear" style="display:none;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="passwordInput" id="tPassLbl">Password</label>
+          <div class="f-box">
+            <i class="fa-solid fa-lock f-ico"></i>
+            <input id="passwordInput" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="f-action" id="togglePassBtn" title="Toggle Password">
+              <i class="fa-regular fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="loginButton">
+          <i class="fa-solid fa-right-to-bracket"></i> <span>Login Now</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="info-section">
+      <button type="button" class="terms-card" id="openTermsBtn">
+        <div class="tc-left">
+          <span class="tc-ico"><i class="fa-solid fa-file-shield"></i></span>
+          <div>
+            <div class="tc-title">Terms &amp; Conditions</div>
+            <div class="tc-sub">Review platform policies &amp; guidelines</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right tc-arrow"></i>
+      </button>
+
+      <div class="trust-note">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span id="tTrustNote">Protected member portal &bull; Himalaya Wellness Hub</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+
+  <!-- Redesigned Terms & Conditions Sheet -->
+  <div class="tc-ov" id="termsModal">
+    <div class="tc-sheet">
+      <div class="tc-head">
+        <div class="tc-head-left">
+          <img class="tc-head-logo" src="/assets/img/himalaya-logo.webp" alt="Himalaya" />
+          <div>
+            <div class="tc-head-title">Terms &amp; Conditions <span class="tc-ver">v1.0</span></div>
+            <div class="tc-head-sub">Himalaya Member Agreement</div>
+          </div>
+        </div>
+        <button type="button" class="tc-close" id="closeTermsBtn">&times;</button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-group">
+          <div class="clause-row"><span class="cl-num">1</span><div><div class="cl-title">Eligibility</div><div class="cl-text">You must be at least 18 years old and legally permitted to use platform services in your jurisdiction.</div></div></div>
+          <div class="clause-row"><span class="cl-num">2</span><div><div class="cl-title">Account Registration</div><div class="cl-text">Provide accurate mobile number and personal details. Only one account per user is permitted.</div></div></div>
+          <div class="clause-row"><span class="cl-num">3</span><div><div class="cl-title">Plan Details</div><div class="cl-text">All plans carry fixed daily income and validity cycles as displayed on the dashboard at the time of purchase.</div></div></div>
+          <div class="clause-row"><span class="cl-num">4</span><div><div class="cl-title">Deposits &amp; Withdrawals</div><div class="cl-text">Deposits and withdrawals are processed through supported Indian banking channels during operational hours.</div></div></div>
+          <div class="clause-row"><span class="cl-num">5</span><div><div class="cl-title">Referral Program</div><div class="cl-text">Multi-tier referral rewards are credited automatically according to current platform settings.</div></div></div>
+          <div class="clause-row"><span class="cl-num">6</span><div><div class="cl-title">Prohibited Conduct</div><div class="cl-text">Automated bots, multiple fake accounts, or fraudulent chargebacks will result in immediate suspension.</div></div></div>
+          <div class="clause-row"><span class="cl-num">7</span><div><div class="cl-title">Privacy</div><div class="cl-text">Your phone number and bank details are stored securely solely for account verification and payouts.</div></div></div>
+          <div class="clause-row"><span class="cl-num">8</span><div><div class="cl-title">Limitation of Liability</div><div class="cl-text">The platform is not liable for delays caused by third-party banking networks or incorrect IFSC/account entries.</div></div></div>
+          <div class="clause-row"><span class="cl-num">9</span><div><div class="cl-title">Amendments</div><div class="cl-text">Plan terms and operational guidelines may be updated with notice on the platform.</div></div></div>
+          <div class="clause-row"><span class="cl-num">10</span><div><div class="cl-title">Support</div><div class="cl-text">For assistance, reach out via the Telegram Support channel listed in the app.</div></div></div>
+        </div>
+      </div>
+      <div class="tc-foot">
+        <button type="button" class="tc-ok-btn" id="okTermsBtn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const phoneInput = document.getElementById('phoneInput');
+    const clearPhoneBtn = document.getElementById('clearPhoneBtn');
+    const passwordInput = document.getElementById('passwordInput');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const loginButton = document.getElementById('loginButton');
+
+    function showToast(msg) {
+      const t = document.getElementById('gToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    phoneInput.addEventListener('input', () => {
+      clearPhoneBtn.style.display = phoneInput.value ? 'inline-flex' : 'none';
+    });
+    clearPhoneBtn.addEventListener('click', () => {
+      phoneInput.value = '';
+      clearPhoneBtn.style.display = 'none';
+      phoneInput.focus();
+    });
+
+    togglePassBtn.addEventListener('click', () => {
+      const isPass = passwordInput.type === 'password';
+      passwordInput.type = isPass ? 'text' : 'password';
+      eyeIcon.className = isPass ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+    });
+
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const langLabel = document.getElementById('langLabel');
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', () => langMenu.classList.remove('open'));
+    langMenu.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        if (lang === 'hi') {
+          langLabel.textContent = 'हिंदी';
+          document.getElementById('tTitle').textContent = 'वापसी पर स्वागत है';
+          document.getElementById('tSub').textContent = 'हिमालया के साथ जारी रखने के लिए सुरक्षित रूप से साइन इन करें';
+          document.getElementById('tPhoneLbl').textContent = 'फ़ोन नंबर';
+          document.getElementById('tPassLbl').textContent = 'पासवर्ड';
+          loginButton.querySelector('span').textContent = 'अभी लॉगिन करें';
+        } else {
+          langLabel.textContent = 'ENG';
+          document.getElementById('tTitle').textContent = 'Welcome Back';
+          document.getElementById('tSub').textContent = 'Securely sign in to continue with Himalaya';
+          document.getElementById('tPhoneLbl').textContent = 'Phone Number';
+          document.getElementById('tPassLbl').textContent = 'Password';
+          loginButton.querySelector('span').textContent = 'Login Now';
+        }
+        langMenu.classList.remove('open');
+      });
+    });
+
+    const termsModal = document.getElementById('termsModal');
+    const closeTerms = () => termsModal.classList.remove('open');
+    document.getElementById('openTermsBtn').addEventListener('click', () => termsModal.classList.add('open'));
+    document.getElementById('closeTermsBtn').addEventListener('click', closeTerms);
+    document.getElementById('okTermsBtn').addEventListener('click', closeTerms);
+    termsModal.addEventListener('click', (e) => { if (e.target === termsModal) closeTerms(); });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginButton.disabled = true;
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: phoneInput.value.trim(), password: passwordInput.value }),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.error || 'Login failed');
+          loginButton.disabled = false;
+          return;
+        }
+        showToast(data.message || 'Login Successful!');
+        setTimeout(() => { window.location.href = data.redirect || '/app/home'; }, 700);
+      } catch {
+        showToast('Network error. Please try again.');
+        loginButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* ==========================================================================
+   HIMALAYA — Clean Professional Design System
+   Colors extracted from attached Himalaya logo:
+     Primary: Deep Teal Green (#006B66 / #004B47 / #008E87)
+     Accent:  Himalaya Orange (#F58220 / #D96B0F)
+     Neutral: Crisp White (#FFFFFF) & Light Cool Surface (#F4F7F6)
+   ========================================================================== */
+
+:root {
+  --primary: #005F5A;
+  --primary-dark: #013330;
+  --primary-mid: #00726B;
+  --primary-light: #00877F;
+  --primary-soft: #EBF5F4;
+  --primary-soft-2: #F3F9F8;
+  --primary-border: #C7DFDC;
+
+  --accent: #F58220;
+  --accent-dark: #D96B0F;
+  --accent-light: #F89B3C;
+  --accent-soft: #FFF5EC;
+  --accent-border: #FCD9B6;
+
+  --bg-body: #E4ECEA;
+  --bg-page: #F3F7F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #F7FAFA;
+  --ink: #0D2624;
+  --ink-secondary: #2D4A47;
+  --muted: #58726F;
+  --muted-light: #859B98;
+  --border: #D9E6E4;
+  --border-subtle: #E9F0EE;
+
+  --success: #0D8A5E;
+  --success-soft: #E7F6F0;
+  --danger: #C53030;
+  --danger-soft: #FEF2F2;
+
+  --grad-primary: linear-gradient(135deg, #012E2B 0%, #005B56 62%, #00726B 100%);
+  --grad-accent: linear-gradient(135deg, #D96B0F 0%, #F58220 100%);
+
+  --shadow-xs: 0 1px 3px rgba(0, 56, 53, 0.05);
+  --shadow-sm: 0 4px 14px rgba(0, 56, 53, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 56, 53, 0.09);
+  --shadow-lg: 0 16px 40px rgba(0, 40, 38, 0.18);
+  --shadow-primary: 0 4px 12px rgba(0, 107, 102, 0.22);
+  --shadow-accent: 0 4px 12px rgba(245, 130, 32, 0.24);
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a { color: inherit; }
+
+.app-shell {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg-page);
+  position: relative;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 0 36px rgba(0, 56, 53, 0.08);
+  overflow-x: hidden;
+}
+
+/* Clean Top Header */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 56px;
+  background: var(--grad-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 0 52px;
+  box-shadow: 0 2px 12px rgba(0, 75, 71, 0.18);
+}
+
+.top-header .back-btn {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.top-header .back-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* Clean Professional Bottom Navigation (No underlines, crisp icons) */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: calc(62px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 20px rgba(0, 56, 53, 0.06);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 99;
+}
+
+.bottom-nav .nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #7D9290;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.16s ease;
+  user-select: none;
+}
+
+.bottom-nav .nav-icon-wrap {
+  width: 42px;
+  height: 28px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease;
+}
+
+.bottom-nav .nav-img {
+  width: 23px;
+  height: 23px;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.16s ease;
+}
+
+.bottom-nav .nav-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.bottom-nav .nav-item:hover { color: var(--primary); }
+
+.bottom-nav .nav-item.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.bottom-nav .nav-item.active .nav-icon-wrap {
+  background: var(--primary-soft);
+}
+
+.bottom-nav .nav-item.active .nav-img {
+  transform: scale(1.06);
+}
+
+/* Global Toast */
+#gToast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: rgba(17, 42, 41, 0.94);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-align: center;
+  max-width: 320px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+#gToast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Empty State — scoped to direct child icon only so button icons stay inline! */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.empty-state > i {
+  font-size: 34px;
+  color: var(--primary-border);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.brand-disclaimer {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--muted-light);
+  padding: 8px 16px 4px;
+  line-height: 1.45;
+}

@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>My Team | Himalaya</title>
+  <link rel="icon" href="/assets/img/himalaya-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    /* Matched to Profile Page Hero + Overlapping White Sheet */
+    .page-hero {
+      background: var(--grad-primary);
+      padding: 16px 16px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 170px; height: 170px; border-radius: 50%;
+      background: rgba(245, 130, 32, 0.16);
+      top: -55px; right: -45px;
+      pointer-events: none;
+    }
+    .hero-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: relative; z-index: 2;
+    }
+    .hero-left { display: flex; align-items: center; gap: 12px; }
+    .hero-ico {
+      width: 48px; height: 48px; border-radius: 15px;
+      background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .hero-title { font-size: 17px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .hero-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.8); margin-top: 3px; font-weight: 500; }
+    .hero-pill {
+      background: var(--grad-accent); color: #fff;
+      font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); flex-shrink: 0;
+    }
+
+    /* Overlapping White Summary Sheet */
+    .summary-sheet {
+      margin: -40px 14px 16px; position: relative; z-index: 5;
+      background: #FFFFFF; border-radius: 20px; padding: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-md);
+    }
+    .ss-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .ss-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .ss-val { font-size: 27px; font-weight: 800; color: var(--ink); letter-spacing: -0.4px; margin-top: 2px; }
+    .ss-action {
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      text-decoration: none; background: var(--grad-primary); color: #fff;
+      box-shadow: var(--shadow-primary); flex-shrink: 0;
+    }
+    .ss-divider {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border-subtle); padding-top: 12px; gap: 12px;
+    }
+    .ss-stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .ss-stat-val { font-size: 15px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+
+    /* Grouped Section matching Profile */
+    .content-wrap { padding: 0 14px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .group-label {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.7px; padding: 0 4px 6px;
+    }
+    .group-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow-xs);
+    }
+    .member-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 14px; border-bottom: 1px solid var(--border-subtle); gap: 10px;
+    }
+    .member-row:last-child { border-bottom: 0; }
+    .m-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .m-avatar {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--primary-soft); color: var(--primary);
+      font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .m-phone { font-size: 14px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .lvl-badge {
+      background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border);
+      font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+    }
+    .m-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .m-right { text-align: right; flex-shrink: 0; }
+    .m-rech { font-size: 14px; font-weight: 800; color: var(--primary-dark); }
+    .m-rech-lbl { font-size: 10.5px; color: var(--muted-light); font-weight: 600; }
+
+    .empty-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      margin-top: 14px; background: var(--accent-soft); color: var(--accent-dark);
+      border: 1px solid var(--accent-border); text-decoration: none;
+      padding: 9px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+    .empty-btn i { font-size: 12.5px; display: inline; margin: 0; color: var(--accent-dark); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/home"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Team</span>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-row">
+        <div class="hero-left">
+          <div class="hero-ico"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <div class="hero-title">Network Overview</div>
+            <div class="hero-sub">Track invited members &amp; earnings</div>
+          </div>
+        </div>
+        <a href="/app/invite" class="hero-pill"><i class="fa-solid fa-user-plus"></i> Invite</a>
+      </div>
+    </div>
+
+    <div class="summary-sheet">
+      <div class="ss-head">
+        <div>
+          <div class="ss-lbl">Total Commission</div>
+          <div class="ss-val" id="commVal">₹0.00</div>
+        </div>
+        <a href="/app/invite" class="ss-action">Share Link</a>
+      </div>
+      <div class="ss-divider">
+        <div>
+          <div class="ss-stat-lbl">Team Recharge</div>
+          <div class="ss-stat-val" id="teamRechVal">₹0.00</div>
+        </div>
+        <div>
+          <div class="ss-stat-lbl">Total Members</div>
+          <div class="ss-stat-val" id="totalMembersVal">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-wrap">
+      <div>
+        <div class="group-label" id="teamGroupLabel">Team Directory</div>
+        <div id="membersContainer"></div>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('team');
+
+    function applyTeamData(res) {
+      if (!res) return;
+      document.getElementById('commVal').textContent = Gritzo.formatINR(res.commission);
+      document.getElementById('teamRechVal').textContent = Gritzo.formatINR(res.team_recharge);
+      document.getElementById('totalMembersVal').textContent = res.total_members;
+      document.getElementById('teamGroupLabel').textContent = `Team Directory (${res.total_members})`;
+
+      const c = document.getElementById('membersContainer');
+      if (!res.members || res.members.length === 0) {
+        c.innerHTML = `
+          <div class="empty-state" style="border-radius:18px;">
+            <i class="fa-solid fa-users"></i>
+            <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">No team members yet</div>
+            <div style="font-size:12.5px;">Share your referral code to invite your first member.</div>
+            <a href="/app/invite" class="empty-btn">
+              <i class="fa-solid fa-gift"></i> Open Invite Page
+            </a>
+          </div>`;
+        return;
+      }
+      c.innerHTML = `<div class="group-card">${res.members
+        .map((m) => {
+          const initial = String(m.name || 'M').trim().charAt(0).toUpperCase();
+          return `
+        <div class="member-row">
+          <div class="m-left">
+            <div class="m-avatar">${initial}</div>
+            <div>
+              <div class="m-phone">${m.masked_phone} <span class="lvl-badge">L${m.level}</span></div>
+              <div class="m-sub">${m.name} &bull; ${m.vip_level}</div>
+            </div>
+          </div>
+          <div class="m-right">
+            <div class="m-rech">${Gritzo.formatINR(m.total_recharge)}</div>
+            <div class="m-rech-lbl">Recharge</div>
+          </div>
+        </div>`;
+        })
+        .join('')}</div>`;
+    }
+
+    if (window.__PAGE_DATA__) {
+      applyTeamData(window.__PAGE_DATA__);
+      window.__PAGE_DATA__ = null;
+    } else {
+      Gritzo.api('/api/team').then((res) => { if (res.ok) applyTeamData(res); });
+    }
+  </script>
+</body>
+</html>
