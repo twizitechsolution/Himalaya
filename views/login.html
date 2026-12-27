@@ -14,15 +14,13 @@
       width: 100%;
       margin: 0 auto;
       min-height: 100dvh;
-      max-height: 100dvh;
-      background: var(--bg-page);
+      background: #F4F7F6;
       box-shadow: 0 0 36px rgba(0, 56, 53, 0.08);
       display: flex;
       flex-direction: column;
       position: relative;
       overflow-x: hidden;
-      overflow-y: auto;
-      padding-bottom: 12px;
+      padding-bottom: 22px;
     }
 
     /* Full-width 16:9 Studio Product Hero — unclipped on mobile & desktop */
@@ -43,14 +41,14 @@
     }
     .hero-top {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       z-index: 10;
     }
     .lang-wrap { position: relative; }
     .lang-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid rgba(0, 75, 71, 0.14);
       color: var(--primary-dark); border-radius: 999px;
       padding: 6px 13px; font-size: 12px; font-weight: 700;
@@ -71,181 +69,204 @@
     }
     .lang-menu button:hover { background: var(--primary-soft); color: var(--primary); }
 
-    .hero-brand {
-      display: flex; align-items: center; gap: 13px;
-      position: relative; z-index: 2;
-    }
-    .hero-logo {
-      width: 58px; height: 58px; border-radius: 17px;
-      overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      background: var(--primary-dark); flex-shrink: 0;
-    }
-    .hero-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-title { font-size: 22px; font-weight: 800; color: #FFFFFF; line-height: 1.15; letter-spacing: 0.2px; }
-    .hero-sub { font-size: 12px; color: rgba(255, 255, 255, 0.82); margin-top: 3px; font-weight: 500; }
-
-    /* Compact Overlapping Floating White Auth Sheet — fits single mobile screen without scroll */
-    .auth-sheet {
-      margin: -14px 14px 10px;
+    /* Spacious Modern Auth Card */
+    .auth-card {
+      margin: -16px 14px 14px;
       position: relative;
       z-index: 5;
       background: #FFFFFF;
-      border-radius: 20px;
-      padding: 14px 15px 15px;
+      border-radius: 24px;
+      padding: 20px 18px 22px;
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 10px 30px rgba(1, 46, 43, 0.08);
     }
-    .mode-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--primary-soft); padding: 4px;
-      border-radius: 12px; border: 1px solid var(--primary-border);
-      margin-bottom: 12px;
+    .auth-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .mode-tab {
-      height: 36px; border-radius: 9px; text-decoration: none;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; color: var(--muted);
+    .auth-title { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+    .auth-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .switch-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary-soft-2); border: 1px solid var(--primary-border);
+      color: var(--primary-dark); text-decoration: none;
+      padding: 6px 6px 6px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
     }
-    .mode-tab.active {
-      background: var(--grad-primary); color: #FFFFFF;
-      box-shadow: var(--shadow-primary);
+    .switch-pill-ico {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--grad-primary); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px;
     }
 
-    .sheet-title { font-size: 17.5px; font-weight: 800; color: var(--ink); }
-    .sheet-sub { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
-
-    .f-group { margin-bottom: 10px; }
-    .f-label {
-      display: block; font-size: 10.5px; font-weight: 800;
-      color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px;
-      margin-bottom: 4px; padding-left: 2px;
+    /* Tactile Form Fields with Profile-style Squircle Icon Badges */
+    .form-stack { display: flex; flex-direction: column; gap: 15px; }
+    .phone-row { display: grid; grid-template-columns: 108px 1fr; gap: 10px; }
+    .cc-btn {
+      height: 52px; border-radius: 16px;
+      background: #F6FAF9; border: 1.5px solid var(--border);
+      padding: 0 11px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      font-family: inherit; font-size: 14px; font-weight: 700; color: var(--ink);
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .cc-btn:hover, .cc-btn:focus-visible { border-color: var(--primary); background: #FFFFFF; outline: none; }
+    .cc-flag { font-size: 19px; line-height: 1; }
+    .cc-chev { font-size: 11px; color: var(--muted); }
+
     .f-box {
-      display: flex; align-items: center;
-      background: var(--surface-subtle);
-      border: 1.5px solid var(--border);
-      border-radius: 12px; padding: 0 12px; height: 44px;
+      display: flex; align-items: center; gap: 11px;
+      background: #F6FAF9; border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 0 12px 0 9px; height: 52px;
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .f-box:focus-within {
-      background: #FFFFFF;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(0, 107, 102, 0.10);
+      background: #FFFFFF; border-color: var(--primary);
+      box-shadow: 0 0 0 3.5px rgba(0, 95, 90, 0.10);
     }
-    .f-ico { color: var(--primary); font-size: 15px; width: 20px; text-align: center; margin-right: 9px; flex-shrink: 0; }
-    .f-prefix {
-      font-size: 13.5px; font-weight: 700; color: var(--primary-dark);
-      padding-right: 9px; margin-right: 9px; border-right: 1px solid var(--border);
+    .f-ico-badge {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      background: #E6F4F3; border: 1px solid #C8E3E0;
+      color: var(--primary); display: flex; align-items: center; justify-content: center;
+      font-size: 14.5px;
+    }
+    .f-ico-badge.orange {
+      background: #FFF3E8; border-color: #FCD9B6; color: var(--accent-dark);
     }
     .f-box input {
       flex: 1; border: 0; outline: none; background: transparent;
-      font-size: 14px; font-weight: 500; color: var(--ink); font-family: inherit; min-width: 0;
+      font-size: 14.5px; font-weight: 600; color: var(--ink);
+      font-family: inherit; min-width: 0;
     }
+    .f-box input::placeholder { color: #8BA29F; font-weight: 500; }
     .f-action {
       border: 0; background: transparent; color: var(--muted);
-      cursor: pointer; padding: 4px; font-size: 14px;
+      cursor: pointer; padding: 5px; font-size: 15px;
     }
 
+    /* Primary Emerald Pill CTA */
     .btn-submit {
-      width: 100%; height: 44px; border: 0; border-radius: 12px;
+      width: 100%; height: 54px; border: 0; border-radius: 999px;
       background: var(--grad-primary); color: #FFFFFF;
-      font-family: inherit; font-size: 14px; font-weight: 800;
-      cursor: pointer; margin-top: 4px;
-      box-shadow: var(--shadow-primary);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-size: 15px; font-weight: 800;
+      cursor: pointer; margin-top: 8px; padding: 0 8px 0 22px;
+      box-shadow: 0 10px 22px rgba(0, 95, 90, 0.28);
+      display: flex; align-items: center; justify-content: space-between;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
+    .btn-submit:active { transform: scale(0.985); }
     .btn-submit:disabled { opacity: 0.7; cursor: wait; }
+    .btn-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #FFFFFF; color: var(--primary-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
 
-    /* Grouped Footer Card (Matches Profile Settings style) */
-    .info-section { padding: 0 14px; display: flex; flex-direction: column; gap: 7px; }
+    /* Footer Info Card */
+    .info-section { padding: 0 14px; display: flex; flex-direction: column; gap: 10px; }
     .terms-card {
       width: 100%; background: #FFFFFF; border: 1px solid var(--border);
-      border-radius: 15px; padding: 10px 13px;
+      border-radius: 18px; padding: 12px 14px;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: var(--shadow-xs); cursor: pointer; font-family: inherit; text-align: left;
     }
-    .tc-left { display: flex; align-items: center; gap: 11px; }
+    .tc-left { display: flex; align-items: center; gap: 12px; }
     .tc-ico {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--accent-soft); color: var(--accent-dark);
+      width: 38px; height: 38px; border-radius: 12px;
+      background: #FFF3E8; border: 1px solid #FCD9B6; color: var(--accent-dark);
       display: flex; align-items: center; justify-content: center; font-size: 15px;
     }
     .tc-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .tc-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
-    .tc-arrow { color: var(--muted-light); font-size: 12px; }
-
+    .tc-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .tc-arrow { color: #94A3B8; font-size: 12px; }
     .trust-note {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 6px;
+      text-align: center; font-size: 11.5px; color: var(--muted-light);
+      display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px;
     }
     .trust-note i { color: var(--primary); font-size: 11px; }
 
-    /* Redesigned Terms & Conditions Modal (Numbered Clause Cards) */
-    .tc-ov {
-      position: fixed; inset: 0; background: rgba(0, 36, 34, 0.58);
-      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    /* Bottom-Sheet Modals (Country Picker & Terms) */
+    .sheet-ov {
+      position: fixed; inset: 0; background: rgba(1, 38, 35, 0.56);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
       z-index: 1000; display: none; align-items: flex-end; justify-content: center;
     }
-    .tc-ov.open { display: flex; }
-    .tc-sheet {
-      width: 100%; max-width: 480px; max-height: 86vh;
-      background: var(--bg-page); border-radius: 24px 24px 0 0;
+    .sheet-ov.open { display: flex; }
+    .bs-sheet {
+      width: 100%; max-width: 480px; max-height: 82vh;
+      background: #FFFFFF; border-radius: 26px 26px 0 0;
       display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 -10px 40px rgba(1, 30, 28, 0.25);
     }
+    .bs-handle { width: 42px; height: 4px; border-radius: 999px; background: #D1DFDD; margin: 10px auto 4px; }
+    .bs-head {
+      padding: 10px 18px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .bs-head h3 { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .bs-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .bs-close {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+      background: #F6FAF9; color: var(--ink); font-size: 18px; cursor: pointer;
+    }
+    .cc-search-wrap { padding: 0 18px 12px; }
+    .cc-search {
+      width: 100%; height: 46px; border-radius: 14px;
+      border: 1.5px solid var(--border); background: #F6FAF9;
+      padding: 0 14px 0 40px; font-size: 14px; font-family: inherit; outline: none; color: var(--ink);
+    }
+    .cc-search:focus { border-color: var(--primary); background: #fff; }
+    .cc-search-box { position: relative; }
+    .cc-search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #6B8986; font-size: 14px; }
+    .cc-list { padding: 0 14px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .cc-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 12px; border-radius: 14px; cursor: pointer; border: 0; background: transparent;
+      width: 100%; text-align: left; font-family: inherit; transition: background 0.14s ease;
+    }
+    .cc-item:hover { background: #F4F8F7; }
+    .cc-item.active { background: var(--primary-soft-2); }
+    .cc-item-left { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .cc-item-right { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .cc-radio {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CBD5E1;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .cc-item.active .cc-radio { border-color: var(--primary); background: var(--primary); }
+    .cc-item.active .cc-radio::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+
+    /* Terms Sheet */
     .tc-head {
       background: var(--grad-primary); color: #FFFFFF;
       padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
     }
     .tc-head-left { display: flex; align-items: center; gap: 11px; }
-    .tc-head-logo {
-      width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-    }
+    .tc-head-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.35); }
     .tc-head-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
-    .tc-ver {
-      font-size: 10px; font-weight: 800; background: var(--grad-accent);
-      padding: 2px 8px; border-radius: 999px;
-    }
-    .tc-head-sub { font-size: 11px; color: rgba(255, 255, 255, 0.8); margin-top: 2px; }
-    .tc-close {
-      width: 32px; height: 32px; border-radius: 50%; border: 0;
-      background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 19px; cursor: pointer;
-    }
-    .tc-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .tc-group {
-      background: #FFFFFF; border: 1px solid var(--border);
-      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-xs);
-    }
-    .clause-row {
-      display: flex; align-items: flex-start; gap: 11px;
-      padding: 12px 14px; border-bottom: 1px solid var(--border-subtle);
-    }
+    .tc-ver { font-size: 10px; font-weight: 800; background: var(--grad-accent); padding: 2px 8px; border-radius: 999px; }
+    .tc-head-sub { font-size: 11px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+    .tc-close { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.16); color: #fff; font-size: 19px; cursor: pointer; }
+    .tc-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #F4F7F6; }
+    .tc-group { background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+    .clause-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); }
     .clause-row:last-child { border-bottom: 0; }
     .cl-num {
       width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
       background: var(--primary-soft); color: var(--primary);
-      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
-      margin-top: 1px;
+      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px;
     }
     .clause-row:nth-child(even) .cl-num { background: var(--accent-soft); color: var(--accent-dark); }
     .cl-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
     .cl-text { font-size: 12.2px; color: var(--muted); line-height: 1.5; }
-    .tc-foot {
-      padding: 12px 14px 16px; background: #FFFFFF; border-top: 1px solid var(--border);
-    }
+    .tc-foot { padding: 12px 14px 16px; background: #FFFFFF; border-top: 1px solid var(--border); }
     .tc-ok-btn {
       width: 100%; height: 44px; border: 0; border-radius: 12px;
-      background: var(--grad-accent); color: #FFFFFF;
+      background: var(--grad-primary); color: #FFFFFF;
       font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
-      box-shadow: var(--shadow-accent);
     }
   </style>
 </head>
@@ -267,41 +288,45 @@
       </div>
     </div>
 
-    <div class="auth-sheet">
-      <div class="mode-tabs">
-        <a href="/h5/pages/reset/login" class="mode-tab active">Login</a>
-        <a href="/h5/pages/reset/register" class="mode-tab">Register</a>
+    <div class="auth-card">
+      <div class="auth-head">
+        <div>
+          <h1 class="auth-title" id="tTitle">Welcome Back</h1>
+          <p class="auth-sub" id="tSub">Sign in to continue with Himalaya</p>
+        </div>
+        <a href="/h5/pages/reset/register" class="switch-pill">
+          <span>Register</span>
+          <span class="switch-pill-ico"><i class="fa-solid fa-user-plus"></i></span>
+        </a>
       </div>
 
-      <h1 class="sheet-title" id="tTitle">Welcome Back</h1>
-      <p class="sheet-sub" id="tSub">Securely sign in to continue with Himalaya</p>
-
-      <form id="loginForm">
-        <div class="f-group">
-          <label class="f-label" for="phoneInput" id="tPhoneLbl">Phone Number</label>
+      <form id="loginForm" class="form-stack">
+        <div class="phone-row">
+          <button type="button" class="cc-btn" id="ccBtn" onclick="openCountryModal()">
+            <span class="cc-flag" id="ccFlag">🇮🇳</span>
+            <span id="ccCode">+91</span>
+            <i class="fa-solid fa-chevron-down cc-chev"></i>
+          </button>
           <div class="f-box">
-            <i class="fa-solid fa-phone f-ico"></i>
-            <span class="f-prefix">+91</span>
-            <input id="phoneInput" name="phone" type="tel" placeholder="Enter Phone Number" autocomplete="tel" required />
-            <button type="button" class="f-action" id="clearPhoneBtn" title="Clear" style="display:none;">
-              <i class="fa-solid fa-xmark"></i>
+            <span class="f-ico-badge"><i class="fa-solid fa-mobile-screen-button"></i></span>
+            <input id="phoneInput" name="phone" type="tel" placeholder="Mobile number" required />
+            <button type="button" class="f-action" id="clearPhoneBtn" style="display:none;" title="Clear">
+              <i class="fa-solid fa-circle-xmark"></i>
             </button>
           </div>
         </div>
 
-        <div class="f-group">
-          <label class="f-label" for="passwordInput" id="tPassLbl">Password</label>
-          <div class="f-box">
-            <i class="fa-solid fa-lock f-ico"></i>
-            <input id="passwordInput" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
-            <button type="button" class="f-action" id="togglePassBtn" title="Toggle Password">
-              <i class="fa-regular fa-eye" id="eyeIcon"></i>
-            </button>
-          </div>
+        <div class="f-box">
+          <span class="f-ico-badge orange"><i class="fa-solid fa-lock"></i></span>
+          <input id="passwordInput" name="password" type="password" placeholder="Enter your password" required />
+          <button type="button" class="f-action" id="togglePassBtn" title="Toggle Password">
+            <i class="fa-regular fa-eye" id="eyeIcon"></i>
+          </button>
         </div>
 
         <button type="submit" class="btn-submit" id="loginButton">
-          <i class="fa-solid fa-right-to-bracket"></i> <span>Login Now</span>
+          <span id="tLoginBtn">Sign in to account</span>
+          <span class="btn-circle"><i class="fa-solid fa-arrow-right"></i></span>
         </button>
       </form>
     </div>
@@ -320,16 +345,35 @@
 
       <div class="trust-note">
         <i class="fa-solid fa-shield-halved"></i>
-        <span id="tTrustNote">Protected member portal &bull; Himalaya Wellness Hub</span>
+        <span>Protected member portal &bull; Himalaya Wellness Hub</span>
       </div>
     </div>
   </div>
 
-  <div id="gToast"></div>
+  <!-- Country Picker Bottom Sheet -->
+  <div class="sheet-ov" id="countryModal" onclick="if(event.target===this)closeCountryModal()">
+    <div class="bs-sheet">
+      <div class="bs-handle"></div>
+      <div class="bs-head">
+        <div>
+          <h3>Select country</h3>
+          <p>Sets the dialling code for your number</p>
+        </div>
+        <button type="button" class="bs-close" onclick="closeCountryModal()">&times;</button>
+      </div>
+      <div class="cc-search-wrap">
+        <div class="cc-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="cc-search" id="ccSearch" placeholder="Search country or code" oninput="renderCountries(this.value)" />
+        </div>
+      </div>
+      <div class="cc-list" id="ccList"></div>
+    </div>
+  </div>
 
-  <!-- Redesigned Terms & Conditions Sheet -->
-  <div class="tc-ov" id="termsModal">
-    <div class="tc-sheet">
+  <!-- Terms & Conditions Sheet -->
+  <div class="sheet-ov" id="termsModal">
+    <div class="bs-sheet" style="max-height:86vh;">
       <div class="tc-head">
         <div class="tc-head-left">
           <img class="tc-head-logo" src="/assets/img/himalaya-invest-logo.png" alt="Himalaya" />
@@ -344,14 +388,10 @@
         <div class="tc-group">
           <div class="clause-row"><span class="cl-num">1</span><div><div class="cl-title">Eligibility</div><div class="cl-text">You must be at least 18 years old and legally permitted to use platform services in your jurisdiction.</div></div></div>
           <div class="clause-row"><span class="cl-num">2</span><div><div class="cl-title">Account Registration</div><div class="cl-text">Provide accurate mobile number and personal details. Only one account per user is permitted.</div></div></div>
-          <div class="clause-row"><span class="cl-num">3</span><div><div class="cl-title">Plan Details</div><div class="cl-text">All plans carry fixed daily income and validity cycles as displayed on the dashboard at the time of purchase.</div></div></div>
+          <div class="clause-row"><span class="cl-num">3</span><div><div class="cl-title">Plan Details</div><div class="cl-text">All plans carry fixed income and validity cycles as displayed on the dashboard at the time of purchase.</div></div></div>
           <div class="clause-row"><span class="cl-num">4</span><div><div class="cl-title">Deposits &amp; Withdrawals</div><div class="cl-text">Deposits and withdrawals are processed through supported Indian banking channels during operational hours.</div></div></div>
           <div class="clause-row"><span class="cl-num">5</span><div><div class="cl-title">Referral Program</div><div class="cl-text">Multi-tier referral rewards are credited automatically according to current platform settings.</div></div></div>
-          <div class="clause-row"><span class="cl-num">6</span><div><div class="cl-title">Prohibited Conduct</div><div class="cl-text">Automated bots, multiple fake accounts, or fraudulent chargebacks will result in immediate suspension.</div></div></div>
-          <div class="clause-row"><span class="cl-num">7</span><div><div class="cl-title">Privacy</div><div class="cl-text">Your phone number and bank details are stored securely solely for account verification and payouts.</div></div></div>
-          <div class="clause-row"><span class="cl-num">8</span><div><div class="cl-title">Limitation of Liability</div><div class="cl-text">The platform is not liable for delays caused by third-party banking networks or incorrect IFSC/account entries.</div></div></div>
-          <div class="clause-row"><span class="cl-num">9</span><div><div class="cl-title">Amendments</div><div class="cl-text">Plan terms and operational guidelines may be updated with notice on the platform.</div></div></div>
-          <div class="clause-row"><span class="cl-num">10</span><div><div class="cl-title">Support</div><div class="cl-text">For assistance, reach out via the Telegram Support channel listed in the app.</div></div></div>
+          <div class="clause-row"><span class="cl-num">6</span><div><div class="cl-title">Support</div><div class="cl-text">For assistance, reach out via the Telegram Support channel listed in the app.</div></div></div>
         </div>
       </div>
       <div class="tc-foot">
@@ -360,7 +400,54 @@
     </div>
   </div>
 
+  <div id="gToast"></div>
+
   <script>
+    const COUNTRIES = [
+      { flag: '🇮🇳', name: 'India', code: '+91' },
+      { flag: '🇺🇸', name: 'United States', code: '+1' },
+      { flag: '🇬🇧', name: 'United Kingdom', code: '+44' },
+      { flag: '🇦🇪', name: 'United Arab Emirates', code: '+971' },
+      { flag: '🇵🇰', name: 'Pakistan', code: '+92' },
+      { flag: '🇧🇩', name: 'Bangladesh', code: '+880' },
+      { flag: '🇳🇵', name: 'Nepal', code: '+977' },
+      { flag: '🇸🇦', name: 'Saudi Arabia', code: '+966' },
+      { flag: '🇸🇬', name: 'Singapore', code: '+65' },
+      { flag: '🇲🇾', name: 'Malaysia', code: '+60' },
+      { flag: '🇦🇺', name: 'Australia', code: '+61' },
+      { flag: '🇨🇦', name: 'Canada', code: '+1' },
+    ];
+    let selectedCountry = COUNTRIES[0];
+
+    function renderCountries(filter = '') {
+      const q = String(filter || '').trim().toLowerCase();
+      const list = COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.code.includes(q));
+      document.getElementById('ccList').innerHTML = list
+        .map((c) => {
+          const active = c.name === selectedCountry.name && c.code === selectedCountry.code;
+          return `
+            <button type="button" class="cc-item ${active ? 'active' : ''}" onclick='pickCountry(${JSON.stringify(c)})'>
+              <span class="cc-item-left"><span style="font-size:21px;">${c.flag}</span><span>${c.name}</span></span>
+              <span class="cc-item-right"><span>${c.code}</span><span class="cc-radio"></span></span>
+            </button>`;
+        })
+        .join('');
+    }
+    function pickCountry(c) {
+      selectedCountry = c;
+      document.getElementById('ccFlag').textContent = c.flag;
+      document.getElementById('ccCode').textContent = c.code;
+      closeCountryModal();
+    }
+    function openCountryModal() {
+      document.getElementById('ccSearch').value = '';
+      renderCountries('');
+      document.getElementById('countryModal').classList.add('open');
+    }
+    function closeCountryModal() {
+      document.getElementById('countryModal').classList.remove('open');
+    }
+
     const phoneInput = document.getElementById('phoneInput');
     const clearPhoneBtn = document.getElementById('clearPhoneBtn');
     const passwordInput = document.getElementById('passwordInput');
@@ -401,21 +488,16 @@
     document.addEventListener('click', () => langMenu.classList.remove('open'));
     langMenu.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const lang = btn.dataset.lang;
-        if (lang === 'hi') {
+        if (btn.dataset.lang === 'hi') {
           langLabel.textContent = 'हिंदी';
           document.getElementById('tTitle').textContent = 'वापसी पर स्वागत है';
-          document.getElementById('tSub').textContent = 'हिमालया के साथ जारी रखने के लिए सुरक्षित रूप से साइन इन करें';
-          document.getElementById('tPhoneLbl').textContent = 'फ़ोन नंबर';
-          document.getElementById('tPassLbl').textContent = 'पासवर्ड';
-          loginButton.querySelector('span').textContent = 'अभी लॉगिन करें';
+          document.getElementById('tSub').textContent = 'हिमालया के साथ जारी रखने के लिए साइन इन करें';
+          document.getElementById('tLoginBtn').textContent = 'अभी लॉगिन करें';
         } else {
           langLabel.textContent = 'ENG';
           document.getElementById('tTitle').textContent = 'Welcome Back';
-          document.getElementById('tSub').textContent = 'Securely sign in to continue with Himalaya';
-          document.getElementById('tPhoneLbl').textContent = 'Phone Number';
-          document.getElementById('tPassLbl').textContent = 'Password';
-          loginButton.querySelector('span').textContent = 'Login Now';
+          document.getElementById('tSub').textContent = 'Sign in to continue with Himalaya';
+          document.getElementById('tLoginBtn').textContent = 'Sign in to account';
         }
         langMenu.classList.remove('open');
       });
