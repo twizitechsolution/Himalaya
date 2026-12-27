@@ -10,49 +10,27 @@
   <link rel="stylesheet" href="/assets/css/common.css" />
   <style>
     .auth-shell {
-      max-width: 480px;
-      width: 100%;
-      margin: 0 auto;
-      min-height: 100dvh;
-      background: #F4F7F6;
-      box-shadow: 0 0 36px rgba(0, 56, 53, 0.08);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-      padding-bottom: 22px;
+      max-width: 480px; width: 100%; margin: 0 auto; min-height: 100dvh;
+      background: #F4F7F6; box-shadow: 0 0 36px rgba(0, 56, 53, 0.08);
+      display: flex; flex-direction: column; position: relative;
+      overflow-x: hidden; padding-bottom: 20px;
     }
 
     /* Full-width 16:9 Studio Product Hero — unclipped on mobile & desktop */
     .auth-hero {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      flex-shrink: 0;
-      position: relative;
-      overflow: hidden;
-      background: #012E2B;
+      width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0;
+      position: relative; overflow: hidden; background: #012E2B;
     }
     .auth-hero img.hero-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
+      width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
     }
-    .hero-top {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 10;
-    }
+    .hero-top { position: absolute; top: 12px; right: 12px; z-index: 10; }
     .lang-wrap { position: relative; }
     .lang-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(0, 75, 71, 0.14);
-      color: var(--primary-dark); border-radius: 999px;
-      padding: 6px 13px; font-size: 12px; font-weight: 700;
-      font-family: inherit; cursor: pointer;
+      background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(0, 75, 71, 0.14);
+      color: var(--primary-dark); border-radius: 999px; padding: 6px 12px;
+      font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
     .lang-menu {
@@ -69,75 +47,64 @@
     }
     .lang-menu button:hover { background: var(--primary-soft); color: var(--primary); }
 
-    /* Spacious Modern Auth Card */
+    /* Distinctive Himalaya Member Portal Card */
     .auth-card {
-      margin: -16px 14px 14px;
-      position: relative;
-      z-index: 5;
-      background: #FFFFFF;
-      border-radius: 24px;
-      padding: 20px 18px 22px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(1, 46, 43, 0.08);
+      margin: -16px 14px 12px; position: relative; z-index: 5;
+      background: #FFFFFF; border-radius: 22px; padding: 16px 16px 20px;
+      border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(1, 46, 43, 0.08);
     }
-    .auth-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      background: #EDF5F4; padding: 4px; border-radius: 13px;
+      border: 1px solid #D3E4E2; margin-bottom: 16px;
     }
-    .auth-title { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
-    .auth-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-weight: 500; }
-    .switch-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--primary-soft-2); border: 1px solid var(--primary-border);
-      color: var(--primary-dark); text-decoration: none;
-      padding: 6px 6px 6px 14px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 700; flex-shrink: 0;
-      box-shadow: var(--shadow-xs);
+    .mode-tab {
+      height: 38px; border-radius: 10px; text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13.2px; font-weight: 700; color: var(--muted);
     }
-    .switch-pill-ico {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--grad-primary); color: #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11.5px;
+    .mode-tab.active {
+      background: var(--grad-primary); color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(0, 95, 90, 0.22);
     }
 
-    /* Tactile Form Fields with Profile-style Squircle Icon Badges */
-    .form-stack { display: flex; flex-direction: column; gap: 15px; }
-    .phone-row { display: grid; grid-template-columns: 102px minmax(0, 1fr); gap: 10px; }
-    .cc-btn {
-      height: 52px; border-radius: 16px;
-      background: #F6FAF9; border: 1.5px solid var(--border);
-      padding: 0 11px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
-      font-family: inherit; font-size: 14px; font-weight: 700; color: var(--ink);
-      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .cc-btn:hover, .cc-btn:focus-visible { border-color: var(--primary); background: #FFFFFF; outline: none; }
-    .cc-flag { font-size: 19px; line-height: 1; }
-    .cc-chev { font-size: 11px; color: var(--muted); }
+    .brand-intro { margin-bottom: 16px; }
+    .brand-intro h1 { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.25px; }
+    .brand-intro p { font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 500; }
 
+    /* Clean Unified Full-Width Input Fields */
+    .form-stack { display: flex; flex-direction: column; gap: 13px; }
+    .field-wrap label {
+      display: block; font-size: 10.5px; font-weight: 800; color: #4A6A67;
+      text-transform: uppercase; letter-spacing: 0.6px; margin: 0 0 6px 2px;
+    }
     .f-box {
-      display: flex; align-items: center; gap: 11px;
-      background: #F6FAF9; border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 0 12px 0 9px; height: 52px;
-      min-width: 0; width: 100%;
+      display: flex; align-items: center; gap: 10px;
+      background: #F6FAF9; border: 1.5px solid #DCE7E5;
+      border-radius: 14px; padding: 0 11px 0 8px; height: 52px;
+      width: 100%; min-width: 0;
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .f-box:focus-within {
       background: #FFFFFF; border-color: var(--primary);
       box-shadow: 0 0 0 3.5px rgba(0, 95, 90, 0.10);
     }
-    .f-ico-badge {
-      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
-      background: #E6F4F3; border: 1px solid #C8E3E0;
-      color: var(--primary); display: flex; align-items: center; justify-content: center;
-      font-size: 14.5px;
+    .f-svg-ico { width: 34px; height: 34px; flex-shrink: 0; display: block; border-radius: 10px; }
+
+    /* Integrated Country Code Selector inside Mobile Input */
+    .cc-inline-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FFFFFF; border: 1px solid #D8E4E2; border-radius: 10px;
+      padding: 6px 8px; height: 36px; flex-shrink: 0;
+      font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink);
+      cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .f-ico-badge.orange {
-      background: #FFF3E8; border-color: #FCD9B6; color: var(--accent-dark);
-    }
+    .cc-inline-btn:hover { border-color: var(--primary); background: #F1F8F7; }
+    .flag-svg { width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); display: inline-flex; }
+    .flag-svg svg { width: 100%; height: 100%; display: block; }
+    .cc-chev { font-size: 10px; color: var(--muted); }
+    .cc-divider { width: 1px; height: 22px; background: #D4E1DF; flex-shrink: 0; }
+
     .f-box input {
       flex: 1; border: 0; outline: none; background: transparent;
       font-size: 14.5px; font-weight: 600; color: var(--ink);
@@ -146,42 +113,31 @@
     .f-box input::placeholder { color: #8BA29F; font-weight: 500; }
     .f-action {
       border: 0; background: transparent; color: var(--muted);
-      cursor: pointer; padding: 5px; font-size: 15px;
+      cursor: pointer; padding: 5px; font-size: 15px; flex-shrink: 0;
     }
 
-    /* Primary Emerald Pill CTA */
+    /* Distinctive Full-Width Emerald CTA */
     .btn-submit {
-      width: 100%; height: 54px; border: 0; border-radius: 999px;
+      width: 100%; height: 50px; border: 0; border-radius: 14px;
       background: var(--grad-primary); color: #FFFFFF;
-      font-family: inherit; font-size: 15px; font-weight: 800;
-      cursor: pointer; margin-top: 8px; padding: 0 8px 0 22px;
-      box-shadow: 0 10px 22px rgba(0, 95, 90, 0.28);
-      display: flex; align-items: center; justify-content: space-between;
+      font-family: inherit; font-size: 14.8px; font-weight: 800;
+      cursor: pointer; margin-top: 6px;
+      box-shadow: 0 9px 20px rgba(0, 95, 90, 0.26);
+      display: flex; align-items: center; justify-content: center; gap: 9px;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .btn-submit:active { transform: scale(0.985); }
     .btn-submit:disabled { opacity: 0.7; cursor: wait; }
-    .btn-circle {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: #FFFFFF; color: var(--primary-dark);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 14px;
-    }
 
-    /* Footer Info Card */
+    /* Terms Info Card */
     .info-section { padding: 0 14px; display: flex; flex-direction: column; gap: 10px; }
     .terms-card {
       width: 100%; background: #FFFFFF; border: 1px solid var(--border);
-      border-radius: 18px; padding: 12px 14px;
+      border-radius: 17px; padding: 11px 13px;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: var(--shadow-xs); cursor: pointer; font-family: inherit; text-align: left;
     }
-    .tc-left { display: flex; align-items: center; gap: 12px; }
-    .tc-ico {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: #FFF3E8; border: 1px solid #FCD9B6; color: var(--accent-dark);
-      display: flex; align-items: center; justify-content: center; font-size: 15px;
-    }
+    .tc-left { display: flex; align-items: center; gap: 11px; }
     .tc-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
     .tc-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
     .tc-arrow { color: #94A3B8; font-size: 12px; }
@@ -191,7 +147,7 @@
     }
     .trust-note i { color: var(--primary); font-size: 11px; }
 
-    /* Bottom-Sheet Modals (Country Picker & Terms) */
+    /* Bottom-Sheet Modals */
     .sheet-ov {
       position: fixed; inset: 0; background: rgba(1, 38, 35, 0.56);
       backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
@@ -200,38 +156,37 @@
     .sheet-ov.open { display: flex; }
     .bs-sheet {
       width: 100%; max-width: 480px; max-height: 82vh;
-      background: #FFFFFF; border-radius: 26px 26px 0 0;
+      background: #FFFFFF; border-radius: 24px 24px 0 0;
       display: flex; flex-direction: column; overflow: hidden;
       box-shadow: 0 -10px 40px rgba(1, 30, 28, 0.25);
     }
     .bs-handle { width: 42px; height: 4px; border-radius: 999px; background: #D1DFDD; margin: 10px auto 4px; }
-    .bs-head {
-      padding: 10px 18px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-    }
-    .bs-head h3 { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .bs-head { padding: 10px 18px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .bs-head h3 { font-size: 17.5px; font-weight: 800; color: var(--ink); }
     .bs-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .bs-close {
       width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
       background: #F6FAF9; color: var(--ink); font-size: 18px; cursor: pointer;
     }
     .cc-search-wrap { padding: 0 18px 12px; }
+    .cc-search-box { position: relative; }
+    .cc-search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #6B8986; font-size: 14px; }
     .cc-search {
-      width: 100%; height: 46px; border-radius: 14px;
+      width: 100%; height: 45px; border-radius: 13px;
       border: 1.5px solid var(--border); background: #F6FAF9;
       padding: 0 14px 0 40px; font-size: 14px; font-family: inherit; outline: none; color: var(--ink);
     }
     .cc-search:focus { border-color: var(--primary); background: #fff; }
-    .cc-search-box { position: relative; }
-    .cc-search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #6B8986; font-size: 14px; }
     .cc-list { padding: 0 14px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
     .cc-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 12px; border-radius: 14px; cursor: pointer; border: 0; background: transparent;
-      width: 100%; text-align: left; font-family: inherit; transition: background 0.14s ease;
+      padding: 12px; border-radius: 13px; cursor: pointer; border: 0; background: transparent;
+      width: 100%; text-align: left; font-family: inherit;
     }
     .cc-item:hover { background: #F4F8F7; }
     .cc-item.active { background: var(--primary-soft-2); }
     .cc-item-left { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .cc-item-left .flag-svg { width: 24px; height: 17px; }
     .cc-item-right { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--muted); }
     .cc-radio {
       width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CBD5E1;
@@ -241,10 +196,7 @@
     .cc-item.active .cc-radio::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
 
     /* Terms Sheet */
-    .tc-head {
-      background: var(--grad-primary); color: #FFFFFF;
-      padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
-    }
+    .tc-head { background: var(--grad-primary); color: #FFFFFF; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; }
     .tc-head-left { display: flex; align-items: center; gap: 11px; }
     .tc-head-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.35); }
     .tc-head-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
@@ -290,44 +242,47 @@
     </div>
 
     <div class="auth-card">
-      <div class="auth-head">
-        <div>
-          <h1 class="auth-title" id="tTitle">Welcome Back</h1>
-          <p class="auth-sub" id="tSub">Sign in to continue with Himalaya</p>
-        </div>
-        <a href="/h5/pages/reset/register" class="switch-pill">
-          <span>Register</span>
-          <span class="switch-pill-ico"><i class="fa-solid fa-user-plus"></i></span>
-        </a>
+      <div class="mode-tabs">
+        <a href="/h5/pages/reset/login" class="mode-tab active">Login</a>
+        <a href="/h5/pages/reset/register" class="mode-tab">Register</a>
+      </div>
+
+      <div class="brand-intro">
+        <h1 id="tTitle">Welcome Back</h1>
+        <p id="tSub">Sign in to access your Himalaya member portal</p>
       </div>
 
       <form id="loginForm" class="form-stack">
-        <div class="phone-row">
-          <button type="button" class="cc-btn" id="ccBtn" onclick="openCountryModal()">
-            <span class="cc-flag" id="ccFlag">🇮🇳</span>
-            <span id="ccCode">+91</span>
-            <i class="fa-solid fa-chevron-down cc-chev"></i>
-          </button>
+        <div class="field-wrap">
+          <label id="tPhoneLbl" for="phoneInput">Mobile Number</label>
           <div class="f-box">
-            <span class="f-ico-badge"><i class="fa-solid fa-mobile-screen-button"></i></span>
-            <input id="phoneInput" name="phone" type="tel" placeholder="Mobile number" required />
+            <button type="button" class="cc-inline-btn" id="ccBtn" onclick="openCountryModal()">
+              <span class="flag-svg" id="ccFlag"></span>
+              <span id="ccCode">+91</span>
+              <i class="fa-solid fa-chevron-down cc-chev"></i>
+            </button>
+            <span class="cc-divider"></span>
+            <input id="phoneInput" name="phone" type="tel" placeholder="Enter mobile number" required />
             <button type="button" class="f-action" id="clearPhoneBtn" style="display:none;" title="Clear">
               <i class="fa-solid fa-circle-xmark"></i>
             </button>
           </div>
         </div>
 
-        <div class="f-box">
-          <span class="f-ico-badge orange"><i class="fa-solid fa-lock"></i></span>
-          <input id="passwordInput" name="password" type="password" placeholder="Enter your password" required />
-          <button type="button" class="f-action" id="togglePassBtn" title="Toggle Password">
-            <i class="fa-regular fa-eye" id="eyeIcon"></i>
-          </button>
+        <div class="field-wrap">
+          <label id="tPassLbl" for="passwordInput">Password</label>
+          <div class="f-box">
+            <img class="f-svg-ico" src="/assets/icons/v3/auth-lock.svg" alt="Password" />
+            <input id="passwordInput" name="password" type="password" placeholder="Enter your password" required />
+            <button type="button" class="f-action" id="togglePassBtn" title="Toggle Password">
+              <i class="fa-regular fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
         </div>
 
         <button type="submit" class="btn-submit" id="loginButton">
-          <span id="tLoginBtn">Sign in to account</span>
-          <span class="btn-circle"><i class="fa-solid fa-arrow-right"></i></span>
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span id="tLoginBtn">Sign In Now</span>
         </button>
       </form>
     </div>
@@ -335,7 +290,7 @@
     <div class="info-section">
       <button type="button" class="terms-card" id="openTermsBtn">
         <div class="tc-left">
-          <span class="tc-ico"><i class="fa-solid fa-file-shield"></i></span>
+          <img class="f-svg-ico" style="width:38px;height:38px;" src="/assets/icons/v3/auth-terms.svg" alt="Terms" />
           <div>
             <div class="tc-title">Terms &amp; Conditions</div>
             <div class="tc-sub">Review platform policies &amp; guidelines</div>
@@ -404,39 +359,57 @@
   <div id="gToast"></div>
 
   <script>
+    const FLAGS = {
+      in: '<svg viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FF9933"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#138808"/><circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" stroke-width="0.6"/><circle cx="12" cy="8" r="0.45" fill="#000080"/></svg>',
+      us: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#FFFFFF"/><rect width="24" height="1.23" y="0" fill="#B22234"/><rect width="24" height="1.23" y="2.46" fill="#B22234"/><rect width="24" height="1.23" y="4.92" fill="#B22234"/><rect width="24" height="1.23" y="7.38" fill="#B22234"/><rect width="24" height="1.23" y="9.84" fill="#B22234"/><rect width="24" height="1.23" y="12.3" fill="#B22234"/><rect width="24" height="1.23" y="14.77" fill="#B22234"/><rect width="10" height="8.6" fill="#3C3B6E"/></svg>',
+      gb: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="4.5"/><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="2.6"/></svg>',
+      ae: '<svg viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#00732F"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#000000"/><rect width="6.5" height="16" fill="#FF0000"/></svg>',
+      pk: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#01411C"/><rect width="6" height="16" fill="#FFFFFF"/><circle cx="14.5" cy="8" r="4" fill="#FFFFFF"/><circle cx="15.8" cy="7.2" r="3.4" fill="#01411C"/></svg>',
+      bd: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#006A4E"/><circle cx="10.8" cy="8" r="4.2" fill="#F42A41"/></svg>',
+      np: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#FFFFFF"/><path d="M4 1.5h11L9 7h6.5L4 14.5z" fill="#DC143C" stroke="#003893" stroke-width="1.2"/></svg>',
+      sa: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#006C35"/><rect x="5" y="10" width="14" height="1.2" rx="0.6" fill="#fff"/><rect x="6" y="5.2" width="12" height="2.4" rx="1" fill="#fff" opacity="0.88"/></svg>',
+      sg: '<svg viewBox="0 0 24 16"><rect width="24" height="8" fill="#EF3340"/><rect y="8" width="24" height="8" fill="#FFFFFF"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.5" cy="4" r="2.2" fill="#EF3340"/></svg>',
+      my: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="24" height="1.6" fill="#CC0001"/><rect y="3.2" width="24" height="1.6" fill="#CC0001"/><rect y="6.4" width="24" height="1.6" fill="#CC0001"/><rect y="9.6" width="24" height="1.6" fill="#CC0001"/><rect y="12.8" width="24" height="1.6" fill="#CC0001"/><rect width="12" height="9" fill="#010066"/><circle cx="5.4" cy="4.5" r="2.4" fill="#FFCC00"/><circle cx="6.2" cy="4.5" r="2" fill="#010066"/></svg>',
+      au: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#00008B"/><rect width="11" height="8" fill="#012169"/><path d="M5.5 0v8M0 4h11" stroke="#fff" stroke-width="2"/><path d="M5.5 0v8M0 4h11" stroke="#C8102E" stroke-width="1"/><circle cx="18" cy="11" r="1.2" fill="#fff"/><circle cx="17" cy="4.5" r="0.9" fill="#fff"/><circle cx="20.5" cy="6.8" r="0.9" fill="#fff"/></svg>',
+      ca: '<svg viewBox="0 0 24 16"><rect width="6" height="16" fill="#FF0000"/><rect x="6" width="12" height="16" fill="#FFFFFF"/><rect x="18" width="6" height="16" fill="#FF0000"/><path d="M12 4.2l1.2 2.4 2.3-.6-.9 2 1.2 1.4-2.8.2-.5 2.2-.5-2.2-2.8-.2 1.2-1.4-.9-2 2.3.6z" fill="#FF0000"/></svg>',
+    };
+
     const COUNTRIES = [
-      { flag: '🇮🇳', name: 'India', code: '+91' },
-      { flag: '🇺🇸', name: 'United States', code: '+1' },
-      { flag: '🇬🇧', name: 'United Kingdom', code: '+44' },
-      { flag: '🇦🇪', name: 'United Arab Emirates', code: '+971' },
-      { flag: '🇵🇰', name: 'Pakistan', code: '+92' },
-      { flag: '🇧🇩', name: 'Bangladesh', code: '+880' },
-      { flag: '🇳🇵', name: 'Nepal', code: '+977' },
-      { flag: '🇸🇦', name: 'Saudi Arabia', code: '+966' },
-      { flag: '🇸🇬', name: 'Singapore', code: '+65' },
-      { flag: '🇲🇾', name: 'Malaysia', code: '+60' },
-      { flag: '🇦🇺', name: 'Australia', code: '+61' },
-      { flag: '🇨🇦', name: 'Canada', code: '+1' },
+      { id: 'in', name: 'India', code: '+91' },
+      { id: 'us', name: 'United States', code: '+1' },
+      { id: 'gb', name: 'United Kingdom', code: '+44' },
+      { id: 'ae', name: 'United Arab Emirates', code: '+971' },
+      { id: 'pk', name: 'Pakistan', code: '+92' },
+      { id: 'bd', name: 'Bangladesh', code: '+880' },
+      { id: 'np', name: 'Nepal', code: '+977' },
+      { id: 'sa', name: 'Saudi Arabia', code: '+966' },
+      { id: 'sg', name: 'Singapore', code: '+65' },
+      { id: 'my', name: 'Malaysia', code: '+60' },
+      { id: 'au', name: 'Australia', code: '+61' },
+      { id: 'ca', name: 'Canada', code: '+1' },
     ];
     let selectedCountry = COUNTRIES[0];
+    document.getElementById('ccFlag').innerHTML = FLAGS[selectedCountry.id];
 
     function renderCountries(filter = '') {
       const q = String(filter || '').trim().toLowerCase();
       const list = COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.code.includes(q));
       document.getElementById('ccList').innerHTML = list
         .map((c) => {
-          const active = c.name === selectedCountry.name && c.code === selectedCountry.code;
+          const active = c.id === selectedCountry.id;
           return `
-            <button type="button" class="cc-item ${active ? 'active' : ''}" onclick='pickCountry(${JSON.stringify(c)})'>
-              <span class="cc-item-left"><span style="font-size:21px;">${c.flag}</span><span>${c.name}</span></span>
+            <button type="button" class="cc-item ${active ? 'active' : ''}" onclick="pickCountry('${c.id}')">
+              <span class="cc-item-left"><span class="flag-svg">${FLAGS[c.id]}</span><span>${c.name}</span></span>
               <span class="cc-item-right"><span>${c.code}</span><span class="cc-radio"></span></span>
             </button>`;
         })
         .join('');
     }
-    function pickCountry(c) {
+    function pickCountry(id) {
+      const c = COUNTRIES.find((x) => x.id === id);
+      if (!c) return;
       selectedCountry = c;
-      document.getElementById('ccFlag').textContent = c.flag;
+      document.getElementById('ccFlag').innerHTML = FLAGS[c.id];
       document.getElementById('ccCode').textContent = c.code;
       closeCountryModal();
     }
@@ -492,13 +465,17 @@
         if (btn.dataset.lang === 'hi') {
           langLabel.textContent = 'हिंदी';
           document.getElementById('tTitle').textContent = 'वापसी पर स्वागत है';
-          document.getElementById('tSub').textContent = 'हिमालया के साथ जारी रखने के लिए साइन इन करें';
+          document.getElementById('tSub').textContent = 'हिमालया मेंबर पोर्टल में साइन इन करें';
+          document.getElementById('tPhoneLbl').textContent = 'मोबाइल नंबर';
+          document.getElementById('tPassLbl').textContent = 'पासवर्ड';
           document.getElementById('tLoginBtn').textContent = 'अभी लॉगिन करें';
         } else {
           langLabel.textContent = 'ENG';
           document.getElementById('tTitle').textContent = 'Welcome Back';
-          document.getElementById('tSub').textContent = 'Sign in to continue with Himalaya';
-          document.getElementById('tLoginBtn').textContent = 'Sign in to account';
+          document.getElementById('tSub').textContent = 'Sign in to access your Himalaya member portal';
+          document.getElementById('tPhoneLbl').textContent = 'Mobile Number';
+          document.getElementById('tPassLbl').textContent = 'Password';
+          document.getElementById('tLoginBtn').textContent = 'Sign In Now';
         }
         langMenu.classList.remove('open');
       });
