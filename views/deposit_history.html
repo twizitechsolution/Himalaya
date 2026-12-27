@@ -38,44 +38,124 @@
     .hh-s-lbl { font-size: 10.5px; color: rgba(255,255,255,0.78); font-weight: 600; text-transform: uppercase; }
     .hh-s-val { font-size: 16px; font-weight: 800; color: #fff; margin-top: 2px; }
 
-    .ledger-list { display: flex; flex-direction: column; gap: 11px; }
-    .hl-card {
-      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px;
-      overflow: hidden; box-shadow: var(--shadow-xs);
+    /* Modern Fintech Deposit Receipt Ticket Cards */
+    .ticket-list { display: flex; flex-direction: column; gap: 13px; }
+    .dp-ticket {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(1, 46, 43, 0.06);
+      position: relative;
+      overflow: hidden;
     }
-    .hl-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 14px; background: var(--primary-soft-2); border-bottom: 1px solid var(--border-subtle);
+    .dp-top {
+      padding: 15px 15px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 11px;
     }
-    .hl-cat {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 11.5px; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.4px;
+    .dp-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; flex: 1; }
+    .dp-emblem {
+      width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, #E6F4F3 0%, #CEEAE7 100%);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; position: relative;
     }
-    .hl-cat-dot {
-      width: 22px; height: 22px; border-radius: 7px; background: var(--success-soft); color: var(--success);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
+    .dp-emblem .mini-arrow {
+      position: absolute; right: -3px; bottom: -3px;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: #10B981; color: #fff; border: 2px solid #fff;
+      font-size: 8px; display: flex; align-items: center; justify-content: center;
     }
-    .hl-status {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800;
-      padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px;
+    .dp-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .dp-sub {
+      font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 3px;
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
     }
-    .hl-status.approved { background: var(--success-soft); color: var(--success); border: 1px solid #BBF7D0; }
-    .hl-status.pending { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border); }
-    .hl-status.rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid #FECACA; }
-    .hl-body {
-      padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    .dp-ch-tag {
+      font-size: 10px; font-weight: 700; color: var(--primary);
+      background: var(--primary-soft-2); border: 1px solid var(--primary-border);
+      padding: 1px 6px; border-radius: 5px;
     }
-    .hl-desc { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .hl-time { margin-top: 5px; font-size: 11px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
-    .hl-amt { font-size: 16.5px; font-weight: 800; color: var(--success); font-variant-numeric: tabular-nums; }
-    .hl-meta-tray {
-      margin: 0 14px 13px; padding: 9px 11px; background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle); border-radius: 12px;
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    .dp-right { text-align: right; flex-shrink: 0; }
+    .dp-amount {
+      font-size: 17px; font-weight: 800; color: #047857;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.3px;
     }
-    .hl-m-item span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .hl-m-item strong { display: block; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; word-break: break-word; }
-    .hl-note { grid-column: 1 / -1; border-top: 1px dashed var(--border); padding-top: 6px; font-size: 11px; color: var(--muted); }
+    .tk-badge {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 5px;
+      font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .tk-badge.pending { background: #FFF4E5; color: #B45309; border: 1px solid #FDE68A; }
+    .tk-badge.approved { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .tk-badge.rejected { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+    /* Ticket Tear Divider */
+    .tk-divider {
+      position: relative;
+      height: 1px;
+      margin: 0 14px;
+      border-top: 1.5px dashed #D5E2DF;
+    }
+    .tk-divider::before,
+    .tk-divider::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+    }
+    .tk-divider::before { left: -22px; }
+    .tk-divider::after { right: -22px; }
+
+    .dp-grid {
+      padding: 12px 14px 13px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+    .dp-pill-box {
+      background: #F6FAF9;
+      border: 1px solid #E4EEEC;
+      border-radius: 12px;
+      padding: 9px 11px;
+      min-width: 0;
+    }
+    .dp-lbl {
+      font-size: 9.5px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.35px;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .dp-lbl i { color: var(--primary); }
+    .dp-val {
+      font-size: 12px; font-weight: 800; color: var(--ink);
+      margin-top: 3px; word-break: break-word;
+    }
+    .dp-note-strip {
+      margin: 0 14px 13px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      font-size: 11px;
+      font-weight: 600;
+      color: #B91C1C;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dp-note-strip.ok {
+      background: #ECFDF5;
+      border-color: #BBF7D0;
+      color: #047857;
+    }
   </style>
 </head>
 <body>
@@ -106,7 +186,7 @@
         </div>
       </div>
 
-      <div class="ledger-list" id="depList"></div>
+      <div class="ticket-list" id="depList"></div>
     </div>
 
     <div class="bottom-nav" id="bottomNav"></div>
@@ -134,10 +214,10 @@
 
     function statusBadgeHtml(status) {
       const s = String(status || 'approved').toLowerCase();
-      if (s === 'pending') return `<span class="hl-status pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
-      if (s === 'failed') return `<span class="hl-status rejected"><i class="fa-solid fa-circle-xmark"></i> Failed</span>`;
-      if (s === 'rejected' || s === 'cancelled') return `<span class="hl-status rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`;
-      return `<span class="hl-status approved"><i class="fa-solid fa-circle-check"></i> Success</span>`;
+      if (s === 'pending') return `<span class="tk-badge pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
+      if (s === 'failed') return `<span class="tk-badge rejected"><i class="fa-solid fa-circle-xmark"></i> Failed</span>`;
+      if (s === 'rejected' || s === 'cancelled') return `<span class="tk-badge rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`;
+      return `<span class="tk-badge approved"><i class="fa-solid fa-circle-check"></i> Success</span>`;
     }
 
     function renderDeposits(records) {
@@ -155,28 +235,48 @@
       }
 
       c.innerHTML = list
-        .map((r) => `
-          <div class="hl-card">
-            <div class="hl-head">
-              <div class="hl-cat">
-                <span class="hl-cat-dot"><i class="fa-solid fa-wallet"></i></span>
-                <span>Wallet Deposit</span>
+        .map((r) => {
+          const isOk = String(r.status || '').toLowerCase() === 'approved';
+          const gwName = String(r.gateway || 'PAY_A').toUpperCase();
+          return `
+          <div class="dp-ticket">
+            <div class="dp-top">
+              <div class="dp-left">
+                <div class="dp-emblem">
+                  <i class="fa-solid fa-qrcode"></i>
+                  <span class="mini-arrow"><i class="fa-solid fa-arrow-down"></i></span>
+                </div>
+                <div>
+                  <div class="dp-title">Wallet Recharge</div>
+                  <div class="dp-sub">
+                    <span class="dp-ch-tag">${gwName}</span>
+                    <span>UPI / QR</span>
+                  </div>
+                  <div class="dp-sub"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
+                </div>
               </div>
-              ${statusBadgeHtml(r.status)}
-            </div>
-            <div class="hl-body">
-              <div>
-                <div class="hl-desc">${r.description || 'Wallet Recharge'}</div>
-                <div class="hl-time"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
+              <div class="dp-right">
+                <div class="dp-amount">+${Gritzo.formatINR(r.amount)}</div>
+                ${statusBadgeHtml(r.status)}
               </div>
-              <div class="hl-amt">+${Gritzo.formatINR(r.amount)}</div>
             </div>
-            <div class="hl-meta-tray">
-              <div class="hl-m-item"><span>Gateway</span><strong>${String(r.gateway || 'PAY_A').toUpperCase()}</strong></div>
-              <div class="hl-m-item"><span>UTR / Ref</span><strong>${r.utr_ref || 'Not submitted'}</strong></div>
-              ${r.admin_note ? `<div class="hl-note">Note: ${r.admin_note}</div>` : ''}
+
+            <div class="tk-divider"></div>
+
+            <div class="dp-grid">
+              <div class="dp-pill-box">
+                <div class="dp-lbl"><i class="fa-solid fa-shield-halved"></i> Channel</div>
+                <div class="dp-val">${gwName}</div>
+              </div>
+              <div class="dp-pill-box">
+                <div class="dp-lbl"><i class="fa-solid fa-receipt"></i> UTR / Ref</div>
+                <div class="dp-val">${r.utr_ref || 'Not submitted'}</div>
+              </div>
             </div>
-          </div>`)
+
+            ${r.admin_note ? `<div class="dp-note-strip ${isOk ? 'ok' : ''}"><i class="fa-solid ${isOk ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i> <span>${r.admin_note}</span></div>` : ''}
+          </div>`;
+        })
         .join('');
 
       if (pendingCnt > 0) {

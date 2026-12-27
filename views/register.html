@@ -10,15 +10,15 @@
   <link rel="stylesheet" href="/assets/css/common.css" />
   <style>
     .auth-shell {
-      max-width: 480px; width: 100%; margin: 0 auto; min-height: 100vh;
+      max-width: 480px; width: 100%; margin: 0 auto; min-height: 100dvh;
       background: var(--bg-page); box-shadow: 0 0 36px rgba(0, 56, 53, 0.08);
       display: flex; flex-direction: column; position: relative;
-      overflow-x: hidden; padding-bottom: 24px;
+      overflow-x: hidden; padding-bottom: 14px;
     }
 
-    /* Crystal-clear Full-Width 16:9 Studio Product Hero (shows full Himalaya logo + all 6 products unclipped) */
+    /* Full-width 16:9 Studio Product Hero — unclipped on mobile & desktop */
     .auth-hero {
-      width: 100%; height: 270px;
+      width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0;
       position: relative; overflow: hidden; background: #012E2B;
     }
     .auth-hero img.hero-photo {
@@ -41,36 +41,36 @@
     .hero-title { font-size: 21px; font-weight: 800; color: #FFFFFF; line-height: 1.15; }
     .hero-sub { font-size: 12px; color: rgba(255, 255, 255, 0.82); margin-top: 3px; font-weight: 500; }
 
-    /* Clean Overlapping Floating White Auth Sheet (sits cleanly below product pedestal) */
+    /* Compact Overlapping Floating White Auth Sheet */
     .auth-sheet {
-      margin: -18px 14px 14px; position: relative; z-index: 5;
-      background: #FFFFFF; border-radius: 22px; padding: 18px 16px 20px;
+      margin: -14px 14px 10px; position: relative; z-index: 5;
+      background: #FFFFFF; border-radius: 20px; padding: 14px 15px 16px;
       border: 1px solid var(--border); box-shadow: var(--shadow-md);
     }
     .mode-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
       background: var(--primary-soft); padding: 4px;
-      border-radius: 13px; border: 1px solid var(--primary-border); margin-bottom: 16px;
+      border-radius: 12px; border: 1px solid var(--primary-border); margin-bottom: 12px;
     }
     .mode-tab {
-      height: 38px; border-radius: 9px; text-decoration: none;
+      height: 36px; border-radius: 9px; text-decoration: none;
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 700; color: var(--muted);
     }
     .mode-tab.active { background: var(--grad-primary); color: #FFFFFF; box-shadow: var(--shadow-primary); }
 
-    .sheet-title { font-size: 19px; font-weight: 800; color: var(--ink); }
-    .sheet-sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 16px; }
+    .sheet-title { font-size: 17.5px; font-weight: 800; color: var(--ink); }
+    .sheet-sub { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
 
-    .f-group { margin-bottom: 13px; }
+    .f-group { margin-bottom: 9px; }
     .f-label {
       display: block; font-size: 10.5px; font-weight: 800;
       color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px;
-      margin-bottom: 5px; padding-left: 2px;
+      margin-bottom: 4px; padding-left: 2px;
     }
     .f-box {
       display: flex; align-items: center; background: var(--surface-subtle);
-      border: 1.5px solid var(--border); border-radius: 13px; padding: 0 13px; height: 48px;
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px; height: 43px;
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .f-box:focus-within { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,107,102,0.10); }
@@ -93,10 +93,10 @@
     .agree-row a { color: var(--primary); font-weight: 700; text-decoration: underline; cursor: pointer; }
 
     .btn-submit {
-      width: 100%; height: 48px; border: 0; border-radius: 13px;
-      background: var(--grad-accent); color: #FFFFFF;
-      font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
-      box-shadow: var(--shadow-accent);
+      width: 100%; height: 45px; border: 0; border-radius: 12px;
+      background: var(--grad-primary); color: #FFFFFF;
+      font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: var(--shadow-primary);
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-submit:disabled { opacity: 0.7; }
@@ -144,8 +144,8 @@
     .tc-foot { padding: 12px 14px 16px; background: #FFFFFF; border-top: 1px solid var(--border); }
     .tc-ok-btn {
       width: 100%; height: 44px; border: 0; border-radius: 12px;
-      background: var(--grad-accent); color: #FFFFFF;
-      font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-accent);
+      background: var(--grad-primary); color: #FFFFFF;
+      font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-primary);
     }
   </style>
 </head>
