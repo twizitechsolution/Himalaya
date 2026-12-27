@@ -53,24 +53,29 @@
       background: #FFFFFF; border-radius: 22px; padding: 16px 16px 20px;
       border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(1, 46, 43, 0.08);
     }
-    .mode-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
-      background: #EDF5F4; padding: 4px; border-radius: 13px;
-      border: 1px solid #D3E4E2; margin-bottom: 16px;
+    /* Top Header Row (Title left + Switch Pill right) */
+    .auth-head-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
     }
-    .mode-tab {
-      height: 38px; border-radius: 10px; text-decoration: none;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13.2px; font-weight: 700; color: var(--muted);
+    .brand-intro h1 { font-size: 21px; font-weight: 800; color: var(--ink); letter-spacing: -0.25px; line-height: 1.2; }
+    .brand-intro p { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .switch-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #EDF5F4; border: 1px solid #C8DDD9;
+      color: var(--primary-dark); text-decoration: none;
+      padding: 5px 5px 5px 14px; border-radius: 999px;
+      font-size: 12.8px; font-weight: 700; flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(1, 46, 43, 0.06);
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .mode-tab.active {
+    .switch-pill:hover { background: #E3F0EE; border-color: var(--primary); }
+    .switch-pill-ico {
+      width: 28px; height: 28px; border-radius: 50%;
       background: var(--grad-primary); color: #FFFFFF;
-      box-shadow: 0 5px 14px rgba(0, 95, 90, 0.22);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px;
     }
-
-    .brand-intro { margin-bottom: 16px; }
-    .brand-intro h1 { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.25px; }
-    .brand-intro p { font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 500; }
 
     /* Clean Unified Full-Width Input Fields */
     .form-stack { display: flex; flex-direction: column; gap: 13px; }
@@ -242,14 +247,15 @@
     </div>
 
     <div class="auth-card">
-      <div class="mode-tabs">
-        <a href="/h5/pages/reset/login" class="mode-tab active">Login</a>
-        <a href="/h5/pages/reset/register" class="mode-tab">Register</a>
-      </div>
-
-      <div class="brand-intro">
-        <h1 id="tTitle">Welcome Back</h1>
-        <p id="tSub">Sign in to access your Himalaya member portal</p>
+      <div class="auth-head-row">
+        <div class="brand-intro">
+          <h1 id="tTitle">Welcome Back</h1>
+          <p id="tSub">Sign in to access</p>
+        </div>
+        <a href="/h5/pages/reset/register" class="switch-pill">
+          <span>Register</span>
+          <span class="switch-pill-ico"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>
       </div>
 
       <form id="loginForm" class="form-stack">
@@ -465,14 +471,14 @@
         if (btn.dataset.lang === 'hi') {
           langLabel.textContent = 'हिंदी';
           document.getElementById('tTitle').textContent = 'वापसी पर स्वागत है';
-          document.getElementById('tSub').textContent = 'हिमालया मेंबर पोर्टल में साइन इन करें';
+          document.getElementById('tSub').textContent = 'साइन इन करें';
           document.getElementById('tPhoneLbl').textContent = 'मोबाइल नंबर';
           document.getElementById('tPassLbl').textContent = 'पासवर्ड';
           document.getElementById('tLoginBtn').textContent = 'अभी लॉगिन करें';
         } else {
           langLabel.textContent = 'ENG';
           document.getElementById('tTitle').textContent = 'Welcome Back';
-          document.getElementById('tSub').textContent = 'Sign in to access your Himalaya member portal';
+          document.getElementById('tSub').textContent = 'Sign in to access';
           document.getElementById('tPhoneLbl').textContent = 'Mobile Number';
           document.getElementById('tPassLbl').textContent = 'Password';
           document.getElementById('tLoginBtn').textContent = 'Sign In Now';
