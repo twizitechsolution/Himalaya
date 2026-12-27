@@ -258,7 +258,6 @@
         .map((r) => {
           const feeVal = Number(r.fee || 0);
           const feePct = r.amount > 0 ? Math.round((feeVal / r.amount) * 100) : 0;
-          const bankLine = r.bank_account ? `${maskAcct(r.bank_account)}${r.ifsc ? ' • ' + r.ifsc : ''}` : '';
           return `
           <div class="wd-ticket">
             <div class="wd-top">
@@ -270,8 +269,7 @@
                 <div>
                   <div class="wd-title">Bank Payout</div>
                   <div class="wd-sub">
-                    <span class="wd-ref-tag">#WD-${r.id}</span>
-                    <span>IMPS / NEFT</span>
+                    <span class="wd-ref-tag">IMPS/NEFT</span>
                   </div>
                   <div class="wd-sub"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
                 </div>
@@ -294,13 +292,10 @@
                 <div class="wp-val">-${Gritzo.formatINR(feeVal)}</div>
               </div>
               <div class="wd-pill-box net">
-                <div class="wp-lbl"><i class="fa-solid fa-circle-check"></i> Credited</div>
+                <div class="wp-lbl"><i class="fa-solid fa-circle-check"></i> RECEIVED</div>
                 <div class="wp-val">${Gritzo.formatINR(r.net_amount)}</div>
               </div>
             </div>
-
-            ${bankLine ? `<div class="wd-foot"><span><i class="fa-solid fa-user-check"></i> ${r.realname || 'Account Holder'}</span><span>${bankLine}</span></div>` : ''}
-            ${r.admin_note ? `<div class="wd-note-strip"><i class="fa-solid fa-circle-info"></i> <span>${r.admin_note}</span></div>` : ''}
           </div>`;
         })
         .join('');

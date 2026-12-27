@@ -236,8 +236,6 @@
 
       c.innerHTML = list
         .map((r) => {
-          const isOk = String(r.status || '').toLowerCase() === 'approved';
-          const gwName = String(r.gateway || 'PAY_A').toUpperCase();
           return `
           <div class="dp-ticket">
             <div class="dp-top">
@@ -249,8 +247,7 @@
                 <div>
                   <div class="dp-title">Wallet Recharge</div>
                   <div class="dp-sub">
-                    <span class="dp-ch-tag">${gwName}</span>
-                    <span>UPI / QR</span>
+                    <span class="dp-ch-tag">UPI/QR</span>
                   </div>
                   <div class="dp-sub"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
                 </div>
@@ -266,15 +263,13 @@
             <div class="dp-grid">
               <div class="dp-pill-box">
                 <div class="dp-lbl"><i class="fa-solid fa-shield-halved"></i> Channel</div>
-                <div class="dp-val">${gwName}</div>
+                <div class="dp-val">UPI/QR</div>
               </div>
               <div class="dp-pill-box">
                 <div class="dp-lbl"><i class="fa-solid fa-receipt"></i> UTR / Ref</div>
                 <div class="dp-val">${r.utr_ref || 'Not submitted'}</div>
               </div>
             </div>
-
-            ${r.admin_note ? `<div class="dp-note-strip ${isOk ? 'ok' : ''}"><i class="fa-solid ${isOk ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i> <span>${r.admin_note}</span></div>` : ''}
           </div>`;
         })
         .join('');
