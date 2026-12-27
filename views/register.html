@@ -60,7 +60,7 @@
 
     /* Tactile Form Fields with Profile-style Squircle Icon Badges */
     .form-stack { display: flex; flex-direction: column; gap: 13px; }
-    .phone-row { display: grid; grid-template-columns: 108px 1fr; gap: 10px; }
+    .phone-row { display: grid; grid-template-columns: 102px minmax(0, 1fr); gap: 10px; }
     .cc-btn {
       height: 52px; border-radius: 16px;
       background: #F6FAF9; border: 1.5px solid var(--border);
@@ -76,7 +76,7 @@
       display: flex; align-items: center; gap: 11px;
       background: #F6FAF9; border: 1.5px solid var(--border);
       border-radius: 16px; padding: 0 12px 0 9px; height: 52px;
-      position: relative;
+      min-width: 0; width: 100%; position: relative;
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .f-box:focus-within {
