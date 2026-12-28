@@ -482,7 +482,7 @@ router.post('/recharge', requireUserApi, async (req, res) => {
   );
   const depositId = Number(info.lastInsertRowid);
   const randHex = crypto.randomBytes(4).toString('hex').toUpperCase();
-  const mchOrderNo = `PLIX${depositId}_${randHex}`;
+  const mchOrderNo = `HIMAL${depositId}_${randHex}`;
   await db.run('UPDATE deposits SET mch_order_no = ? WHERE id = ?', [mchOrderNo, depositId]);
 
   if (retryGuardMatch) {
