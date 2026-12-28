@@ -777,7 +777,7 @@
       35: 'Anti-Hair Fall Bhringaraja Shampoo',
       36: 'Nourishing Skin Cream',
       38: 'Baby Cream Emerald Edition',
-      39: 'Bhringaraja Shampoo Prestige',
+      39: 'Ayurveda Clear Skin Soap',
       40: 'Nourishing Skin Cream Prestige',
     };
 
@@ -852,7 +852,7 @@
       const timerStr = getMidnightCountdown();
       const hourlyTimerStr = getHourlyCountdown();
       const HOURLY_IMAGES = ['/img/prod-hourly-1.jpg', '/img/prod-hourly-2.jpg', '/img/prod-hourly-3.jpg'];
-      const HOURLY_NAMES = ['Shilajit Capsules', 'Gentle Baby Shampoo', 'Nourishing Skin Cream'];
+      const HOURLY_NAMES = ['Shilajit Capsules', 'Gentle Baby Shampoo', 'Natural Glow Kesar Face Wash'];
       container.innerHTML = filtered
         .map((p, idx) => {
           const isRec = p.badge === 'Recommended' || /recommended/i.test(p.title);
@@ -864,8 +864,14 @@
             .trim();
           const prodName = isHourly
             ? (HOURLY_NAMES[idx] || HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness')
+            : isVipCard && idx === 1
+            ? 'Ayurveda Clear Skin Soap'
             : (HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness');
-          const displayImg = isHourly && HOURLY_IMAGES[idx] ? HOURLY_IMAGES[idx] : p.image_url;
+          const displayImg = isHourly && HOURLY_IMAGES[idx]
+            ? HOURLY_IMAGES[idx]
+            : isVipCard && idx === 1
+            ? '/img/prod-vip-b.jpg'
+            : p.image_url;
           const metaSub = isRec || isVipCard ? prodName : isHourly ? 'Hourly credit & withdrawal' : 'Daily credit & withdrawal';
           const cardCls = isVipCard ? 'is-vip' : isRec ? 'is-rec' : '';
           const ribbonRight = isRec

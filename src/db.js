@@ -259,7 +259,7 @@ async function seedData() {
       { id: 35, title: 'Daily Income Daily Withdrawal', price: 3000, daily_income: 18000, cycle_days: 15, total_income: 270000, is_vip: 'no', image_url: '/img/prod-bhringaraja.jpg', badge: '', sort_order: 5 },
       { id: 36, title: 'Daily Income Daily Withdrawal', price: 4700, daily_income: 23740, cycle_days: 15, total_income: 356100, is_vip: 'no', image_url: '/img/prod-nourishing-cream.jpg', badge: '', sort_order: 6 },
       { id: 38, title: 'VIP PLAN A', price: 600, daily_income: 2200, cycle_days: 4, total_income: 8800, is_vip: 'yes', image_url: '/img/prod-vip-baby-cream.jpg', badge: 'VIP', sort_order: 1 },
-      { id: 39, title: 'VIP PLAN B', price: 1400, daily_income: 7500, cycle_days: 2, total_income: 15000, is_vip: 'yes', image_url: '/img/prod-bhringaraja.jpg', badge: 'VIP', sort_order: 2 },
+      { id: 39, title: 'VIP PLAN B', price: 1400, daily_income: 7500, cycle_days: 2, total_income: 15000, is_vip: 'yes', image_url: '/img/prod-vip-b.jpg', badge: 'VIP', sort_order: 2 },
       { id: 40, title: 'VIP PLAN C', price: 1800, daily_income: 19999, cycle_days: 1, total_income: 20000, is_vip: 'yes', image_url: '/img/prod-nourishing-cream.jpg', badge: 'VIP', sort_order: 3 },
     ];
 
