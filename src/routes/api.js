@@ -346,21 +346,6 @@ router.post('/recharge', requireUserApi, async (req, res) => {
     });
   }
 
-  const unpaidA = await db.get(
-    "SELECT COUNT(*) AS cnt FROM deposits WHERE user_id = ? AND status != 'approved' AND created_at >= DATE_SUB(NOW(), INTERVAL 60 MINUTE)",
-    [req.user.id]
-  );
-  const unpaidB = await db.get(
-    "SELECT COUNT(*) AS cnt FROM gateway_b_orders WHERE user_id = ? AND status != 'approved' AND created_at >= DATE_SUB(NOW(), INTERVAL 60 MINUTE)",
-    [req.user.id]
-  );
-  if (Number(unpaidA?.cnt || 0) + Number(unpaidB?.cnt || 0) >= 8) {
-    return res.status(429).json({
-      ok: false,
-      error: 'Too many unpaid recharge attempts (max 8 per hour). Please try again later.',
-    });
-  }
-
   const watchpayEnabled = (await getSetting('watchpay_enabled', '1')) === '1';
   const gw2 = await getGatewayBConfig();
   let useGatewayB = false;
