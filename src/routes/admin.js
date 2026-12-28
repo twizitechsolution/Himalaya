@@ -10,8 +10,6 @@ const {
   creditDueDailyIncome,
   getISTDateStr,
   reassignUserWithCommissions,
-  distributeCommissions,
-  applyAutoReassignmentBeforeCommission,
 } = require('../services/finance');
 
 const router = express.Router();
@@ -483,60 +481,18 @@ router.get('/deposits', requireAdminApi, async (req, res) => {
   res.json({ ok: true, deposits: rows, page, limit, total, total_pages });
 });
 
-// TEMPORARY MANUAL DEPOSIT APPROVE/REJECT (for testing; can be removed later)
-router.post('/deposits/:id/approve', requireAdminApi, async (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const dep = await db.get('SELECT * FROM deposits WHERE id = ?', [id]);
-  if (!dep) return res.status(404).json({ ok: false, error: 'Deposit order not found.' });
-  if (dep.status !== 'pending') {
-    return res.status(400).json({ ok: false, error: `Deposit #${id} is already ${dep.status}.` });
-  }
-  const creditAmt = Number(dep.amount || 0);
-  try {
-    let updated = false;
-    await db.transaction(async (tx) => {
-      const upd = await tx.run(
-        "UPDATE deposits SET status = 'approved', admin_note = 'Manually approved (temp)', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
-        [id]
-      );
-      if (upd.changes !== 1) return;
-      await tx.run('UPDATE users SET total_recharge = total_recharge + ? WHERE id = ?', [creditAmt, dep.user_id]);
-      await recordTransaction(
-        dep.user_id,
-        'recharge',
-        'recharge',
-        creditAmt,
-        'credit',
-        `Recharge Approved (#${dep.id})`,
-        tx
-      );
-      const u = await tx.get('SELECT name, phone FROM users WHERE id = ?', [dep.user_id]);
-      const who = u ? `${u.name} (${String(u.phone || '')})` : `User #${dep.user_id}`;
-      await applyAutoReassignmentBeforeCommission(tx, dep);
-      await distributeCommissions(dep.user_id, creditAmt, `Deposit ₹${creditAmt} by ${who}`, tx);
-      updated = true;
-    });
-    if (!updated) return res.status(400).json({ ok: false, error: 'Order already processed.' });
-    res.json({ ok: true, message: `Deposit #${id} approved!` });
-  } catch (err) {
-    console.error('Manual deposit approve error:', err);
-    res.status(500).json({ ok: false, error: 'Failed to approve deposit.' });
-  }
+router.post('/deposits/:id/approve', requireAdminApi, (_req, res) => {
+  res.status(403).json({
+    ok: false,
+    error: 'Manual deposit approval is disabled. Deposits are verified automatically by the payment gateway.',
+  });
 });
 
-router.post('/deposits/:id/reject', requireAdminApi, async (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const dep = await db.get('SELECT * FROM deposits WHERE id = ?', [id]);
-  if (!dep) return res.status(404).json({ ok: false, error: 'Deposit order not found.' });
-  if (dep.status !== 'pending') {
-    return res.status(400).json({ ok: false, error: `Deposit #${id} is already ${dep.status}.` });
-  }
-  const upd = await db.run(
-    "UPDATE deposits SET status = 'rejected', admin_note = 'Manually rejected (temp)', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
-    [id]
-  );
-  if (upd.changes !== 1) return res.status(400).json({ ok: false, error: 'Order already processed.' });
-  res.json({ ok: true, message: `Deposit #${id} rejected.` });
+router.post('/deposits/:id/reject', requireAdminApi, (_req, res) => {
+  res.status(403).json({
+    ok: false,
+    error: 'Manual deposit rejection is disabled. Deposits are verified automatically by the payment gateway.',
+  });
 });
 
 // Withdrawals (20 per page + search/filter)
