@@ -851,8 +851,10 @@
       }
       const timerStr = getMidnightCountdown();
       const hourlyTimerStr = getHourlyCountdown();
+      const HOURLY_IMAGES = ['/img/prod-hourly-1.jpg', '/img/prod-hourly-2.jpg', '/img/prod-hourly-3.jpg'];
+      const HOURLY_NAMES = ['Shilajit Capsules', 'Gentle Baby Shampoo', 'Nourishing Skin Cream'];
       container.innerHTML = filtered
-        .map((p) => {
+        .map((p, idx) => {
           const isRec = p.badge === 'Recommended' || /recommended/i.test(p.title);
           const isVipCard = p.is_vip === 'yes';
           const isHourly = p.is_vip === 'hourly';
@@ -860,7 +862,10 @@
             .replace(/\(\s*Recommended\s*\)/i, '')
             .replace('Daily Income Daily Withdrawal', 'Daily Income & Withdrawal')
             .trim();
-          const prodName = HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness';
+          const prodName = isHourly
+            ? (HOURLY_NAMES[idx] || HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness')
+            : (HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness');
+          const displayImg = isHourly && HOURLY_IMAGES[idx] ? HOURLY_IMAGES[idx] : p.image_url;
           const metaSub = isRec || isVipCard ? prodName : isHourly ? 'Hourly credit & withdrawal' : 'Daily credit & withdrawal';
           const cardCls = isVipCard ? 'is-vip' : isRec ? 'is-rec' : '';
           const ribbonRight = isRec
@@ -889,7 +894,7 @@
           <div class="pc-body">
             <div class="pc-head">
               <div class="pc-thumb">
-                <img src="${p.image_url}" alt="${prodName}" loading="lazy" />
+                <img src="${displayImg}" alt="${prodName}" loading="lazy" />
               </div>
               <div class="pc-meta">
                 <div class="pc-title">${cleanTitle}</div>
