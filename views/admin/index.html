@@ -350,7 +350,7 @@
       <div class="panel">
         <table>
           <thead>
-            <tr><th>ID</th><th>User</th><th>Amount</th><th>Gateway</th><th>Gateway Ref / Order No</th><th>Status</th><th>Date</th><th>Note</th></tr>
+            <tr><th>ID</th><th>User</th><th>Amount</th><th>Gateway</th><th>Gateway Ref / Order No</th><th>Status</th><th>Date</th><th>Note</th><th>Actions</th></tr>
           </thead>
           <tbody id="depositsTbody"></tbody>
         </table>
@@ -1390,11 +1390,35 @@
           <td><span class="badge badge-${d.status}">${d.status}</span></td>
           <td><small>${esc(fmtDate12(d.created_at))}</small></td>
           <td><small style="color:#64748b;">${esc(d.admin_note || (d.status === 'pending' ? 'Awaiting gateway callback' : '-'))}</small></td>
+          <td>
+            ${
+              d.status === 'pending'
+                ? `<div class="action-btns">
+                    <button class="btn btn-success btn-sm" onclick="approveDeposit(${d.id})">Accept</button>
+                    <button class="btn btn-danger btn-sm" onclick="rejectDeposit(${d.id})">Reject</button>
+                  </div>`
+                : '<small style="color:#94a3b8;">Processed</small>'
+            }
+          </td>
         </tr>`
             )
             .join('')
-        : '<tr><td colspan="8" style="text-align:center;color:#64748b;">No deposits found.</td></tr>';
+        : '<tr><td colspan="9" style="text-align:center;color:#64748b;">No deposits found.</td></tr>';
       renderPager('depositsPager', res.page, res.total_pages, res.total, 'loadDeposits');
+    }
+
+    async function approveDeposit(id) {
+      if (!confirm(`Accept deposit request #${id}?`)) return;
+      const res = await api(`/api/piksa-manage-area/deposits/${id}/approve`, { method: 'POST' });
+      toast(res.message || res.error);
+      if (res.ok) { loadDeposits(); if (typeof loadDashboard === 'function') loadDashboard(); }
+    }
+
+    async function rejectDeposit(id) {
+      if (!confirm(`Reject deposit request #${id}?`)) return;
+      const res = await api(`/api/piksa-manage-area/deposits/${id}/reject`, { method: 'POST' });
+      toast(res.message || res.error);
+      if (res.ok) { loadDeposits(); if (typeof loadDashboard === 'function') loadDashboard(); }
     }
 
     let withdrawalsPage = 1;
