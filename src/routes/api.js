@@ -781,7 +781,7 @@ router.post('/pay/:orderId/utr', requireUserApi, async (req, res) => {
   res.json({
     ok: true,
     message: 'UTR submitted! Your deposit is pending verification.',
-    redirect: '/app/profit?tab=recharge',
+    redirect: '/app/deposit-history',
   });
 });
 

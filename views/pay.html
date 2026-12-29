@@ -424,7 +424,7 @@
         });
         Gritzo.toast(res.message || res.error, 2600);
         if (res.ok) {
-          setTimeout(() => { window.location.href = res.redirect || '/app/profit?tab=recharge'; }, 1200);
+          setTimeout(() => { window.location.href = res.redirect || '/app/deposit-history'; }, 1200);
         } else {
           btn.disabled = false;
         }

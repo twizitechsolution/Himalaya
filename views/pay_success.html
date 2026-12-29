@@ -114,7 +114,7 @@
         <i class="fa-solid fa-spinner fa-spin"></i>
         <span>Redirecting to Transaction History in <span id="sec">2</span>s...</span>
       </div>
-      <a href="/app/profit?tab=recharge" target="_top" class="go-btn">View Transaction History</a>
+      <a href="/app/deposit-history" target="_top" class="go-btn">View Deposit History</a>
     </div>
   </div>
   <script>
@@ -141,7 +141,7 @@
     const inIframe = (() => {
       try { return window.top && window.top !== window.self; } catch (_e) { return true; }
     })();
-    const targetUrl = '/app/profit?tab=recharge';
+    const targetUrl = '/app/deposit-history';
     let left = 2;
     const t = setInterval(() => {
       left -= 1;
