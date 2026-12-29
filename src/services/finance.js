@@ -75,20 +75,23 @@ async function creditDueDailyIncome(userId = null, options = {}) {
 
   const activePlans = targetUserId
     ? await db.all(
-        `SELECT up.*, p.is_vip FROM user_plans up
+        `SELECT up.*, p.is_vip,
+                TIMESTAMPDIFF(SECOND, COALESCE(up.last_credited_at, up.created_at), NOW()) AS elapsed_sec
+         FROM user_plans up
          LEFT JOIN plans p ON p.id = up.plan_id
          WHERE up.status = 'active' AND up.user_id = ?`,
         [targetUserId]
       )
     : await db.all(
-        `SELECT up.*, p.is_vip FROM user_plans up
+        `SELECT up.*, p.is_vip,
+                TIMESTAMPDIFF(SECOND, COALESCE(up.last_credited_at, up.created_at), NOW()) AS elapsed_sec
+         FROM user_plans up
          LEFT JOIN plans p ON p.id = up.plan_id
          WHERE up.status = 'active'`
       );
 
   const nowDate = new Date();
   const todayIST = getISTDateStr(nowDate);
-  const nowSql = nowDate.toISOString().slice(0, 19).replace('T', ' ');
   let totalCreditedCount = 0;
 
   for (const up of activePlans) {
@@ -99,9 +102,8 @@ async function creditDueDailyIncome(userId = null, options = {}) {
 
     const isHourly = up.is_vip === 'hourly';
     if (isHourly) {
-      const refStr = up.last_credited_at || up.created_at;
-      const refDate = new Date(String(refStr).includes('T') ? refStr : String(refStr).replace(' ', 'T') + 'Z');
-      if (mode === 'auto' && !Number.isNaN(refDate.getTime()) && nowDate.getTime() - refDate.getTime() < 3600000) {
+      const elapsedSec = Number(up.elapsed_sec || 0);
+      if (mode === 'auto' && elapsedSec < 3600) {
         continue;
       }
     } else {
@@ -126,13 +128,15 @@ async function creditDueDailyIncome(userId = null, options = {}) {
       : `Daily Income (Day ${newDaysCredited}/${up.cycle_days}) - ${up.plan_title}`;
 
     try {
+      let didCredit = false;
       await db.transaction(async (tx) => {
-        await tx.run(
+        const upd = await tx.run(
           `UPDATE user_plans
-           SET days_credited = ?, total_earned = total_earned + ?, status = ?, last_credited_at = ?
-           WHERE id = ?`,
-          [newDaysCredited, creditAmount, newStatus, nowSql, up.id]
+           SET days_credited = ?, total_earned = total_earned + ?, status = ?, last_credited_at = NOW()
+           WHERE id = ? AND status = 'active' AND days_credited = ?`,
+          [newDaysCredited, creditAmount, newStatus, up.id, up.days_credited]
         );
+        if (upd.changes !== 1) return;
         await tx.run('UPDATE users SET balance = balance + ? WHERE id = ?', [creditAmount, up.user_id]);
         await recordTransaction(
           up.user_id,
@@ -143,14 +147,70 @@ async function creditDueDailyIncome(userId = null, options = {}) {
           descLabel,
           tx
         );
+        didCredit = true;
       });
-      totalCreditedCount += 1;
+      if (didCredit) totalCreditedCount += 1;
     } catch (_err) {
       // Skip failed row so remaining plans still process
     }
   }
 
   return totalCreditedCount;
+}
+
+// Dedicated Hourly Income Scheduler (uses MySQL TIMESTAMPDIFF + NOW() to avoid timezone drift)
+async function creditDueHourlyIncome() {
+  const duePlans = await db.all(
+    `SELECT up.*, p.is_vip,
+            TIMESTAMPDIFF(SECOND, COALESCE(up.last_credited_at, up.created_at), NOW()) AS elapsed_sec
+     FROM user_plans up
+     JOIN plans p ON p.id = up.plan_id
+     WHERE up.status = 'active'
+       AND p.is_vip = 'hourly'
+       AND TIMESTAMPDIFF(SECOND, COALESCE(up.last_credited_at, up.created_at), NOW()) >= 3600`
+  );
+
+  let creditedCount = 0;
+  for (const up of duePlans) {
+    if (up.days_credited >= up.cycle_days) {
+      await db.run("UPDATE user_plans SET status = 'completed' WHERE id = ? AND status = 'active'", [up.id]);
+      continue;
+    }
+
+    const creditAmount = Math.round(Number(up.daily_income || 0) * 100) / 100;
+    const newDaysCredited = Number(up.days_credited || 0) + 1;
+    const newStatus = newDaysCredited >= Number(up.cycle_days || 1) ? 'completed' : 'active';
+    const descLabel = `Hourly Income (Hour ${newDaysCredited}/${up.cycle_days}) - ${up.plan_title}`;
+
+    try {
+      let didCredit = false;
+      await db.transaction(async (tx) => {
+        const upd = await tx.run(
+          `UPDATE user_plans
+           SET days_credited = ?, total_earned = total_earned + ?, status = ?, last_credited_at = NOW()
+           WHERE id = ? AND status = 'active' AND days_credited = ?`,
+          [newDaysCredited, creditAmount, newStatus, up.id, up.days_credited]
+        );
+        if (upd.changes !== 1) return;
+        await tx.run('UPDATE users SET balance = balance + ? WHERE id = ?', [creditAmount, up.user_id]);
+        await recordTransaction(
+          up.user_id,
+          'daily_income',
+          'all',
+          creditAmount,
+          'credit',
+          descLabel,
+          tx
+        );
+        didCredit = true;
+      });
+      if (didCredit) creditedCount += 1;
+    } catch (_err) {
+      // Skip failed row so remaining plans still process
+    }
+  }
+
+  return creditedCount;
 }
 
 async function getTeamData(userId) {
@@ -636,6 +696,7 @@ module.exports = {
   applyGatewayBTransferOnApproval,
   reassignUserWithCommissions,
   creditDueDailyIncome,
+  creditDueHourlyIncome,
   getISTDateStr,
   getTeamData,
   getTodayDateStr,

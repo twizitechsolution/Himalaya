@@ -4,7 +4,7 @@ const path = require('node:path');
 const cookieParser = require('cookie-parser');
 
 const { db, getSetting, initDb } = require('./src/db');
-const { creditDueDailyIncome, getISTDateStr, reconcilePendingDeposits } = require('./src/services/finance');
+const { creditDueDailyIncome, creditDueHourlyIncome, getISTDateStr, reconcilePendingDeposits } = require('./src/services/finance');
 
 const apiRoutes = require('./src/routes/api');
 const adminRoutes = require('./src/routes/admin');
@@ -50,6 +50,23 @@ async function runMidnightDailyIncomeJob() {
   }
 }
 
+// Automatic Hourly Income Scheduler (runs every minute, independent of midnight job)
+let hourlyJobRunning = false;
+async function runHourlyIncomeJob() {
+  if (hourlyJobRunning) return;
+  hourlyJobRunning = true;
+  try {
+    const credited = await creditDueHourlyIncome();
+    if (credited > 0) {
+      console.log(`[Hourly Job] Credited hourly income for ${credited} active hourly plan(s).`);
+    }
+  } catch (err) {
+    console.error('[Hourly Job Error]', err.message);
+  } finally {
+    hourlyJobRunning = false;
+  }
+}
+
 async function startServer() {
   await initDb();
 
@@ -60,8 +77,10 @@ async function startServer() {
   });
 
   runMidnightDailyIncomeJob();
+  runHourlyIncomeJob();
   reconcilePendingDeposits().catch(() => {});
   setInterval(runMidnightDailyIncomeJob, 60 * 1000);
+  setInterval(runHourlyIncomeJob, 60 * 1000);
   setInterval(() => reconcilePendingDeposits().catch(() => {}), 2 * 60 * 1000);
 }
 
