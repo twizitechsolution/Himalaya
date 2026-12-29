@@ -484,7 +484,10 @@ window.Gritzo = {
 
   function openCheckout() {
     if (!currentOrder) return;
-    const url = currentOrder.checkout_url || `/app/pay?mch=${encodeURIComponent(currentOrder.mch_order_no)}`;
+    const url =
+      (currentOrder.pay_url && String(currentOrder.pay_url).trim()) ||
+      currentOrder.checkout_url ||
+      `/app/pay?mch=${encodeURIComponent(currentOrder.mch_order_no)}&mode=utr`;
     window.location.href = url;
   }
 

@@ -477,8 +477,8 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         deposit_id: orderBId,
         mch_order_no: mchOrderNoB,
         pay_url: wp.payInfo,
-        redirect: `/app/pay?mch=${encodeURIComponent(mchOrderNoB)}`,
-        message: 'Opening secure checkout...',
+        redirect: wp.payInfo,
+        message: 'Redirecting to WatchPay...',
       });
     } catch (err) {
       await db.run("UPDATE gateway_b_orders SET status = 'rejected', admin_note = ? WHERE id = ?", [
@@ -560,8 +560,8 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         deposit_id: depositId,
         mch_order_no: mchOrderNo,
         pay_url: wp.payInfo,
-        redirect: `/app/pay?mch=${encodeURIComponent(mchOrderNo)}`,
-        message: 'Opening secure checkout...',
+        redirect: wp.payInfo,
+        message: 'Redirecting to WatchPay...',
       });
     } catch (err) {
       await db.run("UPDATE deposits SET status = 'rejected', admin_note = ? WHERE id = ?", [
@@ -1187,8 +1187,9 @@ router.get('/recharge/open-order', requireUserApi, async (req, res) => {
   }
 
   const mchNo = chosen.mch_order_no || `HIMAL${chosen.id}`;
-  const checkoutUrl = `/app/pay?mch=${encodeURIComponent(mchNo)}`;
   const utrUrl = `/app/pay?mch=${encodeURIComponent(mchNo)}&mode=utr`;
+  const merchantPayUrl = chosen.pay_url && String(chosen.pay_url).trim() ? String(chosen.pay_url).trim() : '';
+  const checkoutUrl = merchantPayUrl || utrUrl;
 
   return res.json({
     ok: true,
@@ -1199,7 +1200,7 @@ router.get('/recharge/open-order', requireUserApi, async (req, res) => {
       amount: Number(chosen.amount || 0),
       gateway: chosen.gateway || 'watchpay',
       utr_ref: chosen.utr_ref || '',
-      pay_url: chosen.pay_url || '',
+      pay_url: merchantPayUrl,
       checkout_url: checkoutUrl,
       utr_url: utrUrl,
       resume_url: checkoutUrl,
