@@ -82,29 +82,247 @@ window.Gritzo = {
     const style = document.createElement('style');
     style.id = 'hPendingStyles';
     style.textContent = `
-      .hp-ov{position:fixed;inset:0;background:rgba(1,38,35,0.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:1150;display:none;align-items:center;justify-content:center;padding:18px;font-family:'Plus Jakarta Sans',sans-serif;}
-      .hp-ov.open{display:flex;}
-      .hp-card{width:100%;max-width:368px;background:#FFFFFF;border-radius:22px;overflow:hidden;border:1px solid #DFE9E7;box-shadow:0 24px 55px rgba(1,30,28,0.36);}
-      .hp-head{background:linear-gradient(135deg,#012E2B 0%,#005F5A 100%);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-      .hp-brand{display:flex;align-items:center;gap:10px;}
-      .hp-brand img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1.5px solid rgba(255,255,255,0.35);}
-      .hp-title{font-size:14.5px;font-weight:800;line-height:1.2;}
-      .hp-sub{font-size:11px;color:#FCD9B6;font-weight:600;}
-      .hp-timer{background:linear-gradient(135deg,#F58220,#D96B0F);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;}
-      .hp-body{padding:16px 16px 14px;}
-      .hp-box{background:#F3F8F7;border:1px solid #DCE8E6;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px;}
-      .hp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.8px;}
-      .hp-row span{color:#52706D;font-weight:600;}
-      .hp-row strong{color:#0F2928;font-weight:800;}
-      .hp-amt{color:#005F5A !important;font-size:16px !important;}
-      .hp-tip{margin-top:11px;font-size:12px;color:#475569;line-height:1.45;text-align:center;}
-      .hp-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;padding:0 16px 16px;}
-      .hp-btn{height:44px;border-radius:12px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;border:0;display:flex;align-items:center;justify-content:center;gap:6px;}
-      .hp-btn:disabled{opacity:0.65;cursor:wait;}
-      .hp-btn-cancel{background:#F1F5F4;color:#334155;border:1px solid #CBD5D3;}
-      .hp-btn-pay{background:linear-gradient(135deg,#012E2B 0%,#005F5A 100%);color:#fff;box-shadow:0 6px 16px rgba(0,95,90,0.25);}
-      .hp-warn-ico{width:50px;height:50px;border-radius:16px;background:#FFF3E8;color:#D96B0F;border:1px solid #FCD9B6;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:22px;}
-      .hp-btn-danger{background:#DC2626;color:#fff;}
+      /* Hide homepage/page announcement modals while pending deposit popup is active */
+      body.has-pending-deposit #noticeModal,
+      body.has-pending-deposit .announcement-modal,
+      body.has-pending-deposit [data-announcement-modal] {
+        display: none !important;
+      }
+
+      /* Sleek, light, thin Pending Payment Modal */
+      .hp-ov {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.42);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        z-index: 1150;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .hp-ov.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .hp-card {
+        width: 100%;
+        max-width: 340px;
+        background: #FFFFFF;
+        border-radius: 16px;
+        border: 1px solid #E6ECEB;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+        overflow: hidden;
+        transform: translateY(8px) scale(0.98);
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hp-ov.open .hp-card {
+        transform: translateY(0) scale(1);
+      }
+      .hp-head {
+        padding: 13px 16px;
+        border-bottom: 1px solid #EEF2F1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #FFFFFF;
+      }
+      .hp-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hp-brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid #E2EAE8;
+      }
+      .hp-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #112A27;
+        letter-spacing: -0.01em;
+      }
+      .hp-timer {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #F4F8F7;
+        border: 1px solid #DCE7E5;
+        color: #005F5A;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .hp-body {
+        padding: 12px 16px 14px;
+      }
+      .hp-rows {
+        display: flex;
+        flex-direction: column;
+      }
+      .hp-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 7px 0;
+        border-bottom: 1px solid #F2F5F4;
+        font-size: 12.5px;
+      }
+      .hp-row:last-child {
+        border-bottom: 0;
+      }
+      .hp-row span {
+        color: #64748B;
+        font-weight: 500;
+      }
+      .hp-row strong {
+        color: #1E293B;
+        font-weight: 600;
+      }
+      .hp-amt {
+        color: #005F5A !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+      }
+      .hp-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #C26510 !important;
+        font-weight: 600 !important;
+        font-size: 12px;
+      }
+      .hp-status::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #E07A1F;
+        display: inline-block;
+      }
+      .hp-tip {
+        margin-top: 8px;
+        font-size: 11.5px;
+        color: #64748B;
+        line-height: 1.45;
+      }
+      .hp-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 8px;
+        padding: 0 16px 16px;
+      }
+      .hp-btn {
+        height: 40px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: opacity 0.15s ease, background 0.15s ease;
+      }
+      .hp-btn:active { opacity: 0.85; }
+      .hp-btn:disabled { opacity: 0.6; cursor: wait; }
+      .hp-btn-cancel {
+        background: #FFFFFF;
+        color: #475569;
+        border-color: #D5DFDD;
+      }
+      .hp-btn-pay {
+        background: #005F5A;
+        color: #FFFFFF;
+      }
+
+      /* Smooth Bottom Sheet for Cancel Confirmation */
+      .hp-sheet-ov {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.36);
+        z-index: 1160;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .hp-sheet-ov.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .hp-sheet {
+        width: 100%;
+        max-width: 480px;
+        background: #FFFFFF;
+        border-radius: 20px 20px 0 0;
+        padding: 10px 20px 22px;
+        box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.12);
+        transform: translateY(100%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hp-sheet-ov.open .hp-sheet {
+        transform: translateY(0);
+      }
+      .hp-grabber {
+        width: 36px;
+        height: 4px;
+        border-radius: 999px;
+        background: #DCE3E2;
+        margin: 0 auto 14px;
+      }
+      .hp-sheet-title {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: #112A27;
+        margin-bottom: 5px;
+      }
+      .hp-sheet-desc {
+        font-size: 12.5px;
+        color: #64748B;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+      .hp-sheet-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .hp-btn-sheet-keep {
+        height: 42px;
+        background: #005F5A;
+        color: #FFFFFF;
+        border-radius: 10px;
+      }
+      .hp-btn-sheet-cancel {
+        height: 42px;
+        background: #FFFFFF;
+        color: #C62828;
+        border: 1px solid #F0C6C6;
+        border-radius: 10px;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -119,51 +337,50 @@ window.Gritzo = {
           <div class="hp-head">
             <div class="hp-brand">
               <img src="/assets/img/himalaya-invest-logo.png" alt="Himalaya" />
-              <div>
-                <div class="hp-title">Pending Recharge</div>
-                <div class="hp-sub">Complete or cancel order</div>
-              </div>
+              <div class="hp-title">Pending Payment</div>
             </div>
             <span class="hp-timer" id="hpTimer">--:--</span>
           </div>
           <div class="hp-body">
-            <div class="hp-box">
+            <div class="hp-rows">
               <div class="hp-row"><span>Order ID</span><strong id="hpOrderId">-</strong></div>
               <div class="hp-row"><span>Amount</span><strong class="hp-amt" id="hpAmount">₹0.00</strong></div>
-              <div class="hp-row"><span>Status</span><strong style="color:#D96B0F;">Awaiting Payment</strong></div>
+              <div class="hp-row"><span>Status</span><strong class="hp-status">Awaiting payment</strong></div>
             </div>
-            <div class="hp-tip">If you already paid, tap <strong>I Have Paid</strong> to open the checkout page &amp; submit your UTR or verify status.</div>
+            <div class="hp-tip">Already paid? Tap <strong>I Have Paid</strong> to verify status or submit your UTR.</div>
           </div>
           <div class="hp-actions">
-            <button type="button" class="hp-btn hp-btn-cancel" id="hpCancelBtn">Cancel Order</button>
-            <button type="button" class="hp-btn hp-btn-pay" id="hpPayBtn"><i class="fa-solid fa-circle-check"></i> I Have Paid</button>
+            <button type="button" class="hp-btn hp-btn-cancel" id="hpCancelBtn">Cancel</button>
+            <button type="button" class="hp-btn hp-btn-pay" id="hpPayBtn">I Have Paid</button>
           </div>
         </div>
       </div>
 
-      <div class="hp-ov" id="hPendingCancelOverlay" style="z-index:1160;">
-        <div class="hp-card">
-          <div class="hp-body" style="text-align:center;padding:22px 18px 16px;">
-            <div class="hp-warn-ico"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <div style="font-size:16.5px;font-weight:800;color:#0F2928;">Cancel This Order?</div>
-            <div style="font-size:12.8px;color:#52706D;margin-top:6px;line-height:1.5;">
-              Do <strong>not</strong> cancel if you have already completed the UPI payment. Cancelling will close this pending reminder.
-            </div>
+      <div class="hp-sheet-ov" id="hPendingCancelOverlay">
+        <div class="hp-sheet" role="dialog" aria-modal="true" aria-labelledby="hpCancelTitle">
+          <div class="hp-grabber"></div>
+          <div class="hp-sheet-title" id="hpCancelTitle">Cancel this order?</div>
+          <div class="hp-sheet-desc">
+            Do <strong>not</strong> cancel if you have already completed the UPI payment. Cancelling will close this pending reminder.
           </div>
-          <div class="hp-actions">
-            <button type="button" class="hp-btn hp-btn-danger" id="hpConfirmCancelBtn">Confirm Cancel</button>
-            <button type="button" class="hp-btn hp-btn-pay" id="hpKeepPayBtn">I Have Paid</button>
+          <div class="hp-sheet-actions">
+            <button type="button" class="hp-btn hp-btn-sheet-keep" id="hpKeepPayBtn">I Have Paid</button>
+            <button type="button" class="hp-btn hp-btn-sheet-cancel" id="hpConfirmCancelBtn">Yes, Cancel Order</button>
           </div>
         </div>
       </div>
     `;
     document.body.appendChild(wrap);
 
+    const cancelOverlay = document.getElementById('hPendingCancelOverlay');
+    cancelOverlay.addEventListener('click', (e) => {
+      if (e.target === cancelOverlay) cancelOverlay.classList.remove('open');
+    });
     document.getElementById('hpCancelBtn').addEventListener('click', () => {
-      document.getElementById('hPendingCancelOverlay').classList.add('open');
+      cancelOverlay.classList.add('open');
     });
     document.getElementById('hpKeepPayBtn').addEventListener('click', () => {
-      document.getElementById('hPendingCancelOverlay').classList.remove('open');
+      cancelOverlay.classList.remove('open');
       handleContinuePaid();
     });
     document.getElementById('hpPayBtn').addEventListener('click', handleContinuePaid);
@@ -174,6 +391,8 @@ window.Gritzo = {
     clearInterval(tickTimer);
     tickTimer = null;
     currentOrder = null;
+    window.__PENDING_DEPOSIT_OPEN__ = false;
+    document.body.classList.remove('has-pending-deposit');
     const o1 = document.getElementById('hPendingOverlay');
     const o2 = document.getElementById('hPendingCancelOverlay');
     if (o1) o1.classList.remove('open');
@@ -184,6 +403,8 @@ window.Gritzo = {
     ensureDom();
     currentOrder = order;
     remainingSec = Number(order.remaining_sec || 0);
+    window.__PENDING_DEPOSIT_OPEN__ = true;
+    document.body.classList.add('has-pending-deposit');
     document.getElementById('hpOrderId').textContent = order.mch_order_no;
     document.getElementById('hpAmount').textContent = Gritzo.formatINR(order.amount);
     document.getElementById('hpTimer').textContent = fmtTimer(remainingSec);

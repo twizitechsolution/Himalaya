@@ -814,7 +814,10 @@
       document.querySelectorAll('.hourly-timer').forEach((el) => { el.textContent = h; });
     }, 1000);
 
-    function openNotice() { document.getElementById('noticeModal').classList.add('open'); }
+    function openNotice() {
+      if (window.__PENDING_DEPOSIT_OPEN__ || document.body.classList.contains('has-pending-deposit')) return;
+      document.getElementById('noticeModal').classList.add('open');
+    }
     function closeNotice() { document.getElementById('noticeModal').classList.remove('open'); }
     function openSupportPopup() { document.getElementById('supportModal').classList.add('open'); }
     function closeSupportPopup() { document.getElementById('supportModal').classList.remove('open'); }
