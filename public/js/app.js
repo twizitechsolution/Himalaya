@@ -89,11 +89,11 @@ window.Gritzo = {
         display: none !important;
       }
 
-      /* Sleek, light, thin Pending Payment Modal */
+      /* Order Not Completed Modal (Exact Clean Reference Layout + Himalaya Brand Colors) */
       .hp-ov {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.42);
+        background: rgba(15, 23, 42, 0.48);
         backdrop-filter: blur(2px);
         -webkit-backdrop-filter: blur(2px);
         z-index: 1150;
@@ -114,150 +114,148 @@ window.Gritzo = {
       }
       .hp-card {
         width: 100%;
-        max-width: 340px;
+        max-width: 344px;
         background: #FFFFFF;
-        border-radius: 16px;
-        border: 1px solid #E6ECEB;
-        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-        overflow: hidden;
-        transform: translateY(8px) scale(0.98);
+        border-radius: 20px;
+        padding: 22px 20px 18px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+        text-align: center;
+        transform: translateY(10px) scale(0.97);
         transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .hp-ov.open .hp-card {
         transform: translateY(0) scale(1);
       }
-      .hp-head {
-        padding: 13px 16px;
-        border-bottom: 1px solid #EEF2F1;
+      .hp-on-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 4px;
+        letter-spacing: -0.01em;
+      }
+      .hp-on-sub {
+        font-size: 13px;
+        color: #6B7280;
+        line-height: 1.4;
+        margin-bottom: 16px;
+      }
+      .hp-info-box {
+        background: #F4F7F6;
+        border: 1px solid #E5ECEA;
+        border-radius: 12px;
+        padding: 12px 14px;
+        text-align: left;
+        margin-bottom: 16px;
+      }
+      .hp-info-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        background: #FFFFFF;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #E3EAE8;
       }
-      .hp-brand {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      .hp-info-lbl {
+        font-size: 11.5px;
+        color: #6B7280;
+        font-weight: 500;
+        margin-bottom: 2px;
       }
-      .hp-brand img {
-        width: 24px;
-        height: 24px;
-        border-radius: 6px;
-        object-fit: cover;
-        border: 1px solid #E2EAE8;
-      }
-      .hp-title {
-        font-size: 14px;
+      .hp-info-num {
+        font-size: 12.5px;
         font-weight: 700;
-        color: #112A27;
+        color: #1F2937;
+        word-break: break-all;
+      }
+      .hp-copy-btn {
+        border: 0;
+        background: transparent;
+        color: #005F5A;
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 15px;
+      }
+      .hp-copy-btn:active { background: #E4EFED; }
+      .hp-info-bot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+      }
+      .hp-amt {
+        font-size: 17px;
+        font-weight: 800;
+        color: #111827;
         letter-spacing: -0.01em;
       }
-      .hp-timer {
+      .hp-clock {
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        background: #F4F8F7;
-        border: 1px solid #DCE7E5;
-        color: #005F5A;
-        font-size: 11.5px;
-        font-weight: 600;
-        padding: 3px 8px;
-        border-radius: 999px;
+        color: #DC2626;
+        font-size: 13px;
+        font-weight: 700;
         font-variant-numeric: tabular-nums;
-        white-space: nowrap;
       }
-      .hp-body {
-        padding: 12px 16px 14px;
-      }
-      .hp-rows {
+      .hp-stack {
         display: flex;
         flex-direction: column;
-      }
-      .hp-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
         gap: 10px;
-        padding: 7px 0;
-        border-bottom: 1px solid #F2F5F4;
-        font-size: 12.5px;
       }
-      .hp-row:last-child {
-        border-bottom: 0;
-      }
-      .hp-row span {
-        color: #64748B;
-        font-weight: 500;
-      }
-      .hp-row strong {
-        color: #1E293B;
-        font-weight: 600;
-      }
-      .hp-amt {
-        color: #005F5A !important;
-        font-size: 15px !important;
-        font-weight: 700 !important;
-      }
-      .hp-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        color: #C26510 !important;
-        font-weight: 600 !important;
-        font-size: 12px;
-      }
-      .hp-status::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #E07A1F;
-        display: inline-block;
-      }
-      .hp-tip {
-        margin-top: 8px;
-        font-size: 11.5px;
-        color: #64748B;
-        line-height: 1.45;
-      }
-      .hp-actions {
-        display: grid;
-        grid-template-columns: 1fr 1.35fr;
-        gap: 8px;
-        padding: 0 16px 16px;
-      }
-      .hp-btn {
-        height: 40px;
-        border-radius: 10px;
-        font-family: inherit;
-        font-size: 13px;
-        font-weight: 600;
+      .hp-act-btn {
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        padding: 10px 14px;
         cursor: pointer;
-        border: 1px solid transparent;
+        font-family: inherit;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        transition: opacity 0.15s ease, background 0.15s ease;
+        gap: 1px;
+        transition: opacity 0.15s ease, transform 0.12s ease;
       }
-      .hp-btn:active { opacity: 0.85; }
-      .hp-btn:disabled { opacity: 0.6; cursor: wait; }
-      .hp-btn-cancel {
-        background: #FFFFFF;
-        color: #475569;
-        border-color: #D5DFDD;
-      }
-      .hp-btn-pay {
-        background: #005F5A;
+      .hp-act-btn:active { transform: scale(0.99); opacity: 0.92; }
+      .hp-act-btn:disabled { opacity: 0.65; cursor: wait; }
+      .hp-act-main { font-size: 14px; font-weight: 700; line-height: 1.25; }
+      .hp-act-sub { font-size: 11px; font-weight: 500; opacity: 0.88; line-height: 1.2; }
+      .hp-act-primary {
+        background: linear-gradient(135deg, #005F5A 0%, #007A72 100%);
         color: #FFFFFF;
+        box-shadow: 0 6px 14px rgba(0, 95, 90, 0.22);
+      }
+      .hp-act-soft {
+        background: #EBF4F3;
+        color: #005F5A;
+      }
+      .hp-cancel-line {
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: #6B7280;
+      }
+      .hp-cancel-link {
+        border: 0;
+        background: transparent;
+        color: #D96B0F;
+        font-weight: 700;
+        font-family: inherit;
+        font-size: 12.5px;
+        cursor: pointer;
+        padding: 2px 4px;
       }
 
-      /* Smooth Bottom Sheet for Cancel Confirmation */
+      /* Smooth Cancel Reason Bottom Sheet (Exact Reference Layout) */
       .hp-sheet-ov {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.36);
+        background: rgba(15, 23, 42, 0.45);
         z-index: 1160;
         display: flex;
         align-items: flex-end;
@@ -278,51 +276,87 @@ window.Gritzo = {
         max-width: 480px;
         background: #FFFFFF;
         border-radius: 20px 20px 0 0;
-        padding: 10px 20px 22px;
-        box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.12);
+        padding: 16px 18px 20px;
+        box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16);
         transform: translateY(100%);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .hp-sheet-ov.open .hp-sheet {
         transform: translateY(0);
       }
-      .hp-grabber {
-        width: 36px;
-        height: 4px;
-        border-radius: 999px;
-        background: #DCE3E2;
-        margin: 0 auto 14px;
-      }
-      .hp-sheet-title {
-        font-size: 15.5px;
-        font-weight: 700;
-        color: #112A27;
-        margin-bottom: 5px;
-      }
-      .hp-sheet-desc {
+      .hp-warn-banner {
+        background: #FFF4EC;
+        color: #4B2E1E;
+        border-radius: 10px;
+        padding: 10px 12px;
         font-size: 12.5px;
-        color: #64748B;
-        line-height: 1.5;
-        margin-bottom: 16px;
+        line-height: 1.45;
+        font-weight: 500;
+        margin-bottom: 10px;
       }
-      .hp-sheet-actions {
+      .hp-reasons {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .hp-reason-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 2px;
+        border-bottom: 1px solid #F1F5F4;
+        font-size: 13.5px;
+        color: #1F2937;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .hp-reason-item:last-child { border-bottom: 0; }
+      .hp-reason-item input[type="radio"] {
+        accent-color: #005F5A;
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        flex-shrink: 0;
+      }
+      .hp-reason-note {
+        width: 100%;
+        height: 68px;
+        border: 1px solid #D9E2E0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-family: inherit;
+        font-size: 13px;
+        color: #1F2937;
+        resize: none;
+        outline: none;
+        margin-bottom: 14px;
+        background: #FAFBFB;
+      }
+      .hp-reason-note:focus { border-color: #005F5A; background: #FFFFFF; }
+      .hp-sheet-actions {
+        display: grid;
+        grid-template-columns: 0.9fr 1.3fr;
+        gap: 10px;
+      }
+      .hp-btn-sheet {
+        height: 44px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1px solid transparent;
       }
       .hp-btn-sheet-keep {
-        height: 42px;
-        background: #005F5A;
-        color: #FFFFFF;
-        border-radius: 10px;
-      }
-      .hp-btn-sheet-cancel {
-        height: 42px;
         background: #FFFFFF;
-        color: #C62828;
-        border: 1px solid #F0C6C6;
-        border-radius: 10px;
+        color: #111827;
+        border-color: #D5DFDD;
       }
+      .hp-btn-sheet-confirm {
+        background: linear-gradient(135deg, #005F5A 0%, #007A72 100%);
+        color: #FFFFFF;
+      }
+      .hp-btn-sheet-confirm:disabled { opacity: 0.65; cursor: wait; }
     `;
     document.head.appendChild(style);
   }
@@ -333,39 +367,59 @@ window.Gritzo = {
     const wrap = document.createElement('div');
     wrap.innerHTML = `
       <div class="hp-ov" id="hPendingOverlay">
-        <div class="hp-card">
-          <div class="hp-head">
-            <div class="hp-brand">
-              <img src="/assets/img/himalaya-invest-logo.png" alt="Himalaya" />
-              <div class="hp-title">Pending Payment</div>
+        <div class="hp-card" role="dialog" aria-modal="true">
+          <div class="hp-on-title">Order not completed</div>
+          <div class="hp-on-sub">Complete this deposit before starting another.</div>
+          <div class="hp-info-box">
+            <div class="hp-info-top">
+              <div>
+                <div class="hp-info-lbl">Order number</div>
+                <div class="hp-info-num" id="hpOrderId">-</div>
+              </div>
+              <button type="button" class="hp-copy-btn" id="hpCopyBtn" title="Copy Order ID">
+                <i class="fa-regular fa-copy"></i>
+              </button>
             </div>
-            <span class="hp-timer" id="hpTimer">--:--</span>
-          </div>
-          <div class="hp-body">
-            <div class="hp-rows">
-              <div class="hp-row"><span>Order ID</span><strong id="hpOrderId">-</strong></div>
-              <div class="hp-row"><span>Amount</span><strong class="hp-amt" id="hpAmount">₹0.00</strong></div>
-              <div class="hp-row"><span>Status</span><strong class="hp-status">Awaiting payment</strong></div>
+            <div class="hp-info-bot">
+              <div>
+                <div class="hp-info-lbl">Deposit amount</div>
+                <div class="hp-amt" id="hpAmount">₹0.00</div>
+              </div>
+              <div class="hp-clock"><i class="fa-regular fa-clock"></i> <span id="hpTimer">--:--</span></div>
             </div>
-            <div class="hp-tip">Already paid? Tap <strong>I Have Paid</strong> to verify status or submit your UTR.</div>
           </div>
-          <div class="hp-actions">
-            <button type="button" class="hp-btn hp-btn-cancel" id="hpCancelBtn">Cancel</button>
-            <button type="button" class="hp-btn hp-btn-pay" id="hpPayBtn">I Have Paid</button>
+          <div class="hp-stack">
+            <button type="button" class="hp-act-btn hp-act-primary" id="hpContinueBtn">
+              <span class="hp-act-main">Continue payment</span>
+              <span class="hp-act-sub">I haven't paid yet</span>
+            </button>
+            <button type="button" class="hp-act-btn hp-act-soft" id="hpUtrBtn">
+              <span class="hp-act-main">Enter UTR</span>
+              <span class="hp-act-sub">I've already paid</span>
+            </button>
+          </div>
+          <div class="hp-cancel-line">
+            Changed your mind? <button type="button" class="hp-cancel-link" id="hpCancelBtn">Cancel order</button>
           </div>
         </div>
       </div>
 
       <div class="hp-sheet-ov" id="hPendingCancelOverlay">
-        <div class="hp-sheet" role="dialog" aria-modal="true" aria-labelledby="hpCancelTitle">
-          <div class="hp-grabber"></div>
-          <div class="hp-sheet-title" id="hpCancelTitle">Cancel this order?</div>
-          <div class="hp-sheet-desc">
-            Do <strong>not</strong> cancel if you have already completed the UPI payment. Cancelling will close this pending reminder.
+        <div class="hp-sheet" role="dialog" aria-modal="true">
+          <div class="hp-warn-banner">
+            If you've already paid, don't cancel. Enter your UTR to confirm the payment.
           </div>
+          <div class="hp-reasons" id="hpReasonsList">
+            <label class="hp-reason-item"><input type="radio" name="hp_cancel_reason" value="I don't want to continue payment" checked /><span>I don't want to continue payment</span></label>
+            <label class="hp-reason-item"><input type="radio" name="hp_cancel_reason" value="Want to use another payment method" /><span>Want to use another payment method</span></label>
+            <label class="hp-reason-item"><input type="radio" name="hp_cancel_reason" value="Bank system is under maintenance" /><span>Bank system is under maintenance</span></label>
+            <label class="hp-reason-item"><input type="radio" name="hp_cancel_reason" value="UPI payment error" /><span>UPI payment error</span></label>
+            <label class="hp-reason-item"><input type="radio" name="hp_cancel_reason" value="Other reasons" /><span>Other reasons</span></label>
+          </div>
+          <textarea class="hp-reason-note" id="hpCancelNote" placeholder="Tell us why you're cancelling"></textarea>
           <div class="hp-sheet-actions">
-            <button type="button" class="hp-btn hp-btn-sheet-keep" id="hpKeepPayBtn">I Have Paid</button>
-            <button type="button" class="hp-btn hp-btn-sheet-cancel" id="hpConfirmCancelBtn">Yes, Cancel Order</button>
+            <button type="button" class="hp-btn-sheet hp-btn-sheet-keep" id="hpKeepPayBtn">I have paid</button>
+            <button type="button" class="hp-btn-sheet hp-btn-sheet-confirm" id="hpConfirmCancelBtn">Confirm cancellation</button>
           </div>
         </div>
       </div>
@@ -376,14 +430,21 @@ window.Gritzo = {
     cancelOverlay.addEventListener('click', (e) => {
       if (e.target === cancelOverlay) cancelOverlay.classList.remove('open');
     });
+    document.getElementById('hpCopyBtn').addEventListener('click', () => {
+      const txt = document.getElementById('hpOrderId').textContent || '';
+      if (navigator.clipboard && txt) {
+        navigator.clipboard.writeText(txt).then(() => Gritzo.toast('Order number copied!')).catch(() => {});
+      }
+    });
     document.getElementById('hpCancelBtn').addEventListener('click', () => {
       cancelOverlay.classList.add('open');
     });
     document.getElementById('hpKeepPayBtn').addEventListener('click', () => {
       cancelOverlay.classList.remove('open');
-      handleContinuePaid();
+      openUtrOnly();
     });
-    document.getElementById('hpPayBtn').addEventListener('click', handleContinuePaid);
+    document.getElementById('hpContinueBtn').addEventListener('click', openCheckout);
+    document.getElementById('hpUtrBtn').addEventListener('click', openUtrOnly);
     document.getElementById('hpConfirmCancelBtn').addEventListener('click', handleConfirmCancel);
   }
 
@@ -421,48 +482,34 @@ window.Gritzo = {
     }, 1000);
   }
 
-  async function handleContinuePaid() {
+  function openCheckout() {
     if (!currentOrder) return;
-    const btn = document.getElementById('hpPayBtn');
-    btn.disabled = true;
-    try {
-      const checkRes = await Gritzo.api('/api/recharge/open-order/check', {
-        method: 'POST',
-        body: JSON.stringify({ id: currentOrder.id, is_gwb: currentOrder.is_gwb }),
-      });
-      if (checkRes.ok && checkRes.status === 'approved') {
-        Gritzo.toast('Payment verified! Redirecting...');
-        closeAll();
-        setTimeout(() => { window.location.href = checkRes.redirect || '/app/deposit-history'; }, 700);
-        return;
-      }
-      if (checkRes.ok && checkRes.status !== 'pending') {
-        closeAll();
-        return;
-      }
-      if (currentOrder.resume_url) {
-        window.location.href = currentOrder.resume_url;
-      } else {
-        Gritzo.toast('Please check Deposit History for status.');
-      }
-    } catch {
-      if (currentOrder && currentOrder.resume_url) window.location.href = currentOrder.resume_url;
-    } finally {
-      btn.disabled = false;
-    }
+    const url = currentOrder.checkout_url || `/app/pay?mch=${encodeURIComponent(currentOrder.mch_order_no)}`;
+    window.location.href = url;
+  }
+
+  function openUtrOnly() {
+    if (!currentOrder) return;
+    const url = currentOrder.utr_url || `/app/pay?mch=${encodeURIComponent(currentOrder.mch_order_no)}&mode=utr`;
+    window.location.href = url;
   }
 
   async function handleConfirmCancel() {
     if (!currentOrder) return;
     const btn = document.getElementById('hpConfirmCancelBtn');
+    const selected = document.querySelector('input[name="hp_cancel_reason"]:checked');
+    const reason = selected ? selected.value : "I don't want to continue payment";
+    const note = (document.getElementById('hpCancelNote')?.value || '').trim();
     btn.disabled = true;
     try {
       const res = await Gritzo.api('/api/recharge/open-order/cancel', {
         method: 'POST',
-        body: JSON.stringify({ id: currentOrder.id, is_gwb: currentOrder.is_gwb }),
+        body: JSON.stringify({ id: currentOrder.id, is_gwb: currentOrder.is_gwb, reason, note }),
       });
       if (res.ok) {
         Gritzo.toast('Order cancelled.');
+        const noteEl = document.getElementById('hpCancelNote');
+        if (noteEl) noteEl.value = '';
         closeAll();
       } else {
         Gritzo.toast(res.error || 'Could not cancel order.');

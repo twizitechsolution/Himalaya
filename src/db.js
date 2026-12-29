@@ -220,6 +220,19 @@ async function initSchema() {
     await db.run('ALTER TABLE gateway_b_orders ADD COLUMN pay_url TEXT NULL');
   }
 
+  for (const tbl of ['deposits', 'gateway_b_orders']) {
+    for (const col of ['cancel_reason', 'cancel_note']) {
+      const exists = await db.get(
+        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?`,
+        [dbName, tbl, col]
+      );
+      if (!exists) {
+        await db.run(`ALTER TABLE ${tbl} ADD COLUMN ${col} VARCHAR(255) NOT NULL DEFAULT ''`);
+      }
+    }
+  }
+
   const adminBackfill = await db.get("SELECT value FROM settings WHERE `key` = 'backfilled_admin_direct_withdraw'");
   if (!adminBackfill) {
     await db.run(

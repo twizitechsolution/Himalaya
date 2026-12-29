@@ -476,8 +476,9 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         ok: true,
         deposit_id: orderBId,
         mch_order_no: mchOrderNoB,
-        redirect: wp.payInfo,
-        message: 'Redirecting to WatchPay...',
+        pay_url: wp.payInfo,
+        redirect: `/app/pay?mch=${encodeURIComponent(mchOrderNoB)}`,
+        message: 'Opening secure checkout...',
       });
     } catch (err) {
       await db.run("UPDATE gateway_b_orders SET status = 'rejected', admin_note = ? WHERE id = ?", [
@@ -558,8 +559,9 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         ok: true,
         deposit_id: depositId,
         mch_order_no: mchOrderNo,
-        redirect: wp.payInfo,
-        message: 'Redirecting to WatchPay...',
+        pay_url: wp.payInfo,
+        redirect: `/app/pay?mch=${encodeURIComponent(mchOrderNo)}`,
+        message: 'Opening secure checkout...',
       });
     } catch (err) {
       await db.run("UPDATE deposits SET status = 'rejected', admin_note = ? WHERE id = ?", [
@@ -1139,13 +1141,13 @@ router.get('/purchase', requireUserApi, async (req, res) => {
   });
 });
 
-// Active Pending Deposit Recovery (Global Popup)
+// Active Pending Deposit Recovery (Global Popup — 5-minute window)
 router.get('/recharge/open-order', requireUserApi, async (req, res) => {
   const rowA = await db.get(
     `SELECT id, amount, gateway, mch_order_no, pay_url, utr_ref, status, created_at,
             TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age_sec
      FROM deposits
-     WHERE user_id = ? AND status = 'pending' AND created_at >= DATE_SUB(NOW(), INTERVAL 60 MINUTE)
+     WHERE user_id = ? AND status = 'pending' AND created_at >= DATE_SUB(NOW(), INTERVAL 5 MINUTE)
      ORDER BY id DESC LIMIT 1`,
     [req.user.id]
   );
@@ -1153,7 +1155,7 @@ router.get('/recharge/open-order', requireUserApi, async (req, res) => {
     `SELECT id, amount, 'watchpay' AS gateway, mch_order_no, pay_url, utr_ref, status, created_at,
             TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age_sec
      FROM gateway_b_orders
-     WHERE user_id = ? AND status = 'pending' AND created_at >= DATE_SUB(NOW(), INTERVAL 60 MINUTE)
+     WHERE user_id = ? AND status = 'pending' AND created_at >= DATE_SUB(NOW(), INTERVAL 5 MINUTE)
      ORDER BY id DESC LIMIT 1`,
     [req.user.id]
   );
@@ -1179,49 +1181,233 @@ router.get('/recharge/open-order', requireUserApi, async (req, res) => {
   }
 
   const ageSec = Math.max(0, Number(chosen.age_sec || 0));
-  const remainingSec = Math.max(0, 3600 - ageSec);
+  const remainingSec = Math.max(0, 300 - ageSec);
   if (remainingSec <= 0) {
     return res.json({ ok: true, order: null });
   }
 
-  const resumeUrl =
-    chosen.pay_url && String(chosen.pay_url).trim()
-      ? String(chosen.pay_url).trim()
-      : !isGwb
-      ? `/app/pay?order_id=${chosen.id}`
-      : '';
+  const mchNo = chosen.mch_order_no || `HIMAL${chosen.id}`;
+  const checkoutUrl = `/app/pay?mch=${encodeURIComponent(mchNo)}`;
+  const utrUrl = `/app/pay?mch=${encodeURIComponent(mchNo)}&mode=utr`;
 
   return res.json({
     ok: true,
     order: {
       id: chosen.id,
       is_gwb: isGwb,
-      mch_order_no: chosen.mch_order_no || `HIMAL${chosen.id}`,
+      mch_order_no: mchNo,
       amount: Number(chosen.amount || 0),
       gateway: chosen.gateway || 'watchpay',
       utr_ref: chosen.utr_ref || '',
       pay_url: chosen.pay_url || '',
-      resume_url: resumeUrl,
+      checkout_url: checkoutUrl,
+      utr_url: utrUrl,
+      resume_url: checkoutUrl,
       remaining_sec: remainingSec,
       created_at: chosen.created_at,
     },
   });
 });
 
+// Helper: find order by mch_order_no across deposits & gateway_b_orders
+async function findOrderByMch(mchOrderNo, userId) {
+  const mch = String(mchOrderNo || '').trim();
+  if (!mch) return null;
+  const dep = await db.get(
+    `SELECT *, TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age_sec FROM deposits WHERE mch_order_no = ? AND user_id = ? LIMIT 1`,
+    [mch, userId]
+  );
+  if (dep) return { order: dep, isGwb: false, table: 'deposits' };
+  const gwb = await db.get(
+    `SELECT *, 'watchpay' AS gateway, TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age_sec FROM gateway_b_orders WHERE mch_order_no = ? AND user_id = ? LIMIT 1`,
+    [mch, userId]
+  );
+  if (gwb) return { order: gwb, isGwb: true, table: 'gateway_b_orders' };
+  return null;
+}
+
+// Helper: best-effort extraction of real-time UPI/QR/remark from hosted WatchPay page
+async function tryExtractWatchPayDetails(payUrl) {
+  if (!payUrl || !/^https?:\/\//i.test(payUrl)) return {};
+  try {
+    const res = await fetch(payUrl, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Mobile Safari/537.36' },
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!res.ok) return {};
+    const text = await res.text();
+    const out = {};
+    const upiUriMatch = text.match(/upi:\/\/pay\?[^"'<>\s\\]+/i);
+    if (upiUriMatch) {
+      out.upi_uri = upiUriMatch[0].replace(/&amp;/g, '&');
+      try {
+        const u = new URL(out.upi_uri);
+        if (u.searchParams.get('pa')) out.upi_id = u.searchParams.get('pa');
+        if (u.searchParams.get('tn')) out.remark = u.searchParams.get('tn');
+      } catch {}
+    }
+    if (!out.upi_id) {
+      const handleMatch = text.match(/([a-zA-Z0-9._-]{3,40}@[a-zA-Z]{2,20})/);
+      if (handleMatch) out.upi_id = handleMatch[1];
+    }
+    if (!out.remark) {
+      const remMatch = text.match(/Remark[:\s]*["'>]*([A-Za-z0-9]{6,20})/i);
+      if (remMatch) out.remark = remMatch[1];
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+router.get('/pay/by-mch/:mchOrderNo', requireUserApi, async (req, res) => {
+  const found = await findOrderByMch(req.params.mchOrderNo, req.user.id);
+  if (!found) return res.status(404).json({ ok: false, error: 'Order not found.' });
+  const { order, isGwb } = found;
+  const ageSec = Math.max(0, Number(order.age_sec || 0));
+  const remainingSec = Math.max(0, 300 - ageSec);
+
+  const fallbackUpiId = await getSetting('upi_id', '9234502187@mbkns');
+  const upiName = await getSetting('upi_name', 'Himalaya Pay');
+  const live = order.pay_url ? await tryExtractWatchPayDetails(order.pay_url) : {};
+  const upiId = live.upi_id || fallbackUpiId;
+  const remark = live.remark || order.mch_order_no || `HIMAL${order.id}`;
+  const upiUri =
+    live.upi_uri ||
+    `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(upiName)}&am=${Number(order.amount || 0).toFixed(2)}&cu=INR&tn=${encodeURIComponent(remark)}`;
+
+  return res.json({
+    ok: true,
+    is_gwb: isGwb,
+    order: {
+      id: order.id,
+      mch_order_no: order.mch_order_no,
+      amount: Number(order.amount || 0),
+      gateway: order.gateway || 'watchpay',
+      status: order.status,
+      utr_ref: order.utr_ref || '',
+      pay_url: order.pay_url || '',
+      cancel_reason: order.cancel_reason || '',
+      created_at: order.created_at,
+    },
+    upi_id: upiId,
+    upi_name: upiName,
+    remark,
+    upi_uri: upiUri,
+    live_extracted: Boolean(live.upi_id || live.upi_uri),
+    remaining_sec: remainingSec,
+    expires_at_ms: Date.now() + remainingSec * 1000,
+  });
+});
+
+router.get('/pay/qr-by-mch/:mchOrderNo', requireUserApi, async (req, res) => {
+  const found = await findOrderByMch(req.params.mchOrderNo, req.user.id);
+  if (!found) return res.status(404).send('Not found');
+  const { order } = found;
+  const fallbackUpiId = await getSetting('upi_id', '9234502187@mbkns');
+  const upiName = await getSetting('upi_name', 'Himalaya Pay');
+  const live = order.pay_url ? await tryExtractWatchPayDetails(order.pay_url) : {};
+  const upiId = live.upi_id || fallbackUpiId;
+  const remark = live.remark || order.mch_order_no || `HIMAL${order.id}`;
+  const upiUri =
+    live.upi_uri ||
+    `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(upiName)}&am=${Number(order.amount || 0).toFixed(2)}&cu=INR&tn=${encodeURIComponent(remark)}`;
+  try {
+    const png = await QRCode.toBuffer(upiUri, { width: 280, margin: 2 });
+    res.setHeader('Content-Type', 'image/png');
+    res.send(png);
+  } catch {
+    res.status(500).send('QR error');
+  }
+});
+
+router.post('/pay/by-mch/:mchOrderNo/utr', requireUserApi, async (req, res) => {
+  const found = await findOrderByMch(req.params.mchOrderNo, req.user.id);
+  if (!found) return res.status(404).json({ ok: false, error: 'Order not found.' });
+  const { order, isGwb, table } = found;
+  const utr = String(req.body?.utr_ref || '').replace(/\D+/g, '').trim();
+  if (!/^\d{12}$/.test(utr)) {
+    return res.status(400).json({ ok: false, error: 'Please enter a valid 12-digit UTR number.' });
+  }
+  if (order.status === 'approved') {
+    return res.json({ ok: true, status: 'approved', message: 'Payment already approved!', redirect: '/app/deposit-history' });
+  }
+  if (order.status !== 'pending') {
+    return res.status(400).json({ ok: false, error: `This order is already ${order.status}.` });
+  }
+
+  await db.run(`UPDATE ${table} SET utr_ref = ? WHERE id = ?`, [utr, order.id]);
+
+  // Immediately verify against WatchPay if possible
+  let gwCfg = null;
+  if (isGwb) {
+    const cfg = await getGatewayBConfig();
+    if (String(cfg.base_url || '').trim() && String(cfg.mch_id || '').trim() && String(cfg.payin_key || '').trim()) {
+      gwCfg = { baseUrl: cfg.base_url, mchId: cfg.mch_id, payinKey: cfg.payin_key };
+    }
+  }
+  const paidInfo = !isGwb || gwCfg ? await queryPayinOrder(order.mch_order_no, gwCfg).catch(() => ({ paid: false })) : { paid: false };
+  if (paidInfo.paid) {
+    const creditAmt = paidInfo.amount > 0 ? paidInfo.amount : order.amount;
+    await db.transaction(async (tx) => {
+      const upd = await tx.run(
+        `UPDATE ${table} SET status = 'approved', utr_ref = ?, gateway_order_no = ?, admin_note = 'Auto-approved via UTR check', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'`,
+        [utr || paidInfo.orderNo, paidInfo.orderNo || order.gateway_order_no, order.id]
+      );
+      if (upd.changes !== 1) return;
+      if (isGwb) {
+        await tx.run(
+          'UPDATE users SET total_recharge = total_recharge + ?, gateway_b_recharge_balance = gateway_b_recharge_balance + ? WHERE id = ?',
+          [creditAmt, creditAmt, order.user_id]
+        );
+      } else {
+        await tx.run('UPDATE users SET total_recharge = total_recharge + ? WHERE id = ?', [creditAmt, order.user_id]);
+      }
+      await recordTransaction(order.user_id, 'recharge', 'recharge', creditAmt, 'credit', `WatchPay Recharge Approved (#${order.id})`, tx);
+      if (!isGwb) {
+        const u = await tx.get('SELECT name, phone FROM users WHERE id = ?', [order.user_id]);
+        const who = u ? `${u.name} (${String(u.phone || '')})` : `User #${order.user_id}`;
+        await applyAutoReassignmentBeforeCommission(tx, order);
+        await distributeCommissions(order.user_id, creditAmt, `Deposit ₹${creditAmt} by ${who}`, tx);
+      } else {
+        await applyGatewayBTransferOnApproval(tx, order);
+      }
+      await incrementGatewayApprovedCount(tx, isGwb);
+    });
+    return res.json({
+      ok: true,
+      status: 'approved',
+      message: 'Payment verified & credited!',
+      redirect: '/app/deposit-history',
+    });
+  }
+
+  return res.json({
+    ok: true,
+    status: 'pending',
+    message: 'UTR submitted! Verifying with gateway...',
+    redirect: '/app/deposit-history',
+  });
+});
+
 router.post('/recharge/open-order/cancel', requireUserApi, async (req, res) => {
   const id = parseInt(req.body?.id, 10);
   const isGwb = Boolean(req.body?.is_gwb);
+  const reason = String(req.body?.reason || "I don't want to continue payment").trim().slice(0, 120);
+  const note = String(req.body?.note || '').trim().slice(0, 200);
   if (!id) return res.status(400).json({ ok: false, error: 'Invalid order.' });
   const table = isGwb ? 'gateway_b_orders' : 'deposits';
+  const adminNote = `Cancelled: ${reason}${note ? ' — ' + note : ''}`.slice(0, 250);
   const upd = await db.run(
-    `UPDATE ${table} SET status = 'cancelled', admin_note = 'Cancelled by user', processed_at = CURRENT_TIMESTAMP
+    `UPDATE ${table}
+     SET status = 'cancelled', cancel_reason = ?, cancel_note = ?, admin_note = ?, processed_at = CURRENT_TIMESTAMP
      WHERE id = ? AND user_id = ? AND status = 'pending'`,
-    [id, req.user.id]
+    [reason, note, adminNote, id, req.user.id]
   );
   if (upd.changes !== 1) {
     return res.status(400).json({ ok: false, error: 'Order already processed or not found.' });
   }
-  return res.json({ ok: true, message: 'Pending order cancelled.' });
+  return res.json({ ok: true, message: 'Order cancelled.', reason });
 });
 
 router.post('/recharge/open-order/check', requireUserApi, async (req, res) => {
