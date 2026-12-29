@@ -886,15 +886,27 @@ router.post('/withdraw', requireUserApi, async (req, res) => {
 
   const commBal = Number(freshUser.commission_balance || 0);
   if (requirePlan) {
-    const vipPlans = await db.all(
-      "SELECT id, title, price, is_vip, sort_order FROM plans WHERE is_vip = 'yes' AND status = 'active' ORDER BY sort_order ASC, price ASC, id ASC"
+    const allActivePlans = await db.all(
+      "SELECT id, title, price, is_vip, badge, sort_order FROM plans WHERE status = 'active' ORDER BY price ASC, sort_order ASC, id ASC"
     );
-    const highestVipPrice = vipPlans.reduce((mx, p) => Math.max(mx, Number(p.price || 0)), 0);
-    const higherDailyPlans = await db.all(
-      "SELECT id, title, price, is_vip, sort_order FROM plans WHERE is_vip = 'no' AND status = 'active' AND price > ? ORDER BY price ASC, sort_order ASC, id ASC",
-      [highestVipPrice]
+    const vipPlans = allActivePlans.filter((p) => p.is_vip === 'yes');
+    const hourlyPlans = allActivePlans.filter((p) => p.is_vip === 'hourly');
+    const nonRecDaily = allActivePlans.filter(
+      (p) => p.is_vip === 'no' && p.badge !== 'Recommended' && !/recommended/i.test(p.title || '')
     );
-    const ladder = [...vipPlans, ...higherDailyPlans];
+    const topDailyPlan = nonRecDaily.length > 0 ? nonRecDaily[nonRecDaily.length - 1] : null;
+
+    // Exact interleaved withdrawal unlock ladder:
+    // 1. Welfare/VIP #1 (₹1,600) -> 2. Hourly #1 (₹2,000) -> 3. Welfare/VIP #2 (₹2,500)
+    // -> 4. Hourly #2 (₹4,000) -> 5. Hourly #3 (₹7,000) -> 6. Top Daily (₹9,000)
+    const ladder = [
+      vipPlans[0],
+      hourlyPlans[0],
+      vipPlans[1],
+      hourlyPlans[1],
+      hourlyPlans[2],
+      topDailyPlan,
+    ].filter(Boolean);
 
     const ownedRows = await db.all(
       `SELECT DISTINCT p.id FROM user_plans up
@@ -906,15 +918,7 @@ router.post('/withdraw', requireUserApi, async (req, res) => {
 
     let requiredPlan = null;
     if (ladder.length > 0) {
-      let maxOwnedIdx = -1;
-      ladder.forEach((p, idx) => {
-        if (ownedIds.has(p.id)) maxOwnedIdx = idx;
-      });
-      if (maxOwnedIdx === -1) {
-        requiredPlan = ladder[0];
-      } else if (maxOwnedIdx < ladder.length - 1) {
-        requiredPlan = ladder[maxOwnedIdx + 1];
-      }
+      requiredPlan = ladder.find((p) => !ownedIds.has(p.id)) || null;
     }
 
     if (requiredPlan && amount > commBal) {
@@ -930,6 +934,7 @@ router.post('/withdraw', requireUserApi, async (req, res) => {
         required_plan_title: requiredPlan.title,
         required_plan_price: requiredPlan.price,
         required_plan_is_vip: requiredPlan.is_vip === 'yes',
+        required_plan_category: requiredPlan.is_vip,
         error: msg,
       });
     }

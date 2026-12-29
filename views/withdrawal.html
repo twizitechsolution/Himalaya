@@ -323,7 +323,10 @@
           document.getElementById('vipModalDesc').textContent = res.error || 'Please purchase a VIP plan first to unlock withdrawals.';
           const actionBtn = document.getElementById('vipModalActionBtn');
           actionBtn.textContent = res.required_plan_title ? `Buy ${res.required_plan_title}` : 'Buy VIP Plan';
-          actionBtn.onclick = () => { location.href = res.required_plan_is_vip === false ? '/app/home' : '/app/home?tab=vip'; };
+          actionBtn.onclick = () => {
+            const cat = res.required_plan_category;
+            location.href = cat === 'hourly' ? '/app/home?tab=hourly' : cat === 'no' ? '/app/home' : '/app/home?tab=vip';
+          };
           document.getElementById('vipModal').style.display = 'flex';
           return;
         }
