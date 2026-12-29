@@ -195,6 +195,25 @@ CREATE TABLE IF NOT EXISTS gateway_b_orders (
   CONSTRAINT fk_gwb_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS admin_gateway_b_deposits (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  gwb_order_id INT NOT NULL UNIQUE,
+  user_id INT NOT NULL,
+  amount DOUBLE NOT NULL,
+  gateway VARCHAR(64) NOT NULL DEFAULT 'watchpay',
+  utr_ref VARCHAR(128) NOT NULL DEFAULT '',
+  mch_order_no VARCHAR(128) NOT NULL DEFAULT '',
+  gateway_order_no VARCHAR(128) NOT NULL DEFAULT '',
+  status VARCHAR(32) NOT NULL DEFAULT 'pending',
+  admin_note VARCHAR(255) NOT NULL DEFAULT '',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  processed_at DATETIME NULL,
+  INDEX idx_agb_user (user_id),
+  INDEX idx_agb_status (status),
+  INDEX idx_agb_mch_order (mch_order_no),
+  CONSTRAINT fk_agb_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS gateway_b_retry_logs (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,

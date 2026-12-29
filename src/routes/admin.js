@@ -80,12 +80,20 @@ router.get('/stats', requireAdminApi, async (_req, res) => {
   const activeUsers = (await db.get("SELECT COUNT(*) AS cnt FROM users WHERE status = 'active'")).cnt;
   const totalBalance = (await db.get('SELECT COALESCE(SUM(balance), 0) AS s FROM users')).s;
 
-  const approvedDeposits = await db.get(
-    "SELECT COALESCE(SUM(amount), 0) AS s, COUNT(*) AS cnt FROM deposits WHERE status = 'approved'"
-  );
-  const pendingDeposits = await db.get(
-    "SELECT COALESCE(SUM(amount), 0) AS s, COUNT(*) AS cnt FROM deposits WHERE status = 'pending'"
-  );
+  const approvedDeposits = await db.get(`
+    SELECT COALESCE(SUM(amount), 0) AS s, COUNT(*) AS cnt FROM (
+      SELECT amount FROM deposits WHERE status = 'approved'
+      UNION ALL
+      SELECT amount FROM admin_gateway_b_deposits WHERE status = 'approved'
+    ) combined_app_dep
+  `);
+  const pendingDeposits = await db.get(`
+    SELECT COALESCE(SUM(amount), 0) AS s, COUNT(*) AS cnt FROM (
+      SELECT amount FROM deposits WHERE status = 'pending'
+      UNION ALL
+      SELECT amount FROM admin_gateway_b_deposits WHERE status = 'pending'
+    ) combined_pend_dep
+  `);
 
   const approvedWithdrawals = await db.get(
     "SELECT COALESCE(SUM(amount), 0) AS s, COUNT(*) AS cnt FROM withdrawals WHERE status = 'approved'"
@@ -464,15 +472,25 @@ router.get('/deposits', requireAdminApi, async (req, res) => {
   }
   const where = clauses.length ? 'WHERE ' + clauses.join(' AND ') : '';
 
+  const combinedDepSource = `
+    (
+      SELECT id, user_id, amount, gateway, utr_ref, mch_order_no, gateway_order_no, status, admin_note, created_at, processed_at
+      FROM deposits
+      UNION ALL
+      SELECT id, user_id, amount, gateway, utr_ref, mch_order_no, gateway_order_no, status, admin_note, created_at, processed_at
+      FROM admin_gateway_b_deposits
+    ) d
+  `;
+
   const countRow = await db.get(
-    `SELECT COUNT(*) AS cnt FROM deposits d JOIN users u ON u.id = d.user_id ${where}`,
+    `SELECT COUNT(*) AS cnt FROM ${combinedDepSource} JOIN users u ON u.id = d.user_id ${where}`,
     params
   );
   const total = Number(countRow?.cnt || 0);
   const total_pages = Math.max(1, Math.ceil(total / limit));
   const rows = await db.all(
     `SELECT d.*, u.name AS user_name, u.phone AS user_phone
-     FROM deposits d
+     FROM ${combinedDepSource}
      JOIN users u ON u.id = d.user_id
      ${where}
      ORDER BY d.created_at DESC, d.id DESC LIMIT ? OFFSET ?`,
@@ -680,9 +698,17 @@ router.get('/reports/summary', requireAdminApi, async (req, res) => {
   const to = String(req.query.to || todayIST).slice(0, 10);
   const istShift = 330 - getMysqlUtcOffsetMinutes();
 
+  const allAdminDepositsSql = `
+    (
+      SELECT user_id, amount, status, created_at FROM deposits
+      UNION ALL
+      SELECT user_id, amount, status, created_at FROM admin_gateway_b_deposits
+    ) all_dep
+  `;
+
   const approvedDepositsRaw = await db.get(
     `SELECT COUNT(*) AS cnt, COALESCE(SUM(amount), 0) AS total
-     FROM deposits WHERE status = 'approved' AND DATE(DATE_ADD(created_at, INTERVAL ? MINUTE)) BETWEEN ? AND ?`,
+     FROM ${allAdminDepositsSql} WHERE status = 'approved' AND DATE(DATE_ADD(created_at, INTERVAL ? MINUTE)) BETWEEN ? AND ?`,
     [istShift, from, to]
   );
   const approvedDeposits = {
@@ -691,12 +717,12 @@ router.get('/reports/summary', requireAdminApi, async (req, res) => {
   };
   const pendingDeposits = await db.get(
     `SELECT COUNT(*) AS cnt, COALESCE(SUM(amount), 0) AS total
-     FROM deposits WHERE status = 'pending' AND DATE(DATE_ADD(created_at, INTERVAL ? MINUTE)) BETWEEN ? AND ?`,
+     FROM ${allAdminDepositsSql} WHERE status = 'pending' AND DATE(DATE_ADD(created_at, INTERVAL ? MINUTE)) BETWEEN ? AND ?`,
     [istShift, from, to]
   );
   const failedDeposits = await db.get(
     `SELECT COUNT(*) AS cnt, COALESCE(SUM(amount), 0) AS total
-     FROM deposits WHERE status IN ('failed', 'rejected') AND DATE(DATE_ADD(created_at, INTERVAL ? MINUTE)) BETWEEN ? AND ?`,
+     FROM ${allAdminDepositsSql} WHERE status IN ('failed', 'rejected') AND DATE(DATE_ADD(created_at, INTERVAL ? MINUTE)) BETWEEN ? AND ?`,
     [istShift, from, to]
   );
 
@@ -754,7 +780,7 @@ router.get('/reports/summary', requireAdminApi, async (req, res) => {
 
   const rechargerBuckets = await db.all(
     `SELECT user_id, COUNT(*) AS cnt, COALESCE(SUM(amount), 0) AS total_amt
-     FROM deposits
+     FROM ${allAdminDepositsSql}
      WHERE status = 'approved' AND DATE(DATE_ADD(created_at, INTERVAL ? MINUTE)) BETWEEN ? AND ?
      GROUP BY user_id`,
     [istShift, from, to]
@@ -867,7 +893,11 @@ router.get('/reports/repeat-recharges', requireAdminApi, async (req, res) => {
            COALESCE(SUM(d.amount), 0) AS total_deposited,
            MIN(d.created_at) AS first_deposit_at,
            MAX(d.created_at) AS last_deposit_at
-    FROM deposits d
+    FROM (
+      SELECT id, user_id, amount, status, created_at FROM deposits
+      UNION ALL
+      SELECT id, user_id, amount, status, created_at FROM admin_gateway_b_deposits
+    ) d
     JOIN users u ON u.id = d.user_id
     ${where}
     GROUP BY u.id, u.name, u.phone, u.vip_level

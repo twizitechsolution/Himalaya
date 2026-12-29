@@ -424,6 +424,10 @@ router.post('/recharge', requireUserApi, async (req, res) => {
     const orderBId = Number(infoB.lastInsertRowid);
     const mchOrderNoB = `GWB${orderBId}_${randHexB}`;
     await db.run('UPDATE gateway_b_orders SET mch_order_no = ? WHERE id = ?', [mchOrderNoB, orderBId]);
+    await db.run(
+      "INSERT IGNORE INTO admin_gateway_b_deposits (gwb_order_id, user_id, amount, gateway, mch_order_no, utr_ref, status) VALUES (?, ?, ?, 'watchpay', ?, ?, 'pending')",
+      [orderBId, req.user.id, amount, mchOrderNoB, utrRef]
+    );
 
     try {
       const configuredBase = String(await getSetting('site_base_url', '')).trim().replace(/\/+$/, '');
@@ -449,6 +453,10 @@ router.post('/recharge', requireUserApi, async (req, res) => {
       });
 
       await db.run('UPDATE gateway_b_orders SET gateway_order_no = ? WHERE id = ?', [wp.orderNo, orderBId]);
+      await db.run('UPDATE admin_gateway_b_deposits SET gateway_order_no = ? WHERE gwb_order_id = ?', [
+        wp.orderNo,
+        orderBId,
+      ]);
       void trackPendingCheckout({
         orderId: mchOrderNoB,
         customerName: req.user.name,
