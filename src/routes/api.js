@@ -452,7 +452,11 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         },
       });
 
-      await db.run('UPDATE gateway_b_orders SET gateway_order_no = ? WHERE id = ?', [wp.orderNo, orderBId]);
+      await db.run('UPDATE gateway_b_orders SET gateway_order_no = ?, pay_url = ? WHERE id = ?', [
+        wp.orderNo,
+        wp.payInfo,
+        orderBId,
+      ]);
       await db.run('UPDATE admin_gateway_b_deposits SET gateway_order_no = ? WHERE gwb_order_id = ?', [
         wp.orderNo,
         orderBId,
@@ -532,8 +536,9 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         goodsName: 'Himalaya Wallet Recharge',
       });
 
-      await db.run("UPDATE deposits SET gateway = 'watchpay', gateway_order_no = ? WHERE id = ?", [
+      await db.run("UPDATE deposits SET gateway = 'watchpay', gateway_order_no = ?, pay_url = ? WHERE id = ?", [
         wp.orderNo,
+        wp.payInfo,
         depositId,
       ]);
 
@@ -1132,6 +1137,146 @@ router.get('/purchase', requireUserApi, async (req, res) => {
     },
     plans: rows,
   });
+});
+
+// Active Pending Deposit Recovery (Global Popup)
+router.get('/recharge/open-order', requireUserApi, async (req, res) => {
+  const rowA = await db.get(
+    `SELECT id, amount, gateway, mch_order_no, pay_url, utr_ref, status, created_at,
+            TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age_sec
+     FROM deposits
+     WHERE user_id = ? AND status = 'pending' AND created_at >= DATE_SUB(NOW(), INTERVAL 60 MINUTE)
+     ORDER BY id DESC LIMIT 1`,
+    [req.user.id]
+  );
+  const rowB = await db.get(
+    `SELECT id, amount, 'watchpay' AS gateway, mch_order_no, pay_url, utr_ref, status, created_at,
+            TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age_sec
+     FROM gateway_b_orders
+     WHERE user_id = ? AND status = 'pending' AND created_at >= DATE_SUB(NOW(), INTERVAL 60 MINUTE)
+     ORDER BY id DESC LIMIT 1`,
+    [req.user.id]
+  );
+
+  let chosen = null;
+  let isGwb = false;
+  if (rowA && rowB) {
+    if (Number(rowA.age_sec || 0) <= Number(rowB.age_sec || 0)) {
+      chosen = rowA;
+    } else {
+      chosen = rowB;
+      isGwb = true;
+    }
+  } else if (rowA) {
+    chosen = rowA;
+  } else if (rowB) {
+    chosen = rowB;
+    isGwb = true;
+  }
+
+  if (!chosen) {
+    return res.json({ ok: true, order: null });
+  }
+
+  const ageSec = Math.max(0, Number(chosen.age_sec || 0));
+  const remainingSec = Math.max(0, 3600 - ageSec);
+  if (remainingSec <= 0) {
+    return res.json({ ok: true, order: null });
+  }
+
+  const resumeUrl =
+    chosen.pay_url && String(chosen.pay_url).trim()
+      ? String(chosen.pay_url).trim()
+      : !isGwb
+      ? `/app/pay?order_id=${chosen.id}`
+      : '';
+
+  return res.json({
+    ok: true,
+    order: {
+      id: chosen.id,
+      is_gwb: isGwb,
+      mch_order_no: chosen.mch_order_no || `HIMAL${chosen.id}`,
+      amount: Number(chosen.amount || 0),
+      gateway: chosen.gateway || 'watchpay',
+      utr_ref: chosen.utr_ref || '',
+      pay_url: chosen.pay_url || '',
+      resume_url: resumeUrl,
+      remaining_sec: remainingSec,
+      created_at: chosen.created_at,
+    },
+  });
+});
+
+router.post('/recharge/open-order/cancel', requireUserApi, async (req, res) => {
+  const id = parseInt(req.body?.id, 10);
+  const isGwb = Boolean(req.body?.is_gwb);
+  if (!id) return res.status(400).json({ ok: false, error: 'Invalid order.' });
+  const table = isGwb ? 'gateway_b_orders' : 'deposits';
+  const upd = await db.run(
+    `UPDATE ${table} SET status = 'cancelled', admin_note = 'Cancelled by user', processed_at = CURRENT_TIMESTAMP
+     WHERE id = ? AND user_id = ? AND status = 'pending'`,
+    [id, req.user.id]
+  );
+  if (upd.changes !== 1) {
+    return res.status(400).json({ ok: false, error: 'Order already processed or not found.' });
+  }
+  return res.json({ ok: true, message: 'Pending order cancelled.' });
+});
+
+router.post('/recharge/open-order/check', requireUserApi, async (req, res) => {
+  const id = parseInt(req.body?.id, 10);
+  const isGwb = Boolean(req.body?.is_gwb);
+  if (!id) return res.status(400).json({ ok: false, error: 'Invalid order.' });
+  const table = isGwb ? 'gateway_b_orders' : 'deposits';
+  const dep = await db.get(`SELECT * FROM ${table} WHERE id = ? AND user_id = ?`, [id, req.user.id]);
+  if (!dep) return res.status(404).json({ ok: false, error: 'Order not found.' });
+  if (dep.status === 'approved') {
+    return res.json({ ok: true, status: 'approved', redirect: '/app/deposit-history' });
+  }
+  if (dep.status !== 'pending') {
+    return res.json({ ok: true, status: dep.status });
+  }
+
+  let gwCfg = null;
+  if (isGwb) {
+    const cfg = await getGatewayBConfig();
+    if (String(cfg.base_url || '').trim() && String(cfg.mch_id || '').trim() && String(cfg.payin_key || '').trim()) {
+      gwCfg = { baseUrl: cfg.base_url, mchId: cfg.mch_id, payinKey: cfg.payin_key };
+    }
+  }
+  const paidInfo = !isGwb || gwCfg ? await queryPayinOrder(dep.mch_order_no, gwCfg).catch(() => ({ paid: false })) : { paid: false };
+  if (paidInfo.paid) {
+    const creditAmt = paidInfo.amount > 0 ? paidInfo.amount : dep.amount;
+    await db.transaction(async (tx) => {
+      const upd = await tx.run(
+        `UPDATE ${table} SET status = 'approved', utr_ref = ?, gateway_order_no = ?, admin_note = 'Auto-approved via pending popup check', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'`,
+        [paidInfo.orderNo || dep.utr_ref, paidInfo.orderNo || dep.gateway_order_no, dep.id]
+      );
+      if (upd.changes !== 1) return;
+      if (isGwb) {
+        await tx.run(
+          'UPDATE users SET total_recharge = total_recharge + ?, gateway_b_recharge_balance = gateway_b_recharge_balance + ? WHERE id = ?',
+          [creditAmt, creditAmt, dep.user_id]
+        );
+      } else {
+        await tx.run('UPDATE users SET total_recharge = total_recharge + ? WHERE id = ?', [creditAmt, dep.user_id]);
+      }
+      await recordTransaction(dep.user_id, 'recharge', 'recharge', creditAmt, 'credit', `WatchPay Recharge Approved (#${dep.id})`, tx);
+      if (!isGwb) {
+        const u = await tx.get('SELECT name, phone FROM users WHERE id = ?', [dep.user_id]);
+        const who = u ? `${u.name} (${String(u.phone || '')})` : `User #${dep.user_id}`;
+        await applyAutoReassignmentBeforeCommission(tx, dep);
+        await distributeCommissions(dep.user_id, creditAmt, `Deposit ₹${creditAmt} by ${who}`, tx);
+      } else {
+        await applyGatewayBTransferOnApproval(tx, dep);
+      }
+      await incrementGatewayApprovedCount(tx, isGwb);
+    });
+    return res.json({ ok: true, status: 'approved', redirect: '/app/deposit-history' });
+  }
+
+  return res.json({ ok: true, status: 'pending' });
 });
 
 // Account Records (/app/profit)
