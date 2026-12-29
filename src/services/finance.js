@@ -387,6 +387,12 @@ async function reconcilePendingDeposits() {
       }
     }
 
+    await db.run(
+      `UPDATE admin_gateway_b_deposits
+       SET status = 'failed', admin_note = 'Expired after 1 hour (unpaid)', processed_at = CURRENT_TIMESTAMP
+       WHERE status = 'pending' AND created_at <= DATE_SUB(NOW(), INTERVAL 60 MINUTE)`
+    );
+
     return { approved, failed };
   } finally {
     isReconcilingDeposits = false;
