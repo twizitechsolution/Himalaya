@@ -202,37 +202,6 @@ async function initSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
-  const depPayUrlCol = await db.get(
-    `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
-     WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'deposits' AND COLUMN_NAME = 'pay_url'`,
-    [dbName]
-  );
-  if (!depPayUrlCol) {
-    await db.run('ALTER TABLE deposits ADD COLUMN pay_url TEXT NULL');
-  }
-
-  const gwbPayUrlCol = await db.get(
-    `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
-     WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'gateway_b_orders' AND COLUMN_NAME = 'pay_url'`,
-    [dbName]
-  );
-  if (!gwbPayUrlCol) {
-    await db.run('ALTER TABLE gateway_b_orders ADD COLUMN pay_url TEXT NULL');
-  }
-
-  for (const tbl of ['deposits', 'gateway_b_orders']) {
-    for (const col of ['cancel_reason', 'cancel_note']) {
-      const exists = await db.get(
-        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
-         WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?`,
-        [dbName, tbl, col]
-      );
-      if (!exists) {
-        await db.run(`ALTER TABLE ${tbl} ADD COLUMN ${col} VARCHAR(255) NOT NULL DEFAULT ''`);
-      }
-    }
-  }
-
   const adminBackfill = await db.get("SELECT value FROM settings WHERE `key` = 'backfilled_admin_direct_withdraw'");
   if (!adminBackfill) {
     await db.run(
