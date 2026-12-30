@@ -894,19 +894,28 @@ router.post('/withdraw', requireUserApi, async (req, res) => {
     const nonRecDaily = allActivePlans.filter(
       (p) => p.is_vip === 'no' && p.badge !== 'Recommended' && !/recommended/i.test(p.title || '')
     );
-    const topDailyPlan = nonRecDaily.length > 0 ? nonRecDaily[nonRecDaily.length - 1] : null;
+    const findDailyByPrice = (target) =>
+      nonRecDaily.find((p) => Math.abs(Number(p.price) - target) < 0.01) || null;
+    const daily9000 = findDailyByPrice(9000) || (nonRecDaily.length > 0 ? nonRecDaily[nonRecDaily.length - 1] : null);
+    const daily6000 = findDailyByPrice(6000);
+    const daily4200 = findDailyByPrice(4200);
+    const daily2600 = findDailyByPrice(2600);
 
     // Exact interleaved withdrawal unlock ladder:
     // 1. Welfare/VIP #1 (₹1,600) -> 2. Hourly #1 (₹2,000) -> 3. Welfare/VIP #2 (₹2,500)
-    // -> 4. Hourly #2 (₹4,000) -> 5. Hourly #3 (₹7,000) -> 6. Top Daily (₹9,000)
+    // -> 4. Hourly #2 (₹4,000) -> 5. Hourly #3 (₹7,000)
+    // -> 6. Daily (₹9,000) -> 7. Daily (₹6,000) -> 8. Daily (₹4,200) -> 9. Daily (₹2,600)
     const ladder = [
       vipPlans[0],
       hourlyPlans[0],
       vipPlans[1],
       hourlyPlans[1],
       hourlyPlans[2],
-      topDailyPlan,
-    ].filter(Boolean);
+      daily9000,
+      daily6000,
+      daily4200,
+      daily2600,
+    ].filter((p, idx, arr) => p && arr.findIndex((x) => x.id === p.id) === idx);
 
     const ownedRows = await db.all(
       `SELECT DISTINCT p.id FROM user_plans up
