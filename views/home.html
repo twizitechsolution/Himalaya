@@ -165,12 +165,53 @@
 
     /* Calm Uppercase Section Label (matches Profile) */
     .home-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 11px;
       font-weight: 800;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.7px;
-      padding: 2px 18px 8px;
+      padding: 2px 16px 8px;
+    }
+    .live-plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: none;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+    }
+    .live-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.45);
+      animation: livePulse 1.4s ease-out infinite;
+    }
+    @keyframes livePulse {
+      0% { transform: scale(0.7); opacity: 0.95; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
 
     /* Segmented Tabs */
@@ -627,7 +668,10 @@
     </div>
 
     <!-- Segmented Pill Tabs -->
-    <div class="home-section-label">Wellness Plans</div>
+    <div class="home-section-label">
+      <span>Wellness Plans</span>
+      <span class="live-plan-badge"><span class="live-dot"></span>Daily Withdrawal Plans</span>
+    </div>
     <div class="pill-tabs" style="margin:0 14px 14px;">
       <button type="button" class="pill-tab active" id="tab1" onclick="switchTab(1)">Daily Income</button>
       <button type="button" class="pill-tab" id="tab2" onclick="switchTab(2)">Hourly Income</button>
@@ -835,9 +879,24 @@
       return `${n} hours`;
     }
 
+    function isFeaturedOfferPlan(p) {
+      if (!p || p.is_vip !== 'hourly') return false;
+      const t = String(p.title || '');
+      const b = String(p.badge || '');
+      return /new\s*year|happy\s*hour/i.test(t) || /new\s*year|happy\s*hour/i.test(b) || Math.abs(Number(p.price) - 1800) < 0.01;
+    }
+
     function renderPlans() {
-      const targetCat = activeTab === 3 ? 'yes' : activeTab === 2 ? 'hourly' : 'no';
-      const filtered = allPlans.filter((p) => p.is_vip === targetCat);
+      let filtered = [];
+      if (activeTab === 1) {
+        const featuredOffers = allPlans.filter((p) => isFeaturedOfferPlan(p));
+        const dailyPlans = allPlans.filter((p) => p.is_vip === 'no');
+        filtered = [...featuredOffers, ...dailyPlans];
+      } else if (activeTab === 2) {
+        filtered = allPlans.filter((p) => p.is_vip === 'hourly' && !isFeaturedOfferPlan(p));
+      } else {
+        filtered = allPlans.filter((p) => p.is_vip === 'yes');
+      }
       const container = document.getElementById('plansContainer');
       if (filtered.length === 0) {
         const emptyMsg =
@@ -855,25 +914,30 @@
       const HOURLY_NAMES = ['Shilajit Capsules', 'Gentle Baby Shampoo', 'Natural Glow Kesar Face Wash'];
       container.innerHTML = filtered
         .map((p, idx) => {
-          const isRec = p.badge === 'Recommended' || /recommended/i.test(p.title);
+          const isOffer = isFeaturedOfferPlan(p);
+          const isRec = !isOffer && (p.badge === 'Recommended' || /recommended/i.test(p.title));
           const isVipCard = p.is_vip === 'yes';
           const isHourly = p.is_vip === 'hourly';
           const cleanTitle = String(p.title || '')
             .replace(/\(\s*Recommended\s*\)/i, '')
             .replace('Daily Income Daily Withdrawal', 'Daily Income & Withdrawal')
             .trim();
-          const prodName = isHourly
+          const prodName = isOffer
+            ? (p.badge && p.badge.trim() ? p.badge.trim() : 'Limited Offer')
+            : isHourly
             ? (HOURLY_NAMES[idx] || HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness')
             : isVipCard && idx === 1
             ? 'Ayurveda Clear Skin Soap'
             : (HIMALAYA_PRODUCT_MAP[p.id] || 'Himalaya Wellness');
-          const displayImg = isHourly && HOURLY_IMAGES[idx]
+          const displayImg = isOffer
+            ? p.image_url
+            : isHourly && HOURLY_IMAGES[idx]
             ? HOURLY_IMAGES[idx]
             : isVipCard && idx === 1
             ? '/img/prod-vip-b.jpg'
             : p.image_url;
           const metaSub = isRec || isVipCard ? prodName : isHourly ? 'Hourly credit & withdrawal' : 'Daily credit & withdrawal';
-          const cardCls = isVipCard ? 'is-vip' : isRec ? 'is-rec' : '';
+          const cardCls = isVipCard ? 'is-vip' : (isRec || isOffer) ? 'is-rec' : '';
           const ribbonRight = isRec
             ? `<span class="pc-timer-pill"><i class="fa-regular fa-clock"></i> <span class="close-timer">${timerStr}</span></span>`
             : isVipCard
@@ -881,14 +945,16 @@
             : isHourly
             ? `<span class="pc-timer-pill"><i class="fa-regular fa-clock"></i> <span class="hourly-timer">${hourlyTimerStr}</span></span>`
             : `<span class="pc-limit-pill">${p.badge ? p.badge : 'Limit 0/1'}</span>`;
-          const ribbonLabel = isRec
+          const ribbonLabel = isOffer
+            ? `<i class="fa-solid fa-bolt"></i> ${prodName}`
+            : isRec
             ? `<i class="fa-solid fa-star"></i> Recommended`
             : isVipCard
             ? `<i class="fa-solid fa-gem"></i> Welfare Prestige`
             : isHourly
             ? `<i class="fa-solid fa-bolt"></i> ${prodName}`
             : `<i class="fa-solid fa-leaf"></i> ${prodName}`;
-          const ctaLabel = isVipCard ? 'Activate VIP Plan' : isRec ? 'Get Special Plan' : 'Invest Now';
+          const ctaLabel = isOffer ? 'Get Offer Plan' : isVipCard ? 'Activate VIP Plan' : isRec ? 'Get Special Plan' : 'Invest Now';
           const incomeLbl = isHourly ? 'Hourly' : 'Daily';
           const cycleText = isHourly ? hourLabel(p.cycle_days) : dayLabel(p.cycle_days);
           return `

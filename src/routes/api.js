@@ -890,7 +890,11 @@ router.post('/withdraw', requireUserApi, async (req, res) => {
       "SELECT id, title, price, is_vip, badge, sort_order FROM plans WHERE status = 'active' ORDER BY price ASC, sort_order ASC, id ASC"
     );
     const vipPlans = allActivePlans.filter((p) => p.is_vip === 'yes');
-    const hourlyPlans = allActivePlans.filter((p) => p.is_vip === 'hourly');
+    const isFeaturedHourlyOffer = (p) =>
+      /new\s*year|happy\s*hour/i.test(String(p.title || '')) ||
+      /new\s*year|happy\s*hour/i.test(String(p.badge || '')) ||
+      Math.abs(Number(p.price) - 1800) < 0.01;
+    const hourlyPlans = allActivePlans.filter((p) => p.is_vip === 'hourly' && !isFeaturedHourlyOffer(p));
     const nonRecDaily = allActivePlans.filter(
       (p) => p.is_vip === 'no' && p.badge !== 'Recommended' && !/recommended/i.test(p.title || '')
     );
